@@ -22,7 +22,7 @@ The source of truth for the Equinox Control client and any future Android port.
   - **Any admin request without a valid Basic header is a failure**, including one with no header at all. The app must never send an admin request before it has credentials.
   - The failure counter **never decays**. It resets only on a successful login or when a lockout expires.
   - During a lockout every admin request gets **429** with `Retry-After`, **even with the correct password**.
-- **The lockout is shared at Equinox.** The controller keys clients by `CF-Connecting-IP` (only if `TRUST_CF_CONNECTING_IP=1`), then the left-most `X-Forwarded-For`, then the socket peer. Behind cloudflared → nginx → Caddy, every public-URL client currently shares **one** key (see Discrepancies, item 2), so failures from the app lock out the web console as well.
+- **Lockout keys at Equinox.** The controller keys clients by `CF-Connecting-IP` (only if `TRUST_CF_CONNECTING_IP=1`), then the left-most `X-Forwarded-For`, then the socket peer. `TRUST_CF_CONNECTING_IP=1` was applied on 3 Oct 2026 (`docs/PROXY_PROPOSAL.md` Change 1), so each public-URL client now has its own bucket. In LAN mode the phone is keyed by its LAN IP. Before that, every public-URL client shared one key (see Discrepancies, item 2).
 - **Client rules:**
   - On **401**: stop all admin polling, show the re-enter-credentials banner, and never retry.
   - On **429**: show a lockout countdown using `Retry-After`, and send nothing.
@@ -55,7 +55,7 @@ Top-level fields: `current`, `upcoming[]`, `history[]` (≤50), `nextTransition`
 ### `GET /session` (P), `public.ts:623-636`
 
 - Returns `session {id, kind, key, startedAt, show}` or `null`, plus `messages[]` (the last 120, with `sfx` turns dropped).
-- Each message is `{t, role, kind, text, meta}`. `role` is one of `event | dj | track | segment`, so filter on `role == "dj"` for "what the DJ said".
+- Each message is `{t, role, kind, text, meta}`. `role` is one of `event | dj | track | segment`. **What went out on air is `segment`** (`kind` = `station-id`, `link`, `programme-intro`, …; `meta` has `personaName`, `airedAt`). `dj` messages are the picker's reasoning (`kind: pick`, `meta.trackId`, `meta.toolCalls`), with any line to speak in `meta.say` (see Discrepancies, item 16).
 
 ### `GET /schedule` (P), `public.ts:362-398`
 
@@ -202,7 +202,7 @@ See spec §6. Allowlist: the seven containers listed in §4. **Stack restart mus
 ## Discrepancies found in Phase 0 (spec → reality)
 
 1. **Pick-next step 3:** `sent:true` items are not automatically locked. The server tries to recall them from Liquidsoap and returns 409 only if that fails. Attempt the DELETE on every upcoming item.
-2. **Client IP / lockout:** every public-URL client reaches Caddy from nginx through the host port, so they all appear to come from one IP. Live, a test connection showed in `/listeners/connections` as `172.21.0.1`, the Docker network gateway. The admin lockout bucket is therefore **shared by everyone who uses the public URL**. The fix is in `docs/PROXY_PROPOSAL.md`.
+2. **Client IP / lockout:** every public-URL client reaches Caddy from nginx through the host port, so they all appear to come from one IP. Live, a test connection showed in `/listeners/connections` as `172.21.0.1`, the Docker network gateway. The admin lockout bucket was therefore **shared by everyone who used the public URL**. Fixed by `docs/PROXY_PROPOSAL.md` Change 1 (applied 3 Oct 2026). Connection IPs still read `172.21.0.1` until Changes 2–3 (parked).
 3. **Lockout details:** requests with no `Authorization` header count as failures. The counter never decays. During a lockout even the correct password gets **429**, which the app must handle.
 4. **`/stats` is not purely since-boot.** LLM and TTS are rolling 120-call windows since boot, while requests and the LLM day budget survive restarts.
 5. **`listeners` on `/now-playing`** is `{current, peak}`, not a number.
@@ -215,4 +215,6 @@ See spec §6. Allowlist: the seven containers listed in §4. **Stack restart mus
 12. **`/audience` 90-day view** really covers at most 60 days.
 13. **Auto-pick and auto-link toggles** are in memory only and revert to on when the controller restarts. The restart ladder should warn about this.
 14. **The analyzer is on by default**, not optional. The TTS adapter is named `subwave-tts-adapter`.
-15. **The iOS deployment target** must be 17.0 on the **EquinoxControl target** (Build Settings → Minimum Deployments). As of 3 Oct 2026 the saved `project.pbxproj` still has the target at `$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)` and the project level at 27.0. Change it in Xcode, not by hand.
+15. **The iOS deployment target** must be 17.0 on the **EquinoxControl target** (Build Settings → Minimum Deployments). Resolved 3 Oct 2026: the target is now **17.6** in `project.pbxproj` (set in Xcode). The project level is still 27.0, which the target overrides. The code also builds at 17.0.
+16. **Booth feed role:** what Tom and Emma said on air is `role: "segment"`, not `role: "dj"`. In the 3 Oct fixture, all 12 `dj` messages are pick reasoning (`kind: pick`), and the 14 spoken lines are `segment`. The app shows `segment` (plus any `dj` message with a non-empty `meta.say`) as "On air", and everything under "Everything".
+17. **"Nobody listening" is not `streamIdle` at Equinox.** Two separate settings pause things when Icecast reports 0 listeners. `values.llm.pauseWhenEmpty` (**on** at Equinox) stops all DJ LLM work (picks, links, requests) and the auto playlist plays on (`djCallsAllowed()`, `C/broadcast/listeners.ts:239`). `values.stream.idleWhenEmpty` (**off** at Equinox) pauses the whole programme after `idleAfterMinutes` and is the only thing that sets `/state.streamIdle`. Checked live on 4 Oct 2026: 0 listeners, `streamIdle: false`, current and recent tracks `source: "auto"`, nothing queued. `pauseWhenEmpty` appears only in `/settings`, so the app reads it from the one-off credential check, never by polling. Note that a phone playing the stream counts as a listener, so monitoring wakes the DJ.

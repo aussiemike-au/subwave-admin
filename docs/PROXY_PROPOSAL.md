@@ -1,6 +1,6 @@
 # Proposal: real client IPs at Equinox
 
-**Status:** proposal only. Nothing on Docker1 has been changed. Michael applies these changes himself.
+**Status:** Change 1 applied and verified by Michael (3 Oct 2026). Changes 2 and 3 are parked. Michael applies these changes himself.
 Investigated on 3 Oct 2026 using the live station, `~/equinox-web/nginx.conf`, `~/subwave/docker-compose.override.yml`, and the SUB/WAVE v1.16.0 source. The live `docker-compose.yml` is identical to the v1.16.0 file.
 
 ## What actually happens today
@@ -29,7 +29,7 @@ Evidence:
 3. The Listeners table shows `172.21.0.1` for everyone, so per-connection country and dedup are impossible.
 4. **Not affected:** `/audience`. Beacons already read `CF-Connecting-IP` and `CF-IPCountry`, which nginx and Caddy pass through untouched. The landing page simply never sends a beacon (see the API map).
 
-## Change 1: controller keys on CF-Connecting-IP (approved; Michael applies)
+## Change 1: controller keys on CF-Connecting-IP (applied and verified, 3 Oct 2026)
 
 This fixes consequences 1 and 2 on its own. It doesn't depend on the other two changes.
 
@@ -50,7 +50,7 @@ cd ~/subwave && docker compose up -d controller
 - **Effect on the app:** in LAN mode (`:7700` directly, with no CF header), the controller falls back to the left-most XFF. Caddy sets that to the device's real LAN IP, so the phone gets its own bucket, separate from the public one.
 - **Residual risk:** a device on the home LAN that hits `:7700` or `:7710` directly could send a fake `CF-Connecting-IP` to dodge the lockout. Only cloudflared and LAN devices can reach those ports, so this is acceptable for a home network.
 
-## Change 2: nginx forwards the real client in X-Forwarded-For (needed for Change 3)
+## Change 2: nginx forwards the real client in X-Forwarded-For (needed for Change 3; parked)
 
 Today nginx *appends* to whatever XFF arrived. Cloudflare passes a client-supplied XFF through, so the left-most entry is forgeable by anyone on the internet. Make nginx state the client IP authoritatively, using `CF-Connecting-IP`, which Cloudflare sets itself.
 
@@ -83,7 +83,7 @@ cd ~/equinox-web && docker compose exec equinox-web nginx -t && docker compose e
 
 The reload doesn't drop existing stream connections. On its own, this change does nothing visible until Change 3, because Caddy still overwrites XFF.
 
-## Change 3: Caddy trusts the nginx hop (held until Michael approves)
+## Change 3: Caddy trusts the nginx hop (parked)
 
 Trust **only `172.21.0.1/32`**, the `subwave_default` gateway that nginx's hairpin traffic arrives from. Don't use the upstream doc's `private_ranges`: that includes `192.168.0.0/16` and would let any LAN device forge XFF. LAN devices arrive with their real `192.168.2.x` address, so they stay untrusted under the narrow rule.
 
@@ -108,6 +108,6 @@ The Caddyfile is baked into the image, so the change means mounting a copy:
 
 ## Recommended order
 
-1. **Change 1 now.** It's the lockout fix and is low risk.
-2. **Changes 2 and 3 together**, at a quiet time.
+1. ~~**Change 1 now.** It's the lockout fix and is low risk.~~ Done 3 Oct 2026.
+2. **Changes 2 and 3 together**, at a quiet time. Parked.
 3. Later, separately: add the beacon to `~/equinox-web/site/index.html` (snippet in `docs/API_MAP.md`).

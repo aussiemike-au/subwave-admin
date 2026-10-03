@@ -1,0 +1,156 @@
+import Foundation
+
+nonisolated enum SubWaveError: Error, Equatable, Sendable {
+    /// No admin credentials stored. Nothing was sent.
+    case noCredentials
+    /// Credentials are stored but not yet verified. Nothing was sent.
+    case notVerified
+    /// A previous request got 401. Nothing was sent.
+    case credentialsRejected
+    /// 429: every admin request is refused until then, even with the right password.
+    case lockedOut(until: Date)
+    /// 503 `{status:"starting"}`: the controller is booting.
+    case starting
+    case http(status: Int)
+    case transport(String)
+    case decoding(String)
+
+    var message: String {
+        switch self {
+        case .noCredentials: "Admin credentials aren't set."
+        case .notVerified: "Admin credentials haven't been verified yet."
+        case .credentialsRejected: "The admin password was rejected."
+        case .lockedOut: "Admin access is locked out after too many failed attempts."
+        case .starting: "The controller is restarting."
+        case .http(let status): "The server returned HTTP \(status)."
+        case .transport(let detail): detail
+        case .decoding(let detail): "Unexpected response: \(detail)"
+        }
+    }
+
+    /// True for errors the admin gate raised without sending anything.
+    var isGate: Bool {
+        switch self {
+        case .noCredentials, .notVerified, .credentialsRejected, .lockedOut: true
+        default: false
+        }
+    }
+}
+
+/// The one client for Sub Wave's public and admin routes. See docs/API_MAP.md.
+actor SubWaveClient {
+    private let settings: AppSettings
+    private let access: AdminAccess
+    private let urlSession: URLSession
+
+    init(settings: AppSettings, access: AdminAccess) {
+        self.settings = settings
+        self.access = access
+
+        let config = URLSessionConfiguration.ephemeral
+        // Basic auth is set per request. Never let URLSession store or replay it.
+        config.urlCredentialStorage = nil
+        config.httpCookieStorage = nil
+        config.requestCachePolicy = .reloadIgnoringLocalCacheData
+        config.timeoutIntervalForRequest = 15
+        urlSession = URLSession(configuration: config)
+    }
+
+    // MARK: Public routes
+
+    func health() async throws -> HealthResponse { try await get("health") }
+    func nowPlaying() async throws -> NowPlayingResponse { try await get("now-playing") }
+    func state() async throws -> StateResponse { try await get("state") }
+    func session() async throws -> SessionResponse { try await get("session") }
+    func schedule() async throws -> ScheduleResponse { try await get("schedule") }
+
+    // MARK: Admin routes
+
+    /// Checks credentials once with `GET /settings`, as the web admin does, and
+    /// keeps the station policies the Live tab needs. It's heavy server-side, so never poll it.
+    func validateCredentials() async throws {
+        let data = try await send("settings", admin: true, validation: true)
+        if let probe = try? JSONDecoder().decode(SettingsProbe.self, from: data) {
+            await settings.recordPolicy(probe)
+        }
+    }
+
+    func nextChange() async throws -> NextChangeResponse { try await get("schedule/next-change", admin: true) }
+    /// ~1.2 MB per call. Only while the why-panel is open, ≥10 s apart.
+    func debug() async throws -> DebugResponse { try await get("debug", admin: true) }
+    func requests() async throws -> RequestsResponse { try await get("requests", admin: true) }
+    func likes(limit: Int = 30) async throws -> LikesResponse {
+        try await get("likes", query: [URLQueryItem(name: "limit", value: String(limit))], admin: true)
+    }
+    /// Slow (up to ~8 s): four sequential Icecast calls server-side.
+    func connections() async throws -> ConnectionsResponse {
+        try await get("listeners/connections", admin: true, timeout: 20)
+    }
+
+    // MARK: Plumbing
+
+    private func get<T: Decodable & Sendable>(
+        _ path: String,
+        query: [URLQueryItem] = [],
+        admin: Bool = false,
+        timeout: TimeInterval? = nil
+    ) async throws -> T {
+        let data = try await send(path, query: query, admin: admin, timeout: timeout)
+        do {
+            return try JSONDecoder().decode(T.self, from: data)
+        } catch {
+            throw SubWaveError.decoding("\(path): \(error)")
+        }
+    }
+
+    private func send(
+        _ path: String,
+        method: String = "GET",
+        query: [URLQueryItem] = [],
+        admin: Bool,
+        validation: Bool = false,
+        timeout: TimeInterval? = nil
+    ) async throws -> Data {
+        var url = await settings.apiBaseURL.appending(path: path)
+        if !query.isEmpty { url.append(queryItems: query) }
+
+        var request = URLRequest(url: url)
+        request.httpMethod = method
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        if let timeout { request.timeoutInterval = timeout }
+        if admin {
+            // Throws without sending if the gate is closed.
+            let credentials = try await access.permit(validation: validation)
+            request.setValue(credentials.authorizationHeader, forHTTPHeaderField: "Authorization")
+        }
+
+        let data: Data
+        let response: URLResponse
+        do {
+            (data, response) = try await urlSession.data(for: request)
+        } catch let error as URLError where error.code == .cancelled {
+            throw CancellationError()
+        } catch {
+            throw SubWaveError.transport(error.localizedDescription)
+        }
+
+        guard let http = response as? HTTPURLResponse else { throw SubWaveError.transport("No HTTP response.") }
+        switch http.statusCode {
+        case 200..<300:
+            if admin { await access.recordSuccess() }
+            return data
+        case 401 where admin:
+            await access.recordRejected()
+            throw SubWaveError.credentialsRejected
+        case 429 where admin:
+            let seconds = http.value(forHTTPHeaderField: "Retry-After").flatMap(TimeInterval.init) ?? 15 * 60
+            await access.recordLockout(retryAfter: seconds)
+            throw SubWaveError.lockedOut(until: Date.now.addingTimeInterval(seconds))
+        case 503:
+            let body = try? JSONDecoder().decode(HealthResponse.self, from: data)
+            throw body?.status == "starting" ? SubWaveError.starting : SubWaveError.http(status: 503)
+        default:
+            throw SubWaveError.http(status: http.statusCode)
+        }
+    }
+}
