@@ -1,0 +1,1246 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SUB/WAVE API",
+    "version": "latest",
+    "description": "The integration subset of the SUB/WAVE controller HTTP API — station state, listener requests, DJ control, and operational reads. Admin endpoints use HTTP Basic auth (the station's ADMIN_USER / ADMIN_PASS); station-gated reads take the listener password in an x-station-auth header, and need nothing at all on a public station. Explore and try these live at /admin/connect."
+  },
+  "servers": [
+    {
+      "url": "http://10.0.0.1:7700/api",
+      "description": "This station"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "basicAuth": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "The station's ADMIN_USER / ADMIN_PASS."
+      },
+      "stationAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-station-auth",
+        "description": "The station's listener password (Settings → Privacy). Only required while a privacy lock is on; a public station accepts these reads with no credential."
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Liveness probe",
+        "description": "Cheap liveness check. Returns as soon as the controller is up. Use it for uptime monitors and readiness gates.",
+        "tags": [
+          "public-read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "on-air"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/now-playing": {
+      "get": {
+        "summary": "Current track + station context",
+        "description": "The live track (title/artist/album, cover-art id, genre/BPM/key/mood when the track is analysed), station context (time, weather, dominant mood), the on-air DJ persona and any active show, live listener count, and a structured `stream` descriptor listing which mounts are live. This is the primary feed for now-playing displays and metadata sensors.",
+        "tags": [
+          "public-read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "nowPlaying": {
+                    "title": "Midnight City",
+                    "artist": "M83",
+                    "album": "Hurry Up, We're Dreaming",
+                    "subsonic_id": "a1b2c3",
+                    "genre": "Synthpop",
+                    "bpm": 105,
+                    "musicalKey": "F#m",
+                    "moods": [
+                      "nocturnal",
+                      "euphoric"
+                    ]
+                  },
+                  "context": {
+                    "time": "evening",
+                    "weather": "clear",
+                    "dominantMood": "nocturnal"
+                  },
+                  "dj": {
+                    "name": "Frequency",
+                    "tagline": "after-dark selector",
+                    "station": "SUB/WAVE"
+                  },
+                  "activeShow": null,
+                  "listeners": 3,
+                  "streamOnline": true,
+                  "stream": {
+                    "mount": "/stream.mp3",
+                    "format": "mp3",
+                    "bitrate": 128,
+                    "opusEnabled": false,
+                    "flacEnabled": false,
+                    "aacEnabled": false
+                  },
+                  "llmTokens": 184213,
+                  "timezone": "Europe/London"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/state": {
+      "get": {
+        "summary": "Queue, history & DJ log",
+        "description": "The upcoming queue, recent play history, and the DJ booth log (last 50 entries), plus the active theme id and station timezone. Polled by the web player every 5s alongside /now-playing.",
+        "tags": [
+          "public-read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "current": {
+                    "title": "Midnight City",
+                    "artist": "M83",
+                    "source": "auto",
+                    "startedAt": 1720000000000
+                  },
+                  "upcoming": [
+                    {
+                      "title": "Open Eye Signal",
+                      "artist": "Jon Hopkins",
+                      "requestedBy": "auto"
+                    }
+                  ],
+                  "history": [
+                    {
+                      "title": "Nightcall",
+                      "artist": "Kavinsky"
+                    }
+                  ],
+                  "djLog": [
+                    {
+                      "t": 1720000000000,
+                      "kind": "pick",
+                      "text": "picked Open Eye Signal"
+                    }
+                  ],
+                  "autoPick": true,
+                  "autoLink": true,
+                  "theme": {
+                    "active": "midnight"
+                  },
+                  "timezone": "Europe/London"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dj": {
+      "get": {
+        "summary": "On-air DJ persona",
+        "description": "The effective DJ persona right now — name, tagline, soul blurb, talk frequency, DJ-mode flag, avatar URL, and station name. Reflects the active show's persona when a show is on air. `location` is the station's on-air location, which operators may deliberately set to a broad area — treat it as approximate, never as a precise position.",
+        "tags": [
+          "public-read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "name": "Frequency",
+                  "tagline": "after-dark selector",
+                  "soul": "warm, unhurried, knows the deep cuts",
+                  "frequency": "moderate",
+                  "djMode": true,
+                  "station": "SUB/WAVE",
+                  "location": "London"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schedule": {
+      "get": {
+        "summary": "Weekly show schedule",
+        "description": "The listener-facing week view: show definitions, the 7×24 grid, and a persona index (id/name/tagline/avatar), painted in the station's timezone. Each show carries `guestPersonaIds` — guest co-hosts, resolved against the live roster — which you join against the persona index by id. Persona `soul` blurbs are included only when the operator turns on Settings → Station → publish persona souls (`soulsPublished` reports which). No admin-only fields.",
+        "tags": [
+          "public-read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "personas": [
+                    {
+                      "id": "frequency",
+                      "name": "Frequency",
+                      "tagline": "after-dark selector",
+                      "avatar": "/persona-avatar/frequency"
+                    }
+                  ],
+                  "shows": [
+                    {
+                      "id": "late-shift",
+                      "name": "The Late Shift",
+                      "topic": "after-hours",
+                      "mood": "nocturnal",
+                      "personaId": "frequency",
+                      "guestPersonaIds": [
+                        "nyx"
+                      ]
+                    }
+                  ],
+                  "schedule": {
+                    "mon": [],
+                    "tue": []
+                  },
+                  "soulsPublished": false,
+                  "timezone": "Europe/London"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/personas": {
+      "get": {
+        "summary": "DJ roster",
+        "description": "The station's full DJ roster in one request — id, name, tagline and avatar URL for every persona, for a \"meet the DJs\" page. Each persona's `soul` blurb rides along only when the operator turns on Settings → Station → publish persona souls (`soulsPublished` reports which). `activePersonaId` is the operator-selected persona; a scheduled show can put a different one on air, so use /dj for who is actually speaking right now.",
+        "tags": [
+          "public-read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "personas": [
+                    {
+                      "id": "frequency",
+                      "name": "Frequency",
+                      "tagline": "after-dark selector",
+                      "avatar": "/persona-avatar/frequency"
+                    }
+                  ],
+                  "activePersonaId": "frequency",
+                  "soulsPublished": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/session": {
+      "get": {
+        "summary": "Live DJ session feed",
+        "description": "The current DJ session header plus a bounded tail (last 120) of its chat-history turns ({ t, role, kind, text }). Powers the player Booth feed. Returns nulls when no session is live.",
+        "tags": [
+          "public-read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "session": {
+                    "id": "auto:evening:nocturnal:1720000000",
+                    "kind": "auto",
+                    "startedAt": 1720000000000,
+                    "show": null
+                  },
+                  "messages": [
+                    {
+                      "t": 1720000000000,
+                      "role": "assistant",
+                      "kind": "link",
+                      "text": "Two from the after-dark shelf..."
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cover/{id}": {
+      "get": {
+        "summary": "Cover-art proxy",
+        "description": "Proxies Subsonic cover art for a track id (from now-playing's `subsonic_id`) so clients get artwork without the Navidrome credentials. Heavily cached. Returns an image, not JSON.",
+        "tags": [
+          "public-read"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Subsonic track/cover id",
+            "schema": {
+              "type": "string"
+            },
+            "example": "a1b2c3"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": "<binary image/jpeg>"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/listen.pls": {
+      "get": {
+        "summary": "PLS tune-in file",
+        "description": "A one-paste .pls playlist for hardware/software players (Sonos, VLC, car receivers). Wraps the always-served MP3 mount first, appending any enabled optional mounts. Returns audio/x-scpls text.",
+        "tags": [
+          "public-read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": "[playlist]\nNumberOfEntries=1\nFile1=https://radio.example.com/stream.mp3\nTitle1=SUB/WAVE\n"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/listen.m3u": {
+      "get": {
+        "summary": "M3U tune-in file",
+        "description": "The M3U counterpart to /listen.pls — the same mount list as an .m3u playlist for players that prefer it.",
+        "tags": [
+          "public-read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": "#EXTM3U\n#EXTINF:-1,SUB/WAVE\nhttps://radio.example.com/stream.mp3\n"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/similar-tracks": {
+      "get": {
+        "summary": "Tracks that sound like this one",
+        "description": "CLAP \"sounds like\" neighbours for a seed track — matched on the actual sound (timbre, instrumentation, production, energy), not on tags, so it works for instrumentals and non-English tracks. Pass `id` (a track id, e.g. now-playing's `subsonic_id`) or `q` (free text resolved to a seed). Gated by the STATION password, not the admin one: open on a public station, and on a private one send it as an `x-station-auth` header (preferred), an `Authorization: Bearer` token, or an `?auth=` query param — the last only where a header is not available, since a query string lands in proxy access logs. Never-play tracks are already filtered out. It never errors on a library without audio analysis — `results` comes back empty with a `reason` (`no-audio-index`, `seed-not-found`, `seed-not-analysed`, `no-neighbours`).",
+        "tags": [
+          "station-read"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "description": "Seed track id (preferred over q)",
+            "schema": {
+              "type": "string"
+            },
+            "example": "a1b2c3"
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Free text resolved to a seed track",
+            "schema": {
+              "type": "string"
+            },
+            "example": "jon hopkins immunity"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "How many results (1–50, default 12)",
+            "schema": {
+              "type": "number"
+            },
+            "example": 12
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "seed": {
+                    "id": "a1b2c3",
+                    "title": "Open Eye Signal",
+                    "artist": "Jon Hopkins"
+                  },
+                  "results": [
+                    {
+                      "id": "d4e5f6",
+                      "title": "Cirrus",
+                      "artist": "Bonobo",
+                      "album": "The North Borders",
+                      "year": 2013,
+                      "genre": "Electronic, Downtempo",
+                      "genres": [
+                        "Electronic",
+                        "Downtempo"
+                      ],
+                      "duration": 292,
+                      "moods": [
+                        "hypnotic"
+                      ],
+                      "energy": "medium",
+                      "bpm": 112,
+                      "musicalKey": "Am",
+                      "instrumental": true,
+                      "similarity": 0.87
+                    }
+                  ],
+                  "reason": "ok",
+                  "message": null
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "stationAuth": []
+          }
+        ]
+      }
+    },
+    "/request": {
+      "post": {
+        "summary": "Submit a song request",
+        "description": "Submit a free-text request (\"something slower\", \"play some Bowie\"). Returns a 202 receipt with a requestId immediately; the booth resolves it asynchronously. Poll GET /request/:id for the result. Rate-limited and paused when nobody is listening.",
+        "tags": [
+          "mutates-air"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "requestId": "4f3c…",
+                  "status": "pending"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "text": "something slower than this",
+                "name": "alex"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/request/{id}": {
+      "get": {
+        "summary": "Poll a request outcome",
+        "description": "Poll the outcome of a submitted request. Status walks pending → resolved | rejected | failed. When resolved, carries the matched track and its queue position. 404 (status \"unknown\") means stop polling.",
+        "tags": [
+          "public-read"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "requestId from POST /request",
+            "schema": {
+              "type": "string"
+            },
+            "example": "4f3c…"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "resolved",
+                  "success": true,
+                  "ack": "Cooling it down — here's Jon Hopkins.",
+                  "track": {
+                    "title": "Open Eye Signal",
+                    "artist": "Jon Hopkins"
+                  },
+                  "queuePosition": 1,
+                  "message": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dj/say": {
+      "post": {
+        "summary": "Make the DJ speak",
+        "description": "Speak text on air now. mode \"raw\" reads it verbatim; mode \"styled\" runs it through the DJ voice first. Optional `sfx` plays a stinger under the voice. Heavy-ducked over the music.",
+        "tags": [
+          "mutates-air"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true,
+                  "mode": "raw",
+                  "kind": "dj-speak",
+                  "spoken": "Locked in on the frequency — more after this.",
+                  "sfx": null
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "text": "Locked in on the frequency — more after this.",
+                "mode": "raw",
+                "kind": "dj-speak"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dj/segment": {
+      "post": {
+        "summary": "Fire a voice segment",
+        "description": "Trigger a canned segment on demand: station-id, hourly, link, banter, or the programme-intro/feature/outro beats. Show-bound segments need the matching show on air. Bypasses the frequency/budget gates — an explicit operator press always fires.",
+        "tags": [
+          "mutates-air"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true,
+                  "type": "station-id",
+                  "spoken": "You're locked into SUB/WAVE."
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "type": "station-id"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dj/skill": {
+      "post": {
+        "summary": "Run a skill segment",
+        "description": "Run a named between-track skill (weather, news, curiosity, a custom skill, …) on demand. The segment director gathers real data and the DJ reads it on air.",
+        "tags": [
+          "mutates-air"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true,
+                  "name": "weather",
+                  "spoken": "Clear and cool over London tonight..."
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "name": "weather"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dj/skip": {
+      "post": {
+        "summary": "Skip the current track",
+        "description": "Force-end the current track (operator override). There is no listener-facing skip by design — this is admin-only.",
+        "tags": [
+          "mutates-air"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/dj/queue-track": {
+      "post": {
+        "summary": "Queue an exact track",
+        "description": "Push a specific track (an id + title from /dj/search or /dj/recent) to the queue. No DJ intro is generated. Bypasses the dedup guard, so a deliberate manual queue always fires.",
+        "tags": [
+          "mutates-air"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true,
+                  "queuePosition": 2,
+                  "track": {
+                    "title": "Open Eye Signal",
+                    "artist": "Jon Hopkins"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "id": "a1b2c3",
+                "title": "Open Eye Signal",
+                "artist": "Jon Hopkins",
+                "album": "Immunity"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dj/queue-block": {
+      "post": {
+        "summary": "Queue a whole album or artist block",
+        "description": "Queue a whole album, or a run of tracks by one artist, as ONE operator action. Say which with a trackId from any admin row (the server resolves the album/artist off it), a pre-resolved id, or — for an artist — a name. An album is queued in its own disc/track order and cannot be shuffled or limited; an artist block takes `limit` (default 10) and an optional order: 'shuffle'. Capped at 30 tracks, with any truncation reported. The never-play blocklist is NOT bypassed: blocked tracks are skipped, named in `skipped`, and the rest queue. `runsPastShowChange` is a warning only — nothing is cut.",
+        "tags": [
+          "mutates-air"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true,
+                  "kind": "album",
+                  "blockId": "0d9f…",
+                  "label": "Immunity — Jon Hopkins",
+                  "queued": 11,
+                  "queuePosition": 1,
+                  "truncated": 0,
+                  "skipped": [],
+                  "runsPastShowChange": null
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "kind": "album",
+                "trackId": "a1b2c3"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dj/queue/block/{blockId}": {
+      "delete": {
+        "summary": "Cancel the rest of a queued block",
+        "description": "Remove every not-yet-aired track from a block queued by /dj/queue-block — the inverse of the one press that queued it. Partial success is normal, not an error: a track Liquidsoap has already taken out of its queue plays out and is reported in `kept` (use /dj/skip for that one).",
+        "tags": [
+          "mutates-air"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "removed": 8,
+                  "kept": 1,
+                  "label": "Immunity — Jon Hopkins"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/dj/refresh-playlist": {
+      "post": {
+        "summary": "Rebuild fallback playlist",
+        "description": "Rebuild the Liquidsoap fallback auto-playlist for the current mood now, instead of waiting for the scheduled refresh. Does not interrupt the current track.",
+        "tags": [
+          "admin-read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/dj/search": {
+      "get": {
+        "summary": "Search the library",
+        "description": "Search the music library by title/artist/album terms. Returns up to 12 queue-ready tracks (id, title, artist, album, year, genre, duration, stored moods/energy). Feed the results into /dj/queue-track.",
+        "tags": [
+          "admin-read"
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Search terms",
+            "schema": {
+              "type": "string"
+            },
+            "example": "jon hopkins"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "results": [
+                    {
+                      "id": "a1b2c3",
+                      "title": "Open Eye Signal",
+                      "artist": "Jon Hopkins",
+                      "album": "Immunity",
+                      "year": 2013,
+                      "genre": "Electronic",
+                      "duration": 468,
+                      "moods": [
+                        "hypnotic"
+                      ],
+                      "energy": 0.6
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/dj/recent": {
+      "get": {
+        "summary": "Recently added tracks",
+        "description": "The most recently added tracks, expanded from the newest albums and flattened into queue-ready /dj/search-shaped objects.",
+        "tags": [
+          "admin-read"
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "How many tracks (1–50, default 20)",
+            "schema": {
+              "type": "number"
+            },
+            "example": 20
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "results": [
+                    {
+                      "id": "d4e5f6",
+                      "title": "Tape Loop",
+                      "artist": "Morcheeba",
+                      "album": "Big Calm",
+                      "year": 1998
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/dj/playlists": {
+      "get": {
+        "summary": "Navidrome playlists",
+        "description": "The operator's Navidrome playlists (id, name, songCount) — used by the show editor's playlist-anchor picker.",
+        "tags": [
+          "admin-read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "results": [
+                    {
+                      "id": "pl-42",
+                      "name": "Late Night",
+                      "songCount": 84
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/dj/skills": {
+      "get": {
+        "summary": "List skill segments",
+        "description": "The DJ's between-track skill catalogue — the built-ins (weather, news, traffic, curiosity, …) plus any custom skills, with their labels and cooldowns. Names feed POST /dj/skill.",
+        "tags": [
+          "admin-read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "skills": [
+                    {
+                      "kind": "weather",
+                      "label": "Weather",
+                      "cooldownMin": 60
+                    },
+                    {
+                      "kind": "news",
+                      "label": "News",
+                      "cooldownMin": 90
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/sfx": {
+      "get": {
+        "summary": "List sound effects",
+        "description": "The sound-effect stinger library (name + description) plus whether the generator (ElevenLabs) is configured. Names feed POST /sfx/:name/play.",
+        "tags": [
+          "admin-read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "sfx": [
+                    {
+                      "name": "whoosh",
+                      "description": "transition whoosh"
+                    }
+                  ],
+                  "generatorReady": true
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/sfx/{name}/play": {
+      "post": {
+        "summary": "Play a sound effect",
+        "description": "Play a named stinger on air now, ducked under any voice. 400 if the name is unknown.",
+        "tags": [
+          "mutates-air"
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "description": "Sound-effect name from GET /sfx",
+            "schema": {
+              "type": "string"
+            },
+            "example": "whoosh"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/jingles": {
+      "get": {
+        "summary": "List jingles",
+        "description": "The jingle library — idents, sweepers and event announcements. Unlike sound effects these have no length cap. Filenames feed POST /jingles/:filename/play.",
+        "tags": [
+          "admin-read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "jingles": [
+                    {
+                      "filename": "jingle_a1b2c3d4.wav",
+                      "text": "Doors close at eleven",
+                      "source": "upload"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/jingles/{filename}/play": {
+      "post": {
+        "summary": "Air a jingle",
+        "description": "Queue a jingle to air at the next safe track boundary, at full level with the programme yielding to it. Use this rather than POST /sfx/:name/play for anything longer than a stinger — an effect is mixed UNDER the music and capped at 10s. Queued, not instant: the station never cuts a song off mid-play, and active speech or a bed/track pair defers it. 404 if the filename is unknown; 409 if that jingle is already queued and has not aired — the queue has no cancel, so a retried call would air the announcement twice.",
+        "tags": [
+          "mutates-air"
+        ],
+        "parameters": [
+          {
+            "name": "filename",
+            "in": "path",
+            "required": true,
+            "description": "Jingle filename from GET /jingles",
+            "schema": {
+              "type": "string"
+            },
+            "example": "jingle_a1b2c3d4.wav"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true,
+                  "filename": "jingle_a1b2c3d4.wav"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/stats": {
+      "get": {
+        "summary": "Station stats rollup",
+        "description": "LLM call summary (provider, model, latency, daily token budget), TTS summary, DJ-log rollup, and request stats. The data behind the admin Dash and Stats pages.",
+        "tags": [
+          "admin-read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "t": "2026-07-07T20:00:00.000Z",
+                  "llm": {
+                    "provider": "ollama",
+                    "activeModel": "llama3.1:8b",
+                    "calls": 42,
+                    "budget": {
+                      "enabled": false
+                    }
+                  },
+                  "tts": {
+                    "calls": 88,
+                    "engine": "piper"
+                  },
+                  "requests": {
+                    "total": 12,
+                    "resolved": 9
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/listeners": {
+      "get": {
+        "summary": "Listener history",
+        "description": "Current listener count plus a time-series of samples over the requested window (sinceMinutes, capped at one week) and total bytes served. Powers the listener sparkline.",
+        "tags": [
+          "admin-read"
+        ],
+        "parameters": [
+          {
+            "name": "sinceMinutes",
+            "in": "query",
+            "required": false,
+            "description": "Window in minutes (5 … 10080, default 1440)",
+            "schema": {
+              "type": "number"
+            },
+            "example": 1440
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "current": 3,
+                  "sinceMinutes": 1440,
+                  "bytes": 1048576,
+                  "samples": [
+                    {
+                      "t": 1720000000000,
+                      "listeners": 2
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/listeners/connections": {
+      "get": {
+        "summary": "Live listener connections",
+        "description": "Per-listener detail (IP, mount, user-agent, connected-for) read from Icecast's admin interface, deduped by IP+UA. 502 if Icecast admin is unreachable.",
+        "tags": [
+          "admin-read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "count": 1,
+                  "connections": [
+                    {
+                      "ip": "10.0.0.2",
+                      "mount": "/stream.mp3",
+                      "userAgent": "Sonos",
+                      "connectedFor": 3600
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    }
+  }
+}

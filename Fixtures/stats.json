@@ -1,0 +1,339 @@
+{
+  "t": "2026-10-03T12:35:53.178Z",
+  "llm": {
+    "window": 120,
+    "count": 82,
+    "ok": 82,
+    "failed": 0,
+    "successRate": 1,
+    "latency": {
+      "avg": 4611,
+      "p50": 3854,
+      "p95": 12261,
+      "max": 19145
+    },
+    "tokens": {
+      "input": 591608,
+      "output": 8343,
+      "total": 599951
+    },
+    "cost": {
+      "usd": 0,
+      "complete": false
+    },
+    "byKind": [
+      {
+        "kind": "djAgentPick",
+        "count": 40,
+        "ok": 40,
+        "avgMs": 6971,
+        "tokens": 524182
+      },
+      {
+        "kind": "generateStationId",
+        "count": 17,
+        "ok": 17,
+        "avgMs": 2113,
+        "tokens": 22900
+      },
+      {
+        "kind": "generatePersonaLink",
+        "count": 11,
+        "ok": 11,
+        "avgMs": 1596,
+        "tokens": 20463
+      },
+      {
+        "kind": "djAgentSegment",
+        "count": 5,
+        "ok": 5,
+        "avgMs": 3778,
+        "tokens": 20291
+      },
+      {
+        "kind": "generateHourlyTime",
+        "count": 5,
+        "ok": 5,
+        "avgMs": 2679,
+        "tokens": 6960
+      },
+      {
+        "kind": "generateProgrammeFeature",
+        "count": 2,
+        "ok": 2,
+        "avgMs": 2518,
+        "tokens": 2966
+      },
+      {
+        "kind": "generateProgrammeIntro",
+        "count": 1,
+        "ok": 1,
+        "avgMs": 2528,
+        "tokens": 1241
+      },
+      {
+        "kind": "generateProgrammePlan",
+        "count": 1,
+        "ok": 1,
+        "avgMs": 5892,
+        "tokens": 948
+      }
+    ],
+    "byModel": [
+      {
+        "model": "openai:gpt-5-mini",
+        "count": 82,
+        "tokens": 599951,
+        "costUsd": 0,
+        "priced": false
+      }
+    ],
+    "agent": {
+      "calls": 0,
+      "avgSteps": 0,
+      "avgTools": 0
+    },
+    "provider": "openai",
+    "activeModel": "openai:gpt-5-mini",
+    "agentTimeoutMs": 45000,
+    "budget": {
+      "enabled": false,
+      "cap": 0,
+      "softPct": 80,
+      "exemptRequests": true,
+      "usedToday": 2220777,
+      "remaining": null,
+      "mode": "normal"
+    }
+  },
+  "tts": {
+    "window": 120,
+    "count": 39,
+    "ok": 39,
+    "failed": 0,
+    "fellBack": 1,
+    "fallbackRate": 0.02564102564102564,
+    "latency": {
+      "avg": 34436,
+      "p50": 19786,
+      "p95": 125047,
+      "max": 181372
+    },
+    "chars": 6473,
+    "byEngine": [
+      {
+        "engine": "remote",
+        "count": 38,
+        "ok": 38,
+        "avgMs": 30569,
+        "chars": 6370
+      },
+      {
+        "engine": "cloud",
+        "count": 1,
+        "ok": 1,
+        "avgMs": 181372,
+        "chars": 103
+      }
+    ],
+    "byKind": [
+      {
+        "kind": "station-id",
+        "count": 17,
+        "ok": 17,
+        "avgMs": 43238,
+        "chars": 1753
+      },
+      {
+        "kind": "link",
+        "count": 11,
+        "ok": 11,
+        "avgMs": 23459,
+        "chars": 1819
+      },
+      {
+        "kind": "hourly-check",
+        "count": 5,
+        "ok": 5,
+        "avgMs": 27445,
+        "chars": 449
+      },
+      {
+        "kind": "library-deep-cut",
+        "count": 3,
+        "ok": 3,
+        "avgMs": 17974,
+        "chars": 709
+      },
+      {
+        "kind": "programme-feature",
+        "count": 2,
+        "ok": 2,
+        "avgMs": 76685,
+        "chars": 1448
+      },
+      {
+        "kind": "programme-intro",
+        "count": 1,
+        "ok": 1,
+        "avgMs": 5383,
+        "chars": 295
+      }
+    ]
+  },
+  "djLog": {
+    "count": 200,
+    "byKind": [
+      {
+        "kind": "playing",
+        "count": 37
+      },
+      {
+        "kind": "scheduler",
+        "count": 35
+      },
+      {
+        "kind": "ai-pick",
+        "count": 34
+      },
+      {
+        "kind": "queued",
+        "count": 34
+      },
+      {
+        "kind": "mix",
+        "count": 27
+      },
+      {
+        "kind": "station-id",
+        "count": 13
+      },
+      {
+        "kind": "link",
+        "count": 10
+      },
+      {
+        "kind": "hourly-check",
+        "count": 5
+      },
+      {
+        "kind": "library-deep-cut",
+        "count": 3
+      },
+      {
+        "kind": "programme-feature",
+        "count": 1
+      },
+      {
+        "kind": "programme-intro",
+        "count": 1
+      }
+    ]
+  },
+  "requests": {
+    "window": 150,
+    "count": 150,
+    "resolved": 150,
+    "failed": 0,
+    "successRate": 1,
+    "latency": {
+      "avg": 8070,
+      "p50": 6951,
+      "p95": 16136,
+      "max": 27875
+    },
+    "artistMiss": {
+      "count": 7,
+      "rate": 0.04666666666666667
+    },
+    "byPath": [
+      {
+        "path": "agent",
+        "count": 120,
+        "ok": 120
+      },
+      {
+        "path": "cascade",
+        "count": 26,
+        "ok": 26
+      },
+      {
+        "path": "more-like-this",
+        "count": 4,
+        "ok": 4
+      }
+    ],
+    "byPickSource": [
+      {
+        "source": "agent",
+        "count": 120
+      },
+      {
+        "source": "language-genre:Malaysian & Filipino",
+        "count": 8
+      },
+      {
+        "source": "search",
+        "count": 6
+      },
+      {
+        "source": "language-genre:Malaysian & Filipino:already-queued",
+        "count": 5
+      },
+      {
+        "source": "more-like-this",
+        "count": 3
+      },
+      {
+        "source": "artist-sort",
+        "count": 3
+      },
+      {
+        "source": "genre:Pop Metal",
+        "count": 3
+      },
+      {
+        "source": "artist-sort:already-queued",
+        "count": 1
+      },
+      {
+        "source": "more-like-this:already-queued",
+        "count": 1
+      }
+    ],
+    "topRequesters": [
+      {
+        "requester": "anon",
+        "count": 131
+      },
+      {
+        "requester": "Van",
+        "count": 8
+      },
+      {
+        "requester": "Panther",
+        "count": 5
+      },
+      {
+        "requester": "Никита",
+        "count": 2
+      },
+      {
+        "requester": "Goofy",
+        "count": 1
+      },
+      {
+        "requester": "maxim",
+        "count": 1
+      },
+      {
+        "requester": "Desktop",
+        "count": 1
+      },
+      {
+        "requester": "Chuck",
+        "count": 1
+      }
+    ]
+  }
+}

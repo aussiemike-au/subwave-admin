@@ -1,0 +1,324 @@
+{
+  "sinceMinutes": 43200,
+  "sessions": 178,
+  "referrers": [
+    {
+      "source": "direct",
+      "count": 68
+    },
+    {
+      "source": "app-android",
+      "count": 52
+    },
+    {
+      "source": "app-ios",
+      "count": 41
+    },
+    {
+      "source": "desktop",
+      "count": 5
+    },
+    {
+      "source": "facebook.com",
+      "count": 4
+    },
+    {
+      "source": "10.0.0.1",
+      "count": 4
+    },
+    {
+      "source": "m.facebook.com",
+      "count": 2
+    },
+    {
+      "source": "google.com",
+      "count": 1
+    },
+    {
+      "source": "equinoxradio.app",
+      "count": 1
+    }
+  ],
+  "countries": [
+    {
+      "country": "US",
+      "count": 32
+    },
+    {
+      "country": "AU",
+      "count": 20
+    },
+    {
+      "country": "PH",
+      "count": 16
+    },
+    {
+      "country": "CN",
+      "count": 16
+    },
+    {
+      "country": "JP",
+      "count": 13
+    },
+    {
+      "country": "FI",
+      "count": 9
+    },
+    {
+      "country": "GB",
+      "count": 8
+    },
+    {
+      "country": "DE",
+      "count": 6
+    },
+    {
+      "country": "NL",
+      "count": 5
+    },
+    {
+      "country": "SE",
+      "count": 4
+    },
+    {
+      "country": "UY",
+      "count": 4
+    },
+    {
+      "country": "PL",
+      "count": 3
+    },
+    {
+      "country": "TR",
+      "count": 3
+    },
+    {
+      "country": "IE",
+      "count": 2
+    },
+    {
+      "country": "IN",
+      "count": 2
+    },
+    {
+      "country": "ES",
+      "count": 2
+    },
+    {
+      "country": "KR",
+      "count": 2
+    },
+    {
+      "country": "SV",
+      "count": 1
+    },
+    {
+      "country": "BY",
+      "count": 1
+    },
+    {
+      "country": "AM",
+      "count": 1
+    },
+    {
+      "country": "CZ",
+      "count": 1
+    },
+    {
+      "country": "ZA",
+      "count": 1
+    },
+    {
+      "country": "IL",
+      "count": 1
+    },
+    {
+      "country": "AT",
+      "count": 1
+    },
+    {
+      "country": "MX",
+      "count": 1
+    },
+    {
+      "country": "BR",
+      "count": 1
+    },
+    {
+      "country": "KG",
+      "count": 1
+    },
+    {
+      "country": "AR",
+      "count": 1
+    },
+    {
+      "country": "RU",
+      "count": 1
+    },
+    {
+      "country": "SI",
+      "count": 1
+    },
+    {
+      "country": "FR",
+      "count": 1
+    },
+    {
+      "country": "KE",
+      "count": 1
+    },
+    {
+      "country": "CA",
+      "count": 1
+    },
+    {
+      "country": "BO",
+      "count": 1
+    },
+    {
+      "country": "NO",
+      "count": 1
+    }
+  ],
+  "paths": [
+    {
+      "path": "/app",
+      "count": 93
+    },
+    {
+      "path": "/",
+      "count": 71
+    },
+    {
+      "path": "/listen",
+      "count": 9
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-09-03",
+      "sessions": 7
+    },
+    {
+      "date": "2026-09-04",
+      "sessions": 4
+    },
+    {
+      "date": "2026-09-05",
+      "sessions": 5
+    },
+    {
+      "date": "2026-09-06",
+      "sessions": 7
+    },
+    {
+      "date": "2026-09-07",
+      "sessions": 14
+    },
+    {
+      "date": "2026-09-08",
+      "sessions": 4
+    },
+    {
+      "date": "2026-09-09",
+      "sessions": 5
+    },
+    {
+      "date": "2026-09-10",
+      "sessions": 1
+    },
+    {
+      "date": "2026-09-11",
+      "sessions": 5
+    },
+    {
+      "date": "2026-09-12",
+      "sessions": 9
+    },
+    {
+      "date": "2026-09-13",
+      "sessions": 4
+    },
+    {
+      "date": "2026-09-14",
+      "sessions": 7
+    },
+    {
+      "date": "2026-09-15",
+      "sessions": 6
+    },
+    {
+      "date": "2026-09-16",
+      "sessions": 6
+    },
+    {
+      "date": "2026-09-17",
+      "sessions": 4
+    },
+    {
+      "date": "2026-09-18",
+      "sessions": 6
+    },
+    {
+      "date": "2026-09-19",
+      "sessions": 4
+    },
+    {
+      "date": "2026-09-20",
+      "sessions": 6
+    },
+    {
+      "date": "2026-09-21",
+      "sessions": 6
+    },
+    {
+      "date": "2026-09-22",
+      "sessions": 9
+    },
+    {
+      "date": "2026-09-23",
+      "sessions": 11
+    },
+    {
+      "date": "2026-09-24",
+      "sessions": 2
+    },
+    {
+      "date": "2026-09-25",
+      "sessions": 5
+    },
+    {
+      "date": "2026-09-26",
+      "sessions": 4
+    },
+    {
+      "date": "2026-09-27",
+      "sessions": 4
+    },
+    {
+      "date": "2026-09-28",
+      "sessions": 5
+    },
+    {
+      "date": "2026-09-29",
+      "sessions": 4
+    },
+    {
+      "date": "2026-09-30",
+      "sessions": 1
+    },
+    {
+      "date": "2026-10-01",
+      "sessions": 8
+    },
+    {
+      "date": "2026-10-02",
+      "sessions": 5
+    },
+    {
+      "date": "2026-10-03",
+      "sessions": 10
+    }
+  ]
+}

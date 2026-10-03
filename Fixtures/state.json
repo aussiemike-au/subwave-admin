@@ -1,0 +1,1073 @@
+{
+  "current": {
+    "subsonic_id": "ibSy34K6Cwxkf9LtG6GGSE",
+    "title": "Mysticism (Jamie Stevens Remix)",
+    "artist": "Li-Polymer",
+    "album": "Mysticism",
+    "requestedBy": null,
+    "source": "ai",
+    "startedAt": "2026-10-03T12:28:35.481Z",
+    "queuedAt": "2026-10-03T12:18:27.757Z",
+    "sent": true
+  },
+  "upcoming": [
+    {
+      "subsonic_id": "wqp0GSgMChmdpZhvIml26I",
+      "title": "Seaside Atmosphere",
+      "artist": "Stef, Pako and Frederick",
+      "album": "Northern Exposure: Expeditions [Disc 2]",
+      "requestedBy": null,
+      "queuedAt": "2026-10-03T12:26:46.235Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "slZwItK1NKuAo9oLJO17kW",
+      "title": "Heaven Scent",
+      "artist": "Bedrock",
+      "album": "Bedrock [Disc 2]",
+      "requestedBy": null,
+      "queuedAt": "2026-10-03T12:34:03.526Z",
+      "sent": false
+    }
+  ],
+  "history": [
+    {
+      "subsonic_id": "998HMrvN41kqDzzSEHSFNu",
+      "title": "Substance (Matter Remix)",
+      "artist": "Napalm, d-phrag",
+      "album": "Substance",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T12:20:03.822Z",
+      "endedAt": "2026-10-03T12:28:35.481Z",
+      "queuedAt": "2026-10-03T12:09:44.478Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "dTyTOHcoWUFwxsjuiqEooi",
+      "title": "Space Between (Original Mix)",
+      "artist": "GMJ, Matter",
+      "album": "Superposition",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T12:11:17.989Z",
+      "endedAt": "2026-10-03T12:20:03.822Z",
+      "queuedAt": "2026-10-03T12:01:10.242Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "ma4QTJxkq0f4N9ryuoIgh3",
+      "title": "Held Over (Rise and Fall Remix)",
+      "artist": "Andre Sobota",
+      "album": "Held Over (Particles Edition)",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T12:03:01.265Z",
+      "endedAt": "2026-10-03T12:11:17.989Z",
+      "queuedAt": "2026-10-03T11:51:58.979Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "OVPNuVFhn7dKrtMNrsQn7d",
+      "title": "Another World (Petar Dundov Remix)",
+      "artist": "Andrologic",
+      "album": "Another World",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T11:53:40.135Z",
+      "endedAt": "2026-10-03T12:03:01.265Z",
+      "queuedAt": "2026-10-03T11:44:35.648Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "M54tTUk0f2ZtguFhweKCZ4",
+      "title": "Strange (Original Mix)",
+      "artist": "David Podhel",
+      "album": "Mysterious",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T11:46:17.504Z",
+      "endedAt": "2026-10-03T11:53:40.135Z",
+      "queuedAt": "2026-10-03T11:35:50.681Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "q8BMwZ921RtvA0plWzOVEd",
+      "title": "Castalia (Original Mix)",
+      "artist": "Persya",
+      "album": "Castalia",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T11:37:40.872Z",
+      "endedAt": "2026-10-03T11:46:17.504Z",
+      "queuedAt": "2026-10-03T11:27:51.267Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "BWaBgud92UdZT3Et2LtQYG",
+      "title": "Melodia (Original Mix)",
+      "artist": "AndrewzVee",
+      "album": "Melodia",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T11:29:39.273Z",
+      "endedAt": "2026-10-03T11:37:40.872Z",
+      "queuedAt": "2026-10-03T11:19:45.081Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "OeXZGTpkWHzSAcnEezcgAH",
+      "title": "Sendher (Simos Tagias Remix)",
+      "artist": "Luc Angenehm",
+      "album": "Kaiserkraft (Simos Tagias, Michael A Remixes)",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T11:21:33.092Z",
+      "endedAt": "2026-10-03T11:29:39.273Z",
+      "queuedAt": "2026-10-03T11:12:02.791Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "ZaOiIjIdmVkHYj3x9eT3oX",
+      "title": "Aesthetic Experience (Agrande Remix)",
+      "artist": "Domased Electronica",
+      "album": "Aesthetic Experience",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T11:13:32.879Z",
+      "endedAt": "2026-10-03T11:21:33.092Z",
+      "queuedAt": "2026-10-03T11:03:19.840Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "J4MVTplrNIo6N8BevdQMfB",
+      "title": "Haze (Ewan Rill Remix)",
+      "artist": "Sjoerd Korsuize",
+      "album": "Haze",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T11:04:47.774Z",
+      "endedAt": "2026-10-03T11:13:32.879Z",
+      "queuedAt": "2026-10-03T10:54:49.380Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "eGNPzxYYXEKBoAg8YsTpGe",
+      "title": "Viola (Original Mix) - 7A - 125 (Original Mix)",
+      "artist": "Kassey Voorn",
+      "album": "Viola",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T10:56:41.611Z",
+      "endedAt": "2026-10-03T11:04:47.774Z",
+      "queuedAt": "2026-10-03T10:47:16.841Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "VyeShCOo1hQiTuwutBR4DZ",
+      "title": "Wait A While - Original Mix",
+      "artist": "Stan Kolev",
+      "album": "Wait A While",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T10:49:05.396Z",
+      "endedAt": "2026-10-03T10:56:41.611Z",
+      "queuedAt": "2026-10-03T10:38:58.535Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "DB343Qd1ncmwxQuGJWur3R",
+      "title": "The Lotus (Original Mix)",
+      "artist": "Bondarev, Max Wexem",
+      "album": "The Lotus / the Cog",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T10:40:46.230Z",
+      "endedAt": "2026-10-03T10:49:05.396Z",
+      "queuedAt": "2026-10-03T10:31:33.923Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "vaOz0THXg0ZuTW1KoHDrbh",
+      "title": "Aliens (Original Mix)",
+      "artist": "Max Wexem",
+      "album": "Synchronization",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T10:33:19.275Z",
+      "endedAt": "2026-10-03T10:40:46.230Z",
+      "queuedAt": "2026-10-03T10:24:05.969Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "Jyk0CNHesMnTWJKPXz0Ok5",
+      "title": "Artistic Dimension (Original Mix)",
+      "artist": "Ewan Rill, Shayan Pasha",
+      "album": "Artistic Dimension | Polarization",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T10:25:46.038Z",
+      "endedAt": "2026-10-03T10:33:19.275Z",
+      "queuedAt": "2026-10-03T10:16:04.524Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "6hdDS4Af7cYEmR9pTFXdCL",
+      "title": "Quantum Field (Da Luka Remix)",
+      "artist": "Dave Shtorn",
+      "album": "Moments Two",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T10:17:58.668Z",
+      "endedAt": "2026-10-03T10:25:46.037Z",
+      "queuedAt": "2026-10-03T10:07:33.747Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "23JGsy08nKcf48XxshEF9H",
+      "title": "Space for Two (LoQuai Remix)",
+      "artist": "John Freedman",
+      "album": "Space for Two",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T10:09:16.553Z",
+      "endedAt": "2026-10-03T10:17:58.668Z",
+      "queuedAt": "2026-10-03T09:59:17.250Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "uvD2PTAuXESjayaXuHVCxG",
+      "title": "Beat Meditation (Cream & Deep Fog Remix)",
+      "artist": "Loquai, Ewan Rill",
+      "album": "Beat Meditation",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T10:00:59.930Z",
+      "endedAt": "2026-10-03T10:09:16.553Z",
+      "queuedAt": "2026-10-03T09:52:54.983Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "7OuAICqubzb4o7I0xFGBt4",
+      "title": "Nadir (Original Mix)",
+      "artist": "Ewan Rill",
+      "album": "Artist Spotlight : Ewan Rill",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T09:54:17.863Z",
+      "endedAt": "2026-10-03T10:00:59.930Z",
+      "queuedAt": "2026-10-03T09:52:37.807Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "LfrAi71UAh84OSaSaOa1ZG",
+      "title": "Obsidian (Original Mix)",
+      "artist": "Cid Inc.",
+      "album": "Best of 2017",
+      "requestedBy": null,
+      "source": "auto",
+      "startedAt": "2026-10-03T09:45:58.107Z",
+      "endedAt": "2026-10-03T09:54:17.863Z"
+    },
+    {
+      "subsonic_id": "L6WONdSsujeGfuXjQGDXuH",
+      "title": "On The Floor",
+      "artist": "Jennifer Lopez",
+      "album": "UK Top 100 Singles Chart",
+      "requestedBy": null,
+      "source": "auto",
+      "startedAt": "2026-10-03T09:42:14.551Z",
+      "endedAt": "2026-10-03T09:45:58.106Z"
+    },
+    {
+      "subsonic_id": "qDLLyvhUnbmnXxdDOcWWHi",
+      "title": "Cosmic Dot (Cid Inc. Remix)",
+      "artist": "Ruben Karapetyan, Maze 28",
+      "album": "Cosmic Dot",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T09:35:26.460Z",
+      "endedAt": "2026-10-03T09:42:14.551Z",
+      "queuedAt": "2026-10-03T09:25:28.971Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "LQm2ySObuIPPteHEMQt4di",
+      "title": "Andromeda (Original Mix)",
+      "artist": "Fran Martinez (AR)",
+      "album": "Apollo 11",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T09:27:14.169Z",
+      "endedAt": "2026-10-03T09:35:26.460Z",
+      "queuedAt": "2026-10-03T09:18:07.848Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "xJKjGVBcf3UG8WU9O47eRh",
+      "title": "Elara (Original Mix)",
+      "artist": "BORDA",
+      "album": "Hyperion",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T09:19:56.070Z",
+      "endedAt": "2026-10-03T09:27:14.169Z",
+      "queuedAt": "2026-10-03T09:11:00.925Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "TJ4WvY8Qf3woSTKtIiorDV",
+      "title": "New Horizons (Original Mix)",
+      "artist": "Redspace, Baryboo",
+      "album": "Collection Of House Styles 34",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T09:12:49.956Z",
+      "endedAt": "2026-10-03T09:19:56.070Z",
+      "queuedAt": "2026-10-03T09:05:55.409Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "PCCZD4Mw3JpgOJ5Mx3Eh5c",
+      "title": "The Call (Extended Mix)",
+      "artist": "Mekci",
+      "album": "Collection Of House Styles 34",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T09:07:43.896Z",
+      "endedAt": "2026-10-03T09:12:49.956Z",
+      "queuedAt": "2026-10-03T08:58:30.084Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "UGYfhBwx23Olnf5pBK3t4v",
+      "title": "Victorious (Gai Barone Dark Extended Remix)",
+      "artist": "QuiQui, Thom Rich",
+      "album": "Collection Of House Styles 34",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T09:00:13.785Z",
+      "endedAt": "2026-10-03T09:07:43.896Z",
+      "queuedAt": "2026-10-03T08:51:28.297Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "xaBpXHeNHlSVqCgeQXkBlZ",
+      "title": "Ahimsa (Extended Mix)",
+      "artist": "Rauschhaus, Shayan Pasha",
+      "album": "Collection Of House Styles 34",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T08:53:13.420Z",
+      "endedAt": "2026-10-03T09:00:13.785Z",
+      "queuedAt": "2026-10-03T08:43:23.932Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "NOO9LgwutH2yxIssJlIgjb",
+      "title": "Sequoia (Li-Polymer Remix)",
+      "artist": "Namatjira",
+      "album": "Progressive Collection, Vol. 5",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T08:45:08.675Z",
+      "endedAt": "2026-10-03T08:53:13.420Z",
+      "queuedAt": "2026-10-03T08:35:55.482Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "KJsmmEVanMgBPIbyR8y5lE",
+      "title": "Lost Chords (Feri Remix)",
+      "artist": "Dave Shtorn",
+      "album": "Two Years Anniversary",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T08:37:36.933Z",
+      "endedAt": "2026-10-03T08:45:08.675Z",
+      "queuedAt": "2026-10-03T08:27:07.864Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "p4luB62evirj1T62omfEUU",
+      "title": "Chords From the Heart (Original Mix)",
+      "artist": "Kassey Voorn",
+      "album": "Chords From the Heart",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T08:28:57.384Z",
+      "endedAt": "2026-10-03T08:37:36.933Z",
+      "queuedAt": "2026-10-03T08:19:33.481Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "oR6SxGoBgsLVrloNcTjmJn",
+      "title": "Heart Beat - Anqui Dub Mix",
+      "artist": "David Amo, Julio Navas",
+      "album": "Heart Beat",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T08:21:20.954Z",
+      "endedAt": "2026-10-03T08:28:57.384Z",
+      "queuedAt": "2026-10-03T08:13:58.203Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "adShJN8OUFEbYgYfWfinET",
+      "title": "Arctic (Original Mix)",
+      "artist": "Beacute",
+      "album": "The Same Place",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T08:15:44.641Z",
+      "endedAt": "2026-10-03T08:21:20.954Z",
+      "queuedAt": "2026-10-03T08:07:20.886Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "QTeS07VKm8F9tdqwu7icox",
+      "title": "Not the Same Anymore (Original Mix)",
+      "artist": "Redspace",
+      "album": "Not the Same Anymore",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T08:09:06.441Z",
+      "endedAt": "2026-10-03T08:15:44.641Z",
+      "queuedAt": "2026-10-03T07:58:46.307Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "gHZSP9tOOwugWlBCt80riy",
+      "title": "Sanctuary (Zan Prevee Remix)",
+      "artist": "Kay-D",
+      "album": "Sanctuary",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T08:00:34.809Z",
+      "endedAt": "2026-10-03T08:09:06.441Z",
+      "queuedAt": "2026-10-03T07:51:35.866Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "PZdTBEvALiv6I49XNdjWP6",
+      "title": "ZX - Max Graham Remix",
+      "artist": "Montero",
+      "album": "ZX",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T07:53:22.622Z",
+      "endedAt": "2026-10-03T08:00:34.809Z",
+      "queuedAt": "2026-10-03T07:43:57.567Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "kn9Ox3SKh7NLlHf0nXWw2y",
+      "title": "Phantonym (Original Mix)",
+      "artist": "Tonaco",
+      "album": "Phantonym (Incl. Remix by Montw)",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T07:45:43.484Z",
+      "endedAt": "2026-10-03T07:53:22.622Z",
+      "queuedAt": "2026-10-03T07:36:42.855Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "jMUJ37btZz2WmcXAbi09w3",
+      "title": "Level 4  (Original Mix)",
+      "artist": "Macadam Street",
+      "album": "Keep It Progressive, Vol. 30",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T07:38:28.322Z",
+      "endedAt": "2026-10-03T07:45:43.484Z",
+      "queuedAt": "2026-10-03T07:31:35.450Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "nVrQNrSzSuDMqIsmMciPBJ",
+      "title": "Myntal (Original Mix)",
+      "artist": "HAFT",
+      "album": "Myntal - EP",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T07:31:31.204Z",
+      "endedAt": "2026-10-03T07:38:28.322Z",
+      "queuedAt": "2026-10-03T07:30:55.037Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "67AYfR5g2EoyUCsGtieFHY",
+      "title": "Rising (Original Mix)",
+      "artist": "Juan Munz",
+      "album": "Full Moon",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T07:23:59.583Z",
+      "endedAt": "2026-10-03T07:31:31.204Z",
+      "queuedAt": "2026-10-03T07:13:46.287Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "5RoN9pq0hkfz0H2fnuV6QM",
+      "title": "Motto (Original Mix)",
+      "artist": "Felipe Novaes",
+      "album": "Exoplanet",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T07:15:30.937Z",
+      "endedAt": "2026-10-03T07:23:59.583Z",
+      "queuedAt": "2026-10-03T07:05:32.248Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "5sgMSqKd6BN98L2szXQkUB",
+      "title": "Nova (Original Mix)",
+      "artist": "NIQLA",
+      "album": "The Way I'm Feeling",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T07:07:19.537Z",
+      "endedAt": "2026-10-03T07:15:30.937Z",
+      "queuedAt": "2026-10-03T06:58:25.983Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "ZZnNiWsNl54EqziAAvx1so",
+      "title": "Revelation (Original Mix)",
+      "artist": "Atique",
+      "album": "Moments One",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T07:00:16.314Z",
+      "endedAt": "2026-10-03T07:07:19.537Z",
+      "queuedAt": "2026-10-03T06:55:44.448Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "jWSxCP5PYkT1fIFonauOR8",
+      "title": "Daises",
+      "artist": "Justin Bieber",
+      "album": "UK Top 100 Singles Chart",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T06:57:23.717Z",
+      "endedAt": "2026-10-03T07:00:16.313Z",
+      "queuedAt": "2026-10-03T06:52:28.697Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "LlXohZevGx04xQO2WWZzkf",
+      "title": "Where Is My Husband",
+      "artist": "Raye",
+      "album": "UK Top 100 Singles Chart",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T06:54:13.172Z",
+      "endedAt": "2026-10-03T06:57:23.717Z",
+      "queuedAt": "2026-10-03T06:49:48.948Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "hZnrrMSn5osNuGkXZ5dBDk",
+      "title": "Fever Dream",
+      "artist": "Alex Warren",
+      "album": "UK Top 100 Singles Chart",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T06:51:46.152Z",
+      "endedAt": "2026-10-03T06:54:13.172Z",
+      "queuedAt": "2026-10-03T06:46:45.781Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "7XGq3FRlvf2WioPLdISEts",
+      "title": "Mr. Know It All",
+      "artist": "Teddy Swims",
+      "album": "UK Top 100 Singles Chart",
+      "requestedBy": null,
+      "source": "ai",
+      "startedAt": "2026-10-03T06:48:25.124Z",
+      "endedAt": "2026-10-03T06:51:46.152Z",
+      "queuedAt": "2026-10-03T06:45:02.703Z",
+      "sent": true
+    },
+    {
+      "subsonic_id": "3gIojpigEXP9NoKtMuosDC",
+      "title": "Bring Your Love",
+      "artist": "Madonna & Sabrina Carpenter",
+      "album": "UK Top 100 Singles Chart",
+      "requestedBy": null,
+      "source": "auto",
+      "startedAt": "2026-10-03T06:44:56.587Z",
+      "endedAt": "2026-10-03T06:48:25.124Z"
+    },
+    {
+      "subsonic_id": "B06WoVicOILhq25zJxnWUe",
+      "title": "The Fate of Ophelia",
+      "artist": "Taylor Swift",
+      "album": "UK Top 100 Singles Chart",
+      "requestedBy": null,
+      "source": "auto",
+      "startedAt": "2026-10-03T06:41:19.029Z",
+      "endedAt": "2026-10-03T06:44:56.587Z"
+    },
+    {
+      "subsonic_id": "zzghdqvzKtBioGfXSq7Z2H",
+      "title": "Go",
+      "artist": "The Chemical Brothers feat. Q-Tip",
+      "album": "UK Top 100 Singles Chart",
+      "requestedBy": null,
+      "source": "auto",
+      "startedAt": "2026-10-03T06:37:05.469Z",
+      "endedAt": "2026-10-03T06:41:19.029Z"
+    }
+  ],
+  "nextTransition": "Normal",
+  "djLog": [
+    {
+      "id": 1791030911354.1492,
+      "kind": "library-deep-cut",
+      "message": "A quick library-deep-cut for the late hours — Li-Polymer's been sitting in the crate with a few cold cuts, so expect one of those tonight as we ease into a warmer, bass-forward stretch.",
+      "meta": {},
+      "t": "2026-10-03T12:35:11.354Z"
+    },
+    {
+      "id": 1791030843858.2566,
+      "kind": "scheduler",
+      "message": "Holding station-id for the next track boundary",
+      "meta": {},
+      "t": "2026-10-03T12:34:03.858Z"
+    },
+    {
+      "id": 1791030843527.6514,
+      "kind": "ai-pick",
+      "message": "Heaven Scent — Bedrock",
+      "meta": {
+        "reason": "medium energy, harmonically close, smooth progression",
+        "source": "agent"
+      },
+      "t": "2026-10-03T12:34:03.527Z"
+    },
+    {
+      "id": 1791030843526.4766,
+      "kind": "queued",
+      "message": "Heaven Scent — Bedrock",
+      "meta": {
+        "requestedBy": null,
+        "queueDepth": 2
+      },
+      "t": "2026-10-03T12:34:03.526Z"
+    },
+    {
+      "id": 1791030600002.216,
+      "kind": "scheduler",
+      "message": "[station-id] stood down at :30 — last standalone talk 83s ago, minimum gap 180s (retrying until :39)",
+      "meta": {},
+      "t": "2026-10-03T12:30:00.002Z"
+    },
+    {
+      "id": 1791030517031.82,
+      "kind": "station-id",
+      "message": "Equinox Radio with Tom, easing into the late-spring night on The Equinox Proggy Sessions.",
+      "meta": {},
+      "t": "2026-10-03T12:28:37.031Z"
+    },
+    {
+      "id": 1791030515481.179,
+      "kind": "playing",
+      "message": "Mysticism (Jamie Stevens Remix) — Li-Polymer",
+      "meta": {
+        "requestedBy": null,
+        "source": "ai"
+      },
+      "t": "2026-10-03T12:28:35.481Z"
+    },
+    {
+      "id": 1791030406236.3665,
+      "kind": "ai-pick",
+      "message": "Seaside Atmosphere — Stef, Pako and Frederick",
+      "meta": {
+        "reason": "unaired medium-energy progression, mellow texture after Li-Polymer",
+        "source": "agent"
+      },
+      "t": "2026-10-03T12:26:46.236Z"
+    },
+    {
+      "id": 1791030406235.6587,
+      "kind": "queued",
+      "message": "Seaside Atmosphere — Stef, Pako and Frederick",
+      "meta": {
+        "requestedBy": null,
+        "queueDepth": 2
+      },
+      "t": "2026-10-03T12:26:46.235Z"
+    },
+    {
+      "id": 1791030005260.5984,
+      "kind": "link",
+      "message": "Now playing Substance (Matter Remix) by Napalm and d-phrag, from the 2014 album Substance. Sitting in The Equinox Proggy Sessions just after 10pm on a Saturday — I’m Tom.",
+      "meta": {},
+      "t": "2026-10-03T12:20:05.260Z"
+    },
+    {
+      "id": 1791030003822.825,
+      "kind": "playing",
+      "message": "Substance (Matter Remix) — Napalm, d-phrag",
+      "meta": {
+        "requestedBy": null,
+        "source": "ai"
+      },
+      "t": "2026-10-03T12:20:03.822Z"
+    },
+    {
+      "id": 1791030003822.827,
+      "kind": "scheduler",
+      "message": "Holding station-id — the track's own link takes this boundary",
+      "meta": {},
+      "t": "2026-10-03T12:20:03.822Z"
+    },
+    {
+      "id": 1791029913565.4377,
+      "kind": "mix",
+      "message": "pair blend 7.8s: Substance (Matter Remix) → Mysticism (Jamie Stevens Remix)",
+      "meta": {},
+      "t": "2026-10-03T12:18:33.565Z"
+    },
+    {
+      "id": 1791029913559.2375,
+      "kind": "mix",
+      "message": "sweep dropped (tracks too compatible — beat-blend beats a sweep)",
+      "meta": {},
+      "t": "2026-10-03T12:18:33.559Z"
+    },
+    {
+      "id": 1791029907758.618,
+      "kind": "ai-pick",
+      "message": "Mysticism (Jamie Stevens Remix) — Li-Polymer",
+      "meta": {
+        "reason": "slightly lower energy, Li-Polymer is every fourth pick and fresh texture vs anchor",
+        "source": "agent"
+      },
+      "t": "2026-10-03T12:18:27.758Z"
+    },
+    {
+      "id": 1791029907757.7092,
+      "kind": "queued",
+      "message": "Mysticism (Jamie Stevens Remix) — Li-Polymer",
+      "meta": {
+        "requestedBy": null,
+        "queueDepth": 2
+      },
+      "t": "2026-10-03T12:18:27.757Z"
+    },
+    {
+      "id": 1791029729272.4258,
+      "kind": "scheduler",
+      "message": "Holding station-id for the next track boundary",
+      "meta": {},
+      "t": "2026-10-03T12:15:29.272Z"
+    },
+    {
+      "id": 1791029477990.4045,
+      "kind": "playing",
+      "message": "Space Between (Original Mix) — GMJ, Matter",
+      "meta": {
+        "requestedBy": null,
+        "source": "ai"
+      },
+      "t": "2026-10-03T12:11:17.990Z"
+    },
+    {
+      "id": 1791029384483.589,
+      "kind": "mix",
+      "message": "pair blend 6s: Space Between (Original Mix) → Substance (Matter Remix)",
+      "meta": {},
+      "t": "2026-10-03T12:09:44.483Z"
+    },
+    {
+      "id": 1791029384479.4097,
+      "kind": "ai-pick",
+      "message": "Substance (Matter Remix) — Napalm, d-phrag",
+      "meta": {
+        "reason": "steps energy up with recent Matter remix unaired, fresh texture vs anchor",
+        "source": "agent"
+      },
+      "t": "2026-10-03T12:09:44.479Z"
+    },
+    {
+      "id": 1791029384478.8704,
+      "kind": "queued",
+      "message": "Substance (Matter Remix) — Napalm, d-phrag",
+      "meta": {
+        "requestedBy": null,
+        "queueDepth": 2
+      },
+      "t": "2026-10-03T12:09:44.478Z"
+    },
+    {
+      "id": 1791028982680.8142,
+      "kind": "link",
+      "message": "That was Held Over (Rise and Fall Remix) by Andre Sobota, from the 2019 album Held Over (Particles Edition). Still with you on The Equinox Proggy Sessions just after 10pm on a Saturday.",
+      "meta": {},
+      "t": "2026-10-03T12:03:02.680Z"
+    },
+    {
+      "id": 1791028981265.626,
+      "kind": "playing",
+      "message": "Held Over (Rise and Fall Remix) — Andre Sobota",
+      "meta": {
+        "requestedBy": null,
+        "source": "ai"
+      },
+      "t": "2026-10-03T12:03:01.265Z"
+    },
+    {
+      "id": 1791028876493.484,
+      "kind": "mix",
+      "message": "pair blend 6s: Held Over (Rise and Fall Remix) → Space Between (Original Mix)",
+      "meta": {},
+      "t": "2026-10-03T12:01:16.493Z"
+    },
+    {
+      "id": 1791028870242.9182,
+      "kind": "ai-pick",
+      "message": "Space Between (Original Mix) — GMJ, Matter",
+      "meta": {
+        "reason": "harmonic and tempo match, keeps medium energy, unaired adds variety",
+        "source": "agent"
+      },
+      "t": "2026-10-03T12:01:10.242Z"
+    },
+    {
+      "id": 1791028870242.2925,
+      "kind": "queued",
+      "message": "Space Between (Original Mix) — GMJ, Matter",
+      "meta": {
+        "requestedBy": null,
+        "queueDepth": 2
+      },
+      "t": "2026-10-03T12:01:10.242Z"
+    },
+    {
+      "id": 1791028842979.0269,
+      "kind": "hourly-check",
+      "message": "Just gone ten at night.",
+      "meta": {},
+      "t": "2026-10-03T12:00:42.979Z"
+    },
+    {
+      "id": 1791028801299.166,
+      "kind": "scheduler",
+      "message": "Auto-playlist refreshed: 6 tracks (mood=6 random=34, mood=calm, show=The Equinox Proggy Sessions filters=strict genre=Progressive House)",
+      "meta": {},
+      "t": "2026-10-03T12:00:01.299Z"
+    },
+    {
+      "id": 1791028801298.2993,
+      "kind": "scheduler",
+      "message": "Auto-playlist: only 6 in-genre tracks for Progressive House — looping a short genre-pure fallback",
+      "meta": {},
+      "t": "2026-10-03T12:00:01.298Z"
+    },
+    {
+      "id": 1791028420135.3027,
+      "kind": "playing",
+      "message": "Another World (Petar Dundov Remix) — Andrologic",
+      "meta": {
+        "requestedBy": null,
+        "source": "ai"
+      },
+      "t": "2026-10-03T11:53:40.135Z"
+    },
+    {
+      "id": 1791028318984.6655,
+      "kind": "mix",
+      "message": "pair blend 6s: Another World (Petar Dundov Remix) → Held Over (Rise and Fall Remix)",
+      "meta": {},
+      "t": "2026-10-03T11:51:58.984Z"
+    },
+    {
+      "id": 1791028318980.8765,
+      "kind": "ai-pick",
+      "message": "Held Over (Rise and Fall Remix) — Andre Sobota",
+      "meta": {
+        "reason": "keeps energy up, harmonically close, unaired remix for variety",
+        "source": "agent"
+      },
+      "t": "2026-10-03T11:51:58.980Z"
+    },
+    {
+      "id": 1791028318979.5273,
+      "kind": "queued",
+      "message": "Held Over (Rise and Fall Remix) — Andre Sobota",
+      "meta": {
+        "requestedBy": null,
+        "queueDepth": 2
+      },
+      "t": "2026-10-03T11:51:58.979Z"
+    },
+    {
+      "id": 1791027978558.416,
+      "kind": "station-id",
+      "message": "Quiet little station, one room, one pair of speakers — Equinox Radio with Tom, in the evening.",
+      "meta": {},
+      "t": "2026-10-03T11:46:18.558Z"
+    },
+    {
+      "id": 1791027977504.093,
+      "kind": "playing",
+      "message": "Strange (Original Mix) — David Podhel",
+      "meta": {
+        "requestedBy": null,
+        "source": "ai"
+      },
+      "t": "2026-10-03T11:46:17.504Z"
+    },
+    {
+      "id": 1791027906748.2693,
+      "kind": "scheduler",
+      "message": "Holding station-id for the next track boundary",
+      "meta": {},
+      "t": "2026-10-03T11:45:06.748Z"
+    },
+    {
+      "id": 1791027875654.1567,
+      "kind": "mix",
+      "message": "pair blend 6s: Strange (Original Mix) → Another World (Petar Dundov Remix)",
+      "meta": {},
+      "t": "2026-10-03T11:44:35.654Z"
+    },
+    {
+      "id": 1791027875649.6553,
+      "kind": "ai-pick",
+      "message": "Another World (Petar Dundov Remix) — Andrologic",
+      "meta": {
+        "reason": "mellow medium energy, harmonic tempo match, unaired remix offers variety",
+        "source": "agent"
+      },
+      "t": "2026-10-03T11:44:35.649Z"
+    },
+    {
+      "id": 1791027875648.6492,
+      "kind": "queued",
+      "message": "Another World (Petar Dundov Remix) — Andrologic",
+      "meta": {
+        "requestedBy": null,
+        "queueDepth": 2
+      },
+      "t": "2026-10-03T11:44:35.648Z"
+    },
+    {
+      "id": 1791027462789.4878,
+      "kind": "station-id",
+      "message": "In the evening, you’re tuned to Equinox Radio with Tom, easing into the night on The Equinox Proggy Sessions.",
+      "meta": {},
+      "t": "2026-10-03T11:37:42.789Z"
+    },
+    {
+      "id": 1791027460872.7588,
+      "kind": "playing",
+      "message": "Castalia (Original Mix) — Persya",
+      "meta": {
+        "requestedBy": null,
+        "source": "ai"
+      },
+      "t": "2026-10-03T11:37:40.872Z"
+    },
+    {
+      "id": 1791027431757.58,
+      "kind": "programme-feature",
+      "message": "Late-spring, late-evening cool-down set. A rare progressive-house remix from the last three years, low and warm, with roomy pads and gentle sub-bass. Two tracks back-to-back for about ten minutes: a deep remix that strips the tops and leans on atmosphere, then a warmer, slightly more rhythmic take to ease the night. Quiet, thoughtful, nothing flashy — just steady lows and space to breathe.",
+      "meta": {},
+      "t": "2026-10-03T11:37:11.757Z"
+    },
+    {
+      "id": 1791027350687.436,
+      "kind": "mix",
+      "message": "pair blend 7.8s: Castalia (Original Mix) → Strange (Original Mix)",
+      "meta": {},
+      "t": "2026-10-03T11:35:50.687Z"
+    },
+    {
+      "id": 1791027350682.5127,
+      "kind": "ai-pick",
+      "message": "Strange (Original Mix) — David Podhel",
+      "meta": {
+        "reason": "harmony and tempo match, mellower medium energy, unaired remix gives variety",
+        "source": "agent"
+      },
+      "t": "2026-10-03T11:35:50.682Z"
+    },
+    {
+      "id": 1791027350681.7517,
+      "kind": "queued",
+      "message": "Strange (Original Mix) — David Podhel",
+      "meta": {
+        "requestedBy": null,
+        "queueDepth": 2
+      },
+      "t": "2026-10-03T11:35:50.681Z"
+    },
+    {
+      "id": 1791027303449.5742,
+      "kind": "scheduler",
+      "message": "Programme feature capability \"library-deep-cut\" stood down (the skill found nothing fresh worth airing) — airing straight talk instead",
+      "meta": {},
+      "t": "2026-10-03T11:35:03.449Z"
+    },
+    {
+      "id": 1791027303449.6567,
+      "kind": "scheduler",
+      "message": "[skills] \"library-deep-cut\" stood down — the skill found nothing fresh worth airing",
+      "meta": {},
+      "t": "2026-10-03T11:35:03.449Z"
+    },
+    {
+      "id": 1791027188732.3835,
+      "kind": "scheduler",
+      "message": "Holding station-id for the next track boundary",
+      "meta": {},
+      "t": "2026-10-03T11:33:08.732Z"
+    },
+    {
+      "id": 1791027000002.281,
+      "kind": "scheduler",
+      "message": "[station-id] stood down at :30 — last standalone talk 19s ago, minimum gap 180s (retrying until :39)",
+      "meta": {},
+      "t": "2026-10-03T11:30:00.002Z"
+    },
+    {
+      "id": 1791026981035.6985,
+      "kind": "station-id",
+      "message": "This is Tom on Equinox Radio, broadcasting in the evening from a small room in Melbourne where one set of headphones and one listener can still change the night.",
+      "meta": {},
+      "t": "2026-10-03T11:29:41.035Z"
+    }
+  ],
+  "autoPick": true,
+  "autoLink": true,
+  "pickerBusy": false,
+  "needsSetup": false,
+  "streamIdle": false,
+  "musicStarved": false,
+  "musicStarvedSince": null,
+  "theme": {
+    "active": "vinyl"
+  },
+  "ui": {
+    "boothBuddy": false,
+    "skin": "classic",
+    "tuneInOverlay": true
+  },
+  "timezone": "Australia/Melbourne",
+  "locale": "en-US",
+  "privacy": {
+    "privatePlayer": false,
+    "listenerAuth": false
+  },
+  "station": {
+    "id": null,
+    "name": "Equinox Radio",
+    "multiStation": false
+  }
+}

@@ -1,0 +1,5174 @@
+{
+  "sessions": [
+    {
+      "id": "sess_7f22d56e",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-10-03T07:00:00.291Z",
+      "endedAt": "2026-10-03T11:02:53.722Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 123
+    },
+    {
+      "id": "sess_500c346b",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-10-03T04:55:00.285Z",
+      "endedAt": "2026-10-03T07:00:00.281Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 97
+    },
+    {
+      "id": "sess_3a3af094",
+      "kind": "show",
+      "key": "show:s_03a9ec",
+      "startedAt": "2026-10-03T02:52:15.412Z",
+      "endedAt": "2026-10-03T04:55:00.011Z",
+      "show": "India's Top 100 Tracks - October 2026",
+      "persona": "Tom",
+      "turns": 101
+    },
+    {
+      "id": "sess_6819fef4",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-10-03T00:00:00.277Z",
+      "endedAt": "2026-10-03T02:52:15.149Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 199
+    },
+    {
+      "id": "sess_89a9e68a",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-10-02T20:00:00.292Z",
+      "endedAt": "2026-10-03T00:00:00.263Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 230
+    },
+    {
+      "id": "sess_f3804d2d",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-10-02T17:00:00.279Z",
+      "endedAt": "2026-10-02T20:00:00.279Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 207
+    },
+    {
+      "id": "sess_e2773e19",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-10-02T13:06:01.845Z",
+      "endedAt": "2026-10-02T17:00:00.002Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 77
+    },
+    {
+      "id": "sess_afc9b02e",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-10-02T09:00:00.304Z",
+      "endedAt": "2026-10-02T13:06:01.838Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 133
+    },
+    {
+      "id": "sess_99efe66d",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-10-02T05:11:08.903Z",
+      "endedAt": "2026-10-02T09:00:00.291Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 453
+    },
+    {
+      "id": "sess_b5c21a3e",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-10-02T01:05:18.528Z",
+      "endedAt": "2026-10-02T05:11:08.890Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 363
+    },
+    {
+      "id": "sess_1ed1500b",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-10-01T21:02:33.340Z",
+      "endedAt": "2026-10-02T01:05:18.511Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 261
+    },
+    {
+      "id": "sess_664cd6ed",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-10-01T17:00:00.310Z",
+      "endedAt": "2026-10-01T21:02:33.326Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 280
+    },
+    {
+      "id": "sess_99834e66",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-10-01T13:05:40.934Z",
+      "endedAt": "2026-10-01T17:00:00.293Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 122
+    },
+    {
+      "id": "sess_aef1619f",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-10-01T09:00:00.295Z",
+      "endedAt": "2026-10-01T13:05:40.927Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 138
+    },
+    {
+      "id": "sess_879bf71f",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-10-01T05:00:00.297Z",
+      "endedAt": "2026-10-01T09:00:00.279Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 283
+    },
+    {
+      "id": "sess_c9a96536",
+      "kind": "show",
+      "key": "show:s_dbaf7b",
+      "startedAt": "2026-10-01T04:00:00.400Z",
+      "endedAt": "2026-10-01T05:00:00.290Z",
+      "show": "Best of Above & Beyond",
+      "persona": "Emma",
+      "turns": 50
+    },
+    {
+      "id": "sess_b8d81721",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-10-01T02:03:23.329Z",
+      "endedAt": "2026-10-01T04:00:00.003Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 205
+    },
+    {
+      "id": "sess_4de0e505",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-30T22:02:56.596Z",
+      "endedAt": "2026-10-01T02:03:23.323Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 415
+    },
+    {
+      "id": "sess_6627f7aa",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-30T18:02:34.261Z",
+      "endedAt": "2026-09-30T22:02:56.585Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 261
+    },
+    {
+      "id": "sess_2744e5d3",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-30T14:00:00.342Z",
+      "endedAt": "2026-09-30T18:02:34.242Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 275
+    },
+    {
+      "id": "sess_daed7272",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-30T13:00:00.290Z",
+      "endedAt": "2026-09-30T14:00:00.334Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 36
+    },
+    {
+      "id": "sess_f3dfaaad",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-30T09:00:00.266Z",
+      "endedAt": "2026-09-30T13:00:00.283Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 126
+    },
+    {
+      "id": "sess_83d4b1c8",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-30T06:03:16.145Z",
+      "endedAt": "2026-09-30T09:00:00.257Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 347
+    },
+    {
+      "id": "sess_8d589ae1",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-30T02:01:47.048Z",
+      "endedAt": "2026-09-30T06:03:16.138Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 448
+    },
+    {
+      "id": "sess_bb16e1d5",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-29T22:01:46.255Z",
+      "endedAt": "2026-09-30T02:01:47.040Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 366
+    },
+    {
+      "id": "sess_cbf9b4dc",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-29T18:00:00.014Z",
+      "endedAt": "2026-09-29T22:01:46.242Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 279
+    },
+    {
+      "id": "sess_c9dc2669",
+      "kind": "show",
+      "key": "show:s_2cd92b",
+      "startedAt": "2026-09-29T17:00:00.333Z",
+      "endedAt": "2026-09-29T18:00:00.006Z",
+      "show": "Vangelis Hour",
+      "persona": "Emma",
+      "turns": 60
+    },
+    {
+      "id": "sess_d8641f9e",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-29T14:00:00.387Z",
+      "endedAt": "2026-09-29T17:00:00.003Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 119
+    },
+    {
+      "id": "sess_46a9968b",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-29T13:16:36.574Z",
+      "endedAt": "2026-09-29T14:00:00.379Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 22
+    },
+    {
+      "id": "sess_f0f88359",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-29T09:00:00.306Z",
+      "endedAt": "2026-09-29T13:16:36.569Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 80
+    },
+    {
+      "id": "sess_2f1bf7cd",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-29T05:00:00.280Z",
+      "endedAt": "2026-09-29T09:00:00.284Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 218
+    },
+    {
+      "id": "sess_dbc506f1",
+      "kind": "show",
+      "key": "show:s_dbaf7b",
+      "startedAt": "2026-09-29T04:00:01.018Z",
+      "endedAt": "2026-09-29T05:00:00.272Z",
+      "show": "Best of Above & Beyond",
+      "persona": "Emma",
+      "turns": 28
+    },
+    {
+      "id": "sess_bc2616dd",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-29T02:06:36.934Z",
+      "endedAt": "2026-09-29T04:00:00.670Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 131
+    },
+    {
+      "id": "sess_2c27cd59",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-28T22:03:29.262Z",
+      "endedAt": "2026-09-29T02:06:36.926Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 298
+    },
+    {
+      "id": "sess_6f63a3b3",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-28T18:03:14.362Z",
+      "endedAt": "2026-09-28T22:03:29.250Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 289
+    },
+    {
+      "id": "sess_a797c38c",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-28T14:00:00.301Z",
+      "endedAt": "2026-09-28T18:03:14.353Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 170
+    },
+    {
+      "id": "sess_2daa73ed",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-28T13:07:32.929Z",
+      "endedAt": "2026-09-28T14:00:00.001Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 17
+    },
+    {
+      "id": "sess_06f2628f",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-28T09:00:00.296Z",
+      "endedAt": "2026-09-28T13:07:32.920Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 126
+    },
+    {
+      "id": "sess_bab8a526",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-28T05:00:00.269Z",
+      "endedAt": "2026-09-28T09:00:00.002Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 256
+    },
+    {
+      "id": "sess_57a7836c",
+      "kind": "show",
+      "key": "show:s_2ec125",
+      "startedAt": "2026-09-28T04:00:00.588Z",
+      "endedAt": "2026-09-28T05:00:00.264Z",
+      "show": "Equinox Top Techno Tracks",
+      "persona": "Emma",
+      "turns": 47
+    },
+    {
+      "id": "sess_943a5dd8",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-28T02:02:50.706Z",
+      "endedAt": "2026-09-28T04:00:00.433Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 144
+    },
+    {
+      "id": "sess_9a6380ec",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-27T22:02:47.139Z",
+      "endedAt": "2026-09-28T02:02:50.694Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 224
+    },
+    {
+      "id": "sess_05079342",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-27T18:01:52.818Z",
+      "endedAt": "2026-09-27T22:02:47.129Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 185
+    },
+    {
+      "id": "sess_dca1ac9b",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-27T14:00:00.362Z",
+      "endedAt": "2026-09-27T18:01:52.805Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 185
+    },
+    {
+      "id": "sess_4aed6cb2",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-27T09:53:15.748Z",
+      "endedAt": "2026-09-27T14:00:00.346Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 105
+    },
+    {
+      "id": "sess_566e9c3b",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-09-27T06:07:22.613Z",
+      "endedAt": "2026-09-27T09:53:15.741Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 173
+    },
+    {
+      "id": "sess_6a9238d2",
+      "kind": "show",
+      "key": "show:s_acf239",
+      "startedAt": "2026-09-27T05:56:10.989Z",
+      "endedAt": "2026-09-27T06:07:22.608Z",
+      "show": "Sunday Chill Session",
+      "persona": "Emma",
+      "turns": 13
+    },
+    {
+      "id": "sess_5e576934",
+      "kind": "show",
+      "key": "show:s_acf239",
+      "startedAt": "2026-09-27T01:52:04.060Z",
+      "endedAt": "2026-09-27T05:56:10.981Z",
+      "show": "Sunday Chill Session",
+      "persona": "Emma",
+      "turns": 158
+    },
+    {
+      "id": "sess_f0a55f8b",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-09-27T00:00:00.040Z",
+      "endedAt": "2026-09-27T01:52:04.052Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 110
+    },
+    {
+      "id": "sess_af51dbee",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-09-26T19:59:37.655Z",
+      "endedAt": "2026-09-27T00:00:00.024Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 248
+    },
+    {
+      "id": "sess_0a826102",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-26T17:22:12.636Z",
+      "endedAt": "2026-09-26T19:59:37.646Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 179
+    },
+    {
+      "id": "sess_27c4306e",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-26T13:19:12.272Z",
+      "endedAt": "2026-09-26T17:22:12.627Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 200
+    },
+    {
+      "id": "sess_1a5b9d43",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-26T11:00:00.852Z",
+      "endedAt": "2026-09-26T13:19:12.267Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 48
+    },
+    {
+      "id": "sess_593d8040",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-26T06:55:13.021Z",
+      "endedAt": "2026-09-26T11:00:00.845Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 68
+    },
+    {
+      "id": "sess_938157de",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-26T03:56:32.385Z",
+      "endedAt": "2026-09-26T06:55:12.994Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 209
+    },
+    {
+      "id": "sess_25f32f84",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-25T23:53:44.577Z",
+      "endedAt": "2026-09-26T03:56:32.373Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 273
+    },
+    {
+      "id": "sess_0b21e839",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-09-25T19:55:40.933Z",
+      "endedAt": "2026-09-25T23:53:44.567Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 209
+    },
+    {
+      "id": "sess_9a6d645a",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-25T16:13:05.160Z",
+      "endedAt": "2026-09-25T19:55:40.927Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 141
+    },
+    {
+      "id": "sess_80a52296",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-25T13:00:00.778Z",
+      "endedAt": "2026-09-25T16:13:05.156Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 70
+    },
+    {
+      "id": "sess_c9a5b4da",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-25T08:54:05.131Z",
+      "endedAt": "2026-09-25T13:00:00.772Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 71
+    },
+    {
+      "id": "sess_6f12021c",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-25T04:56:10.672Z",
+      "endedAt": "2026-09-25T08:54:05.123Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 259
+    },
+    {
+      "id": "sess_8a090729",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-25T00:55:00.849Z",
+      "endedAt": "2026-09-25T04:56:10.661Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 266
+    },
+    {
+      "id": "sess_ed1c930e",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-24T20:54:56.259Z",
+      "endedAt": "2026-09-25T00:55:00.841Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 270
+    },
+    {
+      "id": "sess_582a633f",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-24T16:51:46.466Z",
+      "endedAt": "2026-09-24T20:54:56.247Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 280
+    },
+    {
+      "id": "sess_6d4bed26",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-24T12:55:13.348Z",
+      "endedAt": "2026-09-24T16:51:46.461Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 99
+    },
+    {
+      "id": "sess_0e22d9cd",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-24T08:54:31.775Z",
+      "endedAt": "2026-09-24T12:55:13.346Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 31
+    },
+    {
+      "id": "sess_700ad4b9",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-24T04:54:59.171Z",
+      "endedAt": "2026-09-24T08:54:31.765Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 287
+    },
+    {
+      "id": "sess_cacb458e",
+      "kind": "show",
+      "key": "show:s_dbaf7b",
+      "startedAt": "2026-09-24T03:55:39.995Z",
+      "endedAt": "2026-09-24T04:54:59.166Z",
+      "show": "Best of Above & Beyond",
+      "persona": "Emma",
+      "turns": 50
+    },
+    {
+      "id": "sess_17392a93",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-24T00:33:33.378Z",
+      "endedAt": "2026-09-24T03:55:39.988Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 237
+    },
+    {
+      "id": "sess_b15d34e3",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-23T20:30:43.949Z",
+      "endedAt": "2026-09-24T00:33:33.371Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 257
+    },
+    {
+      "id": "sess_c9472c70",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-23T16:29:03.283Z",
+      "endedAt": "2026-09-23T20:30:43.938Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 282
+    },
+    {
+      "id": "sess_38b10c1b",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-23T12:26:42.493Z",
+      "endedAt": "2026-09-23T16:29:03.277Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 150
+    },
+    {
+      "id": "sess_00d484eb",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-23T08:53:59.035Z",
+      "endedAt": "2026-09-23T12:26:42.488Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 113
+    },
+    {
+      "id": "sess_c160bd17",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-23T05:25:14.877Z",
+      "endedAt": "2026-09-23T08:53:59.028Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 230
+    },
+    {
+      "id": "sess_40185dbe",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-23T01:21:54.610Z",
+      "endedAt": "2026-09-23T05:25:14.868Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 276
+    },
+    {
+      "id": "sess_113bc9d2",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-22T21:20:25.124Z",
+      "endedAt": "2026-09-23T01:21:54.600Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 290
+    },
+    {
+      "id": "sess_29da2cd1",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-22T17:19:02.700Z",
+      "endedAt": "2026-09-22T21:20:25.114Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 210
+    },
+    {
+      "id": "sess_5e907aae",
+      "kind": "show",
+      "key": "show:s_2cd92b",
+      "startedAt": "2026-09-22T16:52:54.671Z",
+      "endedAt": "2026-09-22T17:19:02.698Z",
+      "show": "Vangelis Hour",
+      "persona": "Emma",
+      "turns": 20
+    },
+    {
+      "id": "sess_a4252fc7",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-22T13:53:25.963Z",
+      "endedAt": "2026-09-22T16:52:54.662Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 210
+    },
+    {
+      "id": "sess_c8af275d",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-22T13:00:00.288Z",
+      "endedAt": "2026-09-22T13:53:25.962Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 8
+    },
+    {
+      "id": "sess_66a7f0bf",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-22T08:54:55.134Z",
+      "endedAt": "2026-09-22T13:00:00.285Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 67
+    },
+    {
+      "id": "sess_43c25791",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-22T04:53:45.001Z",
+      "endedAt": "2026-09-22T08:54:55.128Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 152
+    },
+    {
+      "id": "sess_8ddafbd0",
+      "kind": "show",
+      "key": "show:s_dbaf7b",
+      "startedAt": "2026-09-22T03:54:24.997Z",
+      "endedAt": "2026-09-22T04:53:44.998Z",
+      "show": "Best of Above & Beyond",
+      "persona": "Emma",
+      "turns": 48
+    },
+    {
+      "id": "sess_daeaa1c8",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-22T01:15:26.178Z",
+      "endedAt": "2026-09-22T03:54:24.989Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 183
+    },
+    {
+      "id": "sess_9778e9d1",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-21T21:14:21.097Z",
+      "endedAt": "2026-09-22T01:15:26.169Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 278
+    },
+    {
+      "id": "sess_383cc755",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-21T17:12:20.842Z",
+      "endedAt": "2026-09-21T21:14:21.089Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 271
+    },
+    {
+      "id": "sess_75e93314",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-21T13:10:51.648Z",
+      "endedAt": "2026-09-21T17:12:20.834Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 227
+    },
+    {
+      "id": "sess_b4c2f0ec",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-21T12:00:00.057Z",
+      "endedAt": "2026-09-21T13:10:51.647Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 23
+    },
+    {
+      "id": "sess_94d41660",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-21T07:04:42.115Z",
+      "endedAt": "2026-09-21T12:00:00.053Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 81
+    },
+    {
+      "id": "sess_c18aa26f",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-21T05:00:00.778Z",
+      "endedAt": "2026-09-21T07:04:42.109Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 124
+    },
+    {
+      "id": "sess_e9c1472c",
+      "kind": "show",
+      "key": "show:s_2ec125",
+      "startedAt": "2026-09-21T03:52:35.970Z",
+      "endedAt": "2026-09-21T05:00:00.769Z",
+      "show": "Equinox Top Techno Tracks",
+      "persona": "Emma",
+      "turns": 68
+    },
+    {
+      "id": "sess_85f0ae03",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-21T01:20:40.383Z",
+      "endedAt": "2026-09-21T03:52:35.964Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 175
+    },
+    {
+      "id": "sess_f0d3404e",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-20T21:16:29.754Z",
+      "endedAt": "2026-09-21T01:20:40.376Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 278
+    },
+    {
+      "id": "sess_ebeb31e4",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-20T17:14:49.535Z",
+      "endedAt": "2026-09-20T21:16:29.746Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 267
+    },
+    {
+      "id": "sess_d485debd",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-20T13:12:11.891Z",
+      "endedAt": "2026-09-20T17:14:49.523Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 250
+    },
+    {
+      "id": "sess_36f214aa",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-20T09:53:42.840Z",
+      "endedAt": "2026-09-20T13:12:11.888Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 56
+    },
+    {
+      "id": "sess_7b9906b7",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-09-20T06:53:35.933Z",
+      "endedAt": "2026-09-20T09:53:42.834Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 179
+    },
+    {
+      "id": "sess_cf2a28a3",
+      "kind": "show",
+      "key": "show:s_acf239",
+      "startedAt": "2026-09-20T05:59:02.093Z",
+      "endedAt": "2026-09-20T06:53:35.931Z",
+      "show": "Sunday Chill Session",
+      "persona": "Emma",
+      "turns": 41
+    },
+    {
+      "id": "sess_78b23d01",
+      "kind": "show",
+      "key": "show:s_acf239",
+      "startedAt": "2026-09-20T01:55:35.547Z",
+      "endedAt": "2026-09-20T05:59:02.083Z",
+      "show": "Sunday Chill Session",
+      "persona": "Emma",
+      "turns": 153
+    },
+    {
+      "id": "sess_341e69ac",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-09-20T00:00:00.617Z",
+      "endedAt": "2026-09-20T01:55:35.543Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 109
+    },
+    {
+      "id": "sess_ed49e606",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-09-19T19:56:16.383Z",
+      "endedAt": "2026-09-20T00:00:00.606Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 252
+    },
+    {
+      "id": "sess_16504156",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-19T17:53:48.039Z",
+      "endedAt": "2026-09-19T19:56:16.377Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 148
+    },
+    {
+      "id": "sess_c0b2e987",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-19T13:51:18.096Z",
+      "endedAt": "2026-09-19T17:53:48.027Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 276
+    },
+    {
+      "id": "sess_ba3b8af6",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-19T11:00:00.549Z",
+      "endedAt": "2026-09-19T13:51:18.092Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 86
+    },
+    {
+      "id": "sess_4cfcbe3f",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-19T06:55:13.652Z",
+      "endedAt": "2026-09-19T11:00:00.542Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 112
+    },
+    {
+      "id": "sess_7ccb5240",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-19T03:58:17.702Z",
+      "endedAt": "2026-09-19T06:55:13.644Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 197
+    },
+    {
+      "id": "sess_e93b5d48",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-18T23:55:16.958Z",
+      "endedAt": "2026-09-19T03:58:17.690Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 276
+    },
+    {
+      "id": "sess_4d46206a",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-09-18T19:53:44.643Z",
+      "endedAt": "2026-09-18T23:55:16.951Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 237
+    },
+    {
+      "id": "sess_750ee6e7",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-18T19:35:57.805Z",
+      "endedAt": "2026-09-18T19:53:44.641Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 19
+    },
+    {
+      "id": "sess_36feaad5",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-18T15:35:31.475Z",
+      "endedAt": "2026-09-18T19:35:57.796Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 172
+    },
+    {
+      "id": "sess_e678df68",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-18T13:00:00.507Z",
+      "endedAt": "2026-09-18T15:35:31.472Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 58
+    },
+    {
+      "id": "sess_c2ef9dd0",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-18T08:54:32.527Z",
+      "endedAt": "2026-09-18T13:00:00.502Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 57
+    },
+    {
+      "id": "sess_b483a49f",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-18T05:00:35.562Z",
+      "endedAt": "2026-09-18T08:54:32.508Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 271
+    },
+    {
+      "id": "sess_5e1bb77c",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-18T01:00:00.601Z",
+      "endedAt": "2026-09-18T05:00:35.554Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 57
+    },
+    {
+      "id": "sess_8c69fbbe",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-17T21:00:00.162Z",
+      "endedAt": "2026-09-18T01:00:00.596Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 20
+    },
+    {
+      "id": "sess_8c4803bb",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-17T16:54:32.224Z",
+      "endedAt": "2026-09-17T21:00:00.147Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 64
+    },
+    {
+      "id": "sess_ad9fc991",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-17T12:53:47.985Z",
+      "endedAt": "2026-09-17T16:54:32.221Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 127
+    },
+    {
+      "id": "sess_6025df3b",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-17T08:53:30.704Z",
+      "endedAt": "2026-09-17T12:53:47.982Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 84
+    },
+    {
+      "id": "sess_a09a49c8",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-17T04:52:34.751Z",
+      "endedAt": "2026-09-17T08:53:30.689Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 277
+    },
+    {
+      "id": "sess_18596a03",
+      "kind": "show",
+      "key": "show:s_dbaf7b",
+      "startedAt": "2026-09-17T03:55:37.685Z",
+      "endedAt": "2026-09-17T04:52:34.745Z",
+      "show": "Best of Above & Beyond",
+      "persona": "Emma",
+      "turns": 53
+    },
+    {
+      "id": "sess_ae596994",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-17T02:00:00.770Z",
+      "endedAt": "2026-09-17T03:55:37.675Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 142
+    },
+    {
+      "id": "sess_d504598a",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-16T22:00:00.622Z",
+      "endedAt": "2026-09-17T02:00:00.754Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 281
+    },
+    {
+      "id": "sess_2eabb0e7",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-16T17:53:44.775Z",
+      "endedAt": "2026-09-16T22:00:00.597Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 275
+    },
+    {
+      "id": "sess_332690cc",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-16T13:51:10.576Z",
+      "endedAt": "2026-09-16T17:53:44.766Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 146
+    },
+    {
+      "id": "sess_1a580898",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-16T13:00:00.182Z",
+      "endedAt": "2026-09-16T13:51:10.558Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 7
+    },
+    {
+      "id": "sess_9d3f5e74",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-16T08:54:35.629Z",
+      "endedAt": "2026-09-16T13:00:00.137Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 39
+    },
+    {
+      "id": "sess_54f5211c",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-16T06:05:26.491Z",
+      "endedAt": "2026-09-16T08:54:35.608Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 192
+    },
+    {
+      "id": "sess_5b2643df",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-16T02:02:27.457Z",
+      "endedAt": "2026-09-16T06:05:26.461Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 284
+    },
+    {
+      "id": "sess_6126e4cd",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-15T22:01:07.187Z",
+      "endedAt": "2026-09-16T02:02:27.444Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 260
+    },
+    {
+      "id": "sess_acf895c1",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-15T18:00:00.949Z",
+      "endedAt": "2026-09-15T22:01:07.168Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 243
+    },
+    {
+      "id": "sess_313461dc",
+      "kind": "show",
+      "key": "show:s_2cd92b",
+      "startedAt": "2026-09-15T17:00:00.930Z",
+      "endedAt": "2026-09-15T18:00:00.880Z",
+      "show": "Vangelis Hour",
+      "persona": "Emma",
+      "turns": 5
+    },
+    {
+      "id": "sess_587a029f",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-15T13:52:00.253Z",
+      "endedAt": "2026-09-15T17:00:00.906Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 86
+    },
+    {
+      "id": "sess_d379c539",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-15T12:56:46.929Z",
+      "endedAt": "2026-09-15T13:52:00.237Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 31
+    },
+    {
+      "id": "sess_31725166",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-15T08:55:42.670Z",
+      "endedAt": "2026-09-15T12:56:46.910Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 135
+    },
+    {
+      "id": "sess_c3739952",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-15T04:53:32.444Z",
+      "endedAt": "2026-09-15T08:55:42.651Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 256
+    },
+    {
+      "id": "sess_292da9d8",
+      "kind": "show",
+      "key": "show:s_dbaf7b",
+      "startedAt": "2026-09-15T03:53:38.600Z",
+      "endedAt": "2026-09-15T04:53:32.438Z",
+      "show": "Best of Above & Beyond",
+      "persona": "Emma",
+      "turns": 48
+    },
+    {
+      "id": "sess_16cf7309",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-15T00:51:30.010Z",
+      "endedAt": "2026-09-15T03:53:38.586Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 193
+    },
+    {
+      "id": "sess_d242c5fc",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-14T20:48:11.689Z",
+      "endedAt": "2026-09-15T00:51:29.995Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 276
+    },
+    {
+      "id": "sess_60465089",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-14T16:45:05.819Z",
+      "endedAt": "2026-09-14T20:48:11.676Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 270
+    },
+    {
+      "id": "sess_a8c5aa15",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-14T12:44:09.733Z",
+      "endedAt": "2026-09-14T16:45:05.808Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 174
+    },
+    {
+      "id": "sess_306942a1",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-14T08:40:33.293Z",
+      "endedAt": "2026-09-14T12:44:09.701Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 37
+    },
+    {
+      "id": "sess_3760be4a",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-14T05:00:00.226Z",
+      "endedAt": "2026-09-14T08:40:33.274Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 248
+    },
+    {
+      "id": "sess_55bd82e1",
+      "kind": "show",
+      "key": "show:s_2ec125",
+      "startedAt": "2026-09-14T03:55:20.629Z",
+      "endedAt": "2026-09-14T05:00:00.217Z",
+      "show": "Equinox Top Techno Tracks",
+      "persona": "Emma",
+      "turns": 64
+    },
+    {
+      "id": "sess_2e790071",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-14T01:54:55.819Z",
+      "endedAt": "2026-09-14T03:55:20.623Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 137
+    },
+    {
+      "id": "sess_20c70063",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-13T21:52:43.916Z",
+      "endedAt": "2026-09-14T01:54:55.807Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 287
+    },
+    {
+      "id": "sess_524580ea",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-13T17:51:57.881Z",
+      "endedAt": "2026-09-13T21:52:43.907Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 271
+    },
+    {
+      "id": "sess_20adfc89",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-13T13:51:07.430Z",
+      "endedAt": "2026-09-13T17:51:57.861Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 289
+    },
+    {
+      "id": "sess_356c32a0",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-13T09:51:33.264Z",
+      "endedAt": "2026-09-13T13:51:07.412Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 74
+    },
+    {
+      "id": "sess_08706711",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-09-13T06:51:15.155Z",
+      "endedAt": "2026-09-13T09:51:33.237Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 164
+    },
+    {
+      "id": "sess_a7d3a43f",
+      "kind": "show",
+      "key": "show:s_acf239",
+      "startedAt": "2026-09-13T05:58:05.341Z",
+      "endedAt": "2026-09-13T06:51:15.148Z",
+      "show": "Sunday Chill Session",
+      "persona": "Emma",
+      "turns": 48
+    },
+    {
+      "id": "sess_77a28474",
+      "kind": "show",
+      "key": "show:s_acf239",
+      "startedAt": "2026-09-13T01:55:27.956Z",
+      "endedAt": "2026-09-13T05:58:05.330Z",
+      "show": "Sunday Chill Session",
+      "persona": "Emma",
+      "turns": 177
+    },
+    {
+      "id": "sess_7a7a1744",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-09-12T23:56:37.721Z",
+      "endedAt": "2026-09-13T01:55:27.929Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 109
+    },
+    {
+      "id": "sess_353809d5",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-09-12T19:54:44.771Z",
+      "endedAt": "2026-09-12T23:56:37.711Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 249
+    },
+    {
+      "id": "sess_a1f86a6c",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-12T17:52:59.914Z",
+      "endedAt": "2026-09-12T19:54:44.764Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 145
+    },
+    {
+      "id": "sess_33438e09",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-12T13:49:25.808Z",
+      "endedAt": "2026-09-12T17:52:59.893Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 263
+    },
+    {
+      "id": "sess_c99e943d",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-12T11:00:00.688Z",
+      "endedAt": "2026-09-12T13:49:25.803Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 78
+    },
+    {
+      "id": "sess_4cdae244",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-12T06:53:28.211Z",
+      "endedAt": "2026-09-12T11:00:00.676Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 50
+    },
+    {
+      "id": "sess_9959d14a",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-12T05:59:35.952Z",
+      "endedAt": "2026-09-12T06:53:28.206Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 70
+    },
+    {
+      "id": "sess_b7a952cd",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-12T01:58:20.712Z",
+      "endedAt": "2026-09-12T05:59:35.942Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 194
+    },
+    {
+      "id": "sess_8661b622",
+      "kind": "show",
+      "key": "show:s_0f45e1",
+      "startedAt": "2026-09-12T01:55:07.260Z",
+      "endedAt": "2026-09-12T01:58:20.708Z",
+      "show": "Dark Architects Hour",
+      "persona": "John",
+      "turns": 6
+    },
+    {
+      "id": "sess_333e5ad6",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-11T23:54:25.723Z",
+      "endedAt": "2026-09-12T01:55:07.252Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 132
+    },
+    {
+      "id": "sess_d7d5bff9",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-09-11T19:53:28.233Z",
+      "endedAt": "2026-09-11T23:54:25.694Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 233
+    },
+    {
+      "id": "sess_9bf0dd97",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-11T16:50:46.901Z",
+      "endedAt": "2026-09-11T19:53:28.205Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 216
+    },
+    {
+      "id": "sess_702c69ea",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-11T12:56:56.662Z",
+      "endedAt": "2026-09-11T16:50:46.862Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 88
+    },
+    {
+      "id": "sess_c3ae3981",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-11T08:52:16.260Z",
+      "endedAt": "2026-09-11T12:56:56.654Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 48
+    },
+    {
+      "id": "sess_541a641c",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-11T04:59:02.824Z",
+      "endedAt": "2026-09-11T08:52:16.247Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 261
+    },
+    {
+      "id": "sess_82a45414",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-11T00:57:05.956Z",
+      "endedAt": "2026-09-11T04:59:02.805Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 272
+    },
+    {
+      "id": "sess_f8478c1b",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-10T20:55:10.466Z",
+      "endedAt": "2026-09-11T00:57:05.942Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 260
+    },
+    {
+      "id": "sess_b0b4c163",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-10T16:54:18.940Z",
+      "endedAt": "2026-09-10T20:55:10.446Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 274
+    },
+    {
+      "id": "sess_d6273f10",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-10T12:58:49.044Z",
+      "endedAt": "2026-09-10T16:54:18.933Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 74
+    },
+    {
+      "id": "sess_2476a9bf",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-10T08:55:30.573Z",
+      "endedAt": "2026-09-10T12:58:49.040Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 78
+    },
+    {
+      "id": "sess_fb9e7cba",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-10T04:52:56.275Z",
+      "endedAt": "2026-09-10T08:55:30.558Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 274
+    },
+    {
+      "id": "sess_2407bde8",
+      "kind": "show",
+      "key": "show:s_dbaf7b",
+      "startedAt": "2026-09-10T03:53:58.445Z",
+      "endedAt": "2026-09-10T04:52:56.270Z",
+      "show": "Best of Above & Beyond",
+      "persona": "Tom",
+      "turns": 45
+    },
+    {
+      "id": "sess_9bcb9618",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-10T01:54:27.425Z",
+      "endedAt": "2026-09-10T03:53:58.436Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 146
+    },
+    {
+      "id": "sess_584496fa",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-09T21:53:09.209Z",
+      "endedAt": "2026-09-10T01:54:27.416Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 270
+    },
+    {
+      "id": "sess_152a3da5",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-09T17:46:46.508Z",
+      "endedAt": "2026-09-09T21:53:09.195Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 267
+    },
+    {
+      "id": "sess_61662296",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-09T13:45:26.804Z",
+      "endedAt": "2026-09-09T17:46:46.496Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 183
+    },
+    {
+      "id": "sess_03694eb6",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-09T13:00:00.214Z",
+      "endedAt": "2026-09-09T13:45:26.800Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 19
+    },
+    {
+      "id": "sess_66f495a6",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-09T08:54:17.978Z",
+      "endedAt": "2026-09-09T13:00:00.204Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 38
+    },
+    {
+      "id": "sess_d5703464",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-09T05:31:59.664Z",
+      "endedAt": "2026-09-09T08:54:17.968Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 229
+    },
+    {
+      "id": "sess_b74e855e",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-09T01:30:57.328Z",
+      "endedAt": "2026-09-09T05:31:59.653Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 241
+    },
+    {
+      "id": "sess_6ea827c5",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-08T21:15:43.765Z",
+      "endedAt": "2026-09-09T01:30:57.316Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 277
+    },
+    {
+      "id": "sess_16620540",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-08T17:15:10.088Z",
+      "endedAt": "2026-09-08T21:15:43.756Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 200
+    },
+    {
+      "id": "sess_e5be54da",
+      "kind": "show",
+      "key": "show:s_2cd92b",
+      "startedAt": "2026-09-08T16:53:14.104Z",
+      "endedAt": "2026-09-08T17:15:10.083Z",
+      "show": "Vangelis Hour",
+      "persona": "Emma",
+      "turns": 21
+    },
+    {
+      "id": "sess_82a53928",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-08T13:49:47.235Z",
+      "endedAt": "2026-09-08T16:53:14.089Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 204
+    },
+    {
+      "id": "sess_06bed63a",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-08T12:58:21.877Z",
+      "endedAt": "2026-09-08T13:49:47.231Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 27
+    },
+    {
+      "id": "sess_6c7f1bf2",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-08T08:53:34.671Z",
+      "endedAt": "2026-09-08T12:58:21.871Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 83
+    },
+    {
+      "id": "sess_8d8d6758",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-08T08:50:43.625Z",
+      "endedAt": "2026-09-08T08:53:34.669Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 4
+    },
+    {
+      "id": "sess_a0cf58d1",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-08T04:50:11.623Z",
+      "endedAt": "2026-09-08T08:50:43.612Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 272
+    },
+    {
+      "id": "sess_61b2bec7",
+      "kind": "show",
+      "key": "show:s_dbaf7b",
+      "startedAt": "2026-09-08T03:53:15.541Z",
+      "endedAt": "2026-09-08T04:50:11.619Z",
+      "show": "Best of Above & Beyond",
+      "persona": "Tom",
+      "turns": 45
+    },
+    {
+      "id": "sess_3bb39dac",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-08T01:55:44.305Z",
+      "endedAt": "2026-09-08T03:53:15.534Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 141
+    },
+    {
+      "id": "sess_91df85be",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-07T21:54:06.571Z",
+      "endedAt": "2026-09-08T01:55:44.296Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 185
+    },
+    {
+      "id": "sess_568319b1",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-07T17:53:51.350Z",
+      "endedAt": "2026-09-07T21:54:06.561Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 274
+    },
+    {
+      "id": "sess_2aaf5871",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-07T13:51:55.532Z",
+      "endedAt": "2026-09-07T17:53:51.343Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 185
+    },
+    {
+      "id": "sess_98ede566",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-07T12:58:00.233Z",
+      "endedAt": "2026-09-07T13:51:55.514Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 33
+    },
+    {
+      "id": "sess_d8bf4654",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-07T08:53:07.489Z",
+      "endedAt": "2026-09-07T12:58:00.228Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 79
+    },
+    {
+      "id": "sess_2753e153",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-07T05:00:00.353Z",
+      "endedAt": "2026-09-07T08:53:07.475Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 262
+    },
+    {
+      "id": "sess_09e67eae",
+      "kind": "show",
+      "key": "show:s_2ec125",
+      "startedAt": "2026-09-07T03:51:55.186Z",
+      "endedAt": "2026-09-07T05:00:00.344Z",
+      "show": "Equinox Top Techno Tracks",
+      "persona": "Tom",
+      "turns": 59
+    },
+    {
+      "id": "sess_de601132",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-07T01:59:56.467Z",
+      "endedAt": "2026-09-07T03:51:55.177Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 130
+    },
+    {
+      "id": "sess_73b86d3d",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-06T21:59:40.268Z",
+      "endedAt": "2026-09-07T01:59:56.457Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 291
+    },
+    {
+      "id": "sess_1ccadd9c",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-06T17:54:13.885Z",
+      "endedAt": "2026-09-06T21:59:40.260Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 258
+    },
+    {
+      "id": "sess_46609a97",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-06T13:53:48.303Z",
+      "endedAt": "2026-09-06T17:54:13.857Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 265
+    },
+    {
+      "id": "sess_b95376f3",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-06T09:53:37.016Z",
+      "endedAt": "2026-09-06T13:53:48.299Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 132
+    },
+    {
+      "id": "sess_7ab69073",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-09-06T06:02:37.716Z",
+      "endedAt": "2026-09-06T09:53:37.011Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 136
+    },
+    {
+      "id": "sess_c23f3b4b",
+      "kind": "show",
+      "key": "show:s_acf239",
+      "startedAt": "2026-09-06T05:56:17.301Z",
+      "endedAt": "2026-09-06T06:02:37.712Z",
+      "show": "Sunday Chill Session",
+      "persona": "Emma",
+      "turns": 6
+    },
+    {
+      "id": "sess_d80f4d93",
+      "kind": "show",
+      "key": "show:s_acf239",
+      "startedAt": "2026-09-06T01:53:08.189Z",
+      "endedAt": "2026-09-06T05:56:17.293Z",
+      "show": "Sunday Chill Session",
+      "persona": "Emma",
+      "turns": 212
+    },
+    {
+      "id": "sess_e947aa17",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-09-05T23:52:14.165Z",
+      "endedAt": "2026-09-06T01:53:08.183Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 120
+    },
+    {
+      "id": "sess_1bbdb4a9",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-09-05T19:48:14.757Z",
+      "endedAt": "2026-09-05T23:52:14.159Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 144
+    },
+    {
+      "id": "sess_65552eaf",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-05T17:14:06.460Z",
+      "endedAt": "2026-09-05T19:48:14.750Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 176
+    },
+    {
+      "id": "sess_47a3f2f1",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-05T13:12:59.309Z",
+      "endedAt": "2026-09-05T17:14:06.450Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 243
+    },
+    {
+      "id": "sess_8dc3c405",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-05T10:57:04.432Z",
+      "endedAt": "2026-09-05T13:12:59.302Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 67
+    },
+    {
+      "id": "sess_f40479ab",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-05T06:55:46.838Z",
+      "endedAt": "2026-09-05T10:57:04.426Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 129
+    },
+    {
+      "id": "sess_eb835448",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-05T05:57:19.498Z",
+      "endedAt": "2026-09-05T06:55:46.832Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 71
+    },
+    {
+      "id": "sess_044df394",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-05T01:56:11.295Z",
+      "endedAt": "2026-09-05T05:57:19.488Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 140
+    },
+    {
+      "id": "sess_3156898e",
+      "kind": "show",
+      "key": "show:s_0f45e1",
+      "startedAt": "2026-09-05T01:53:29.260Z",
+      "endedAt": "2026-09-05T01:56:11.292Z",
+      "show": "Dark Architects Hour",
+      "persona": "John",
+      "turns": 7
+    },
+    {
+      "id": "sess_a1e5c9a1",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-04T23:50:48.051Z",
+      "endedAt": "2026-09-05T01:53:29.254Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 137
+    },
+    {
+      "id": "sess_9286e740",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-09-04T19:53:37.926Z",
+      "endedAt": "2026-09-04T23:50:48.044Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 229
+    },
+    {
+      "id": "sess_e9ebd0d9",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-04T16:51:26.349Z",
+      "endedAt": "2026-09-04T19:53:37.916Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 202
+    },
+    {
+      "id": "sess_0254d953",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-04T12:54:16.043Z",
+      "endedAt": "2026-09-04T16:51:26.342Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 124
+    },
+    {
+      "id": "sess_9418c9cb",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-04T08:53:13.218Z",
+      "endedAt": "2026-09-04T12:54:16.038Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 83
+    },
+    {
+      "id": "sess_8d62f9a9",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-04T07:37:13.096Z",
+      "endedAt": "2026-09-04T08:53:13.214Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 88
+    },
+    {
+      "id": "sess_8ad25eb5",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-04T03:35:49.205Z",
+      "endedAt": "2026-09-04T07:37:13.084Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 282
+    },
+    {
+      "id": "sess_c932d6e3",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-03T23:35:45.249Z",
+      "endedAt": "2026-09-04T03:35:49.195Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 278
+    },
+    {
+      "id": "sess_5cd97c39",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-03T19:34:58.945Z",
+      "endedAt": "2026-09-03T23:35:45.239Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 266
+    },
+    {
+      "id": "sess_24ca2e32",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-03T15:33:16.368Z",
+      "endedAt": "2026-09-03T19:34:58.935Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 242
+    },
+    {
+      "id": "sess_882fd8fb",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-03T12:56:22.657Z",
+      "endedAt": "2026-09-03T15:33:16.363Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 85
+    },
+    {
+      "id": "sess_159e7ee2",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-03T08:53:02.361Z",
+      "endedAt": "2026-09-03T12:56:22.653Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 132
+    },
+    {
+      "id": "sess_d632c2b3",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-03T04:51:00.273Z",
+      "endedAt": "2026-09-03T08:53:02.351Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 257
+    },
+    {
+      "id": "sess_4810e5df",
+      "kind": "show",
+      "key": "show:s_dbaf7b",
+      "startedAt": "2026-09-03T03:55:03.161Z",
+      "endedAt": "2026-09-03T04:51:00.270Z",
+      "show": "Best of Above & Beyond",
+      "persona": "Tom",
+      "turns": 49
+    },
+    {
+      "id": "sess_197e9949",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-03T01:54:02.167Z",
+      "endedAt": "2026-09-03T03:55:03.156Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 145
+    },
+    {
+      "id": "sess_31edbb16",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-02T21:51:42.462Z",
+      "endedAt": "2026-09-03T01:54:02.160Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 279
+    },
+    {
+      "id": "sess_820d9567",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-02T17:51:18.173Z",
+      "endedAt": "2026-09-02T21:51:42.451Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 279
+    },
+    {
+      "id": "sess_19fe06ec",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-02T13:49:48.554Z",
+      "endedAt": "2026-09-02T17:51:18.163Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 263
+    },
+    {
+      "id": "sess_3b25eb04",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-02T12:54:45.646Z",
+      "endedAt": "2026-09-02T13:49:48.552Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 31
+    },
+    {
+      "id": "sess_3d973045",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-02T08:52:59.932Z",
+      "endedAt": "2026-09-02T12:54:45.640Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 131
+    },
+    {
+      "id": "sess_b686c460",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-02T05:23:36.746Z",
+      "endedAt": "2026-09-02T08:52:59.926Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 236
+    },
+    {
+      "id": "sess_985777ae",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-02T01:20:52.710Z",
+      "endedAt": "2026-09-02T05:23:36.739Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 264
+    },
+    {
+      "id": "sess_2a837835",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-01T21:15:00.418Z",
+      "endedAt": "2026-09-02T01:20:52.700Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 291
+    },
+    {
+      "id": "sess_72bc6819",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-01T17:12:45.565Z",
+      "endedAt": "2026-09-01T21:15:00.412Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 212
+    },
+    {
+      "id": "sess_6b17b8ba",
+      "kind": "show",
+      "key": "show:s_2cd92b",
+      "startedAt": "2026-09-01T16:54:21.224Z",
+      "endedAt": "2026-09-01T17:12:45.561Z",
+      "show": "Vangelis Hour",
+      "persona": "Emma",
+      "turns": 18
+    },
+    {
+      "id": "sess_507f5ac7",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-01T16:26:19.072Z",
+      "endedAt": "2026-09-01T16:54:21.220Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 33
+    },
+    {
+      "id": "sess_ecd27d2d",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-01T12:25:43.423Z",
+      "endedAt": "2026-09-01T16:26:19.064Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 223
+    },
+    {
+      "id": "sess_a1351123",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-09-01T08:42:48.129Z",
+      "endedAt": "2026-09-01T12:25:43.416Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 103
+    },
+    {
+      "id": "sess_75dd9d2e",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-01T04:53:29.714Z",
+      "endedAt": "2026-09-01T08:42:48.121Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 264
+    },
+    {
+      "id": "sess_2e669126",
+      "kind": "show",
+      "key": "show:s_dbaf7b",
+      "startedAt": "2026-09-01T03:54:48.077Z",
+      "endedAt": "2026-09-01T04:53:29.711Z",
+      "show": "Best of Above & Beyond",
+      "persona": "Tom",
+      "turns": 48
+    },
+    {
+      "id": "sess_3831a858",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-09-01T00:18:30.222Z",
+      "endedAt": "2026-09-01T03:54:48.070Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 245
+    },
+    {
+      "id": "sess_d052d097",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-31T20:17:51.353Z",
+      "endedAt": "2026-09-01T00:18:30.214Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 279
+    },
+    {
+      "id": "sess_653a9b4a",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-31T16:16:29.505Z",
+      "endedAt": "2026-08-31T20:17:51.344Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 282
+    },
+    {
+      "id": "sess_92b6126b",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-31T12:14:52.922Z",
+      "endedAt": "2026-08-31T16:16:29.490Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 228
+    },
+    {
+      "id": "sess_d6fffe3d",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-31T08:55:53.770Z",
+      "endedAt": "2026-08-31T12:14:52.916Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 102
+    },
+    {
+      "id": "sess_e66ce174",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-31T05:00:01.016Z",
+      "endedAt": "2026-08-31T08:55:53.764Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 155
+    },
+    {
+      "id": "sess_e99f8a8e",
+      "kind": "show",
+      "key": "show:s_2ec125",
+      "startedAt": "2026-08-31T03:53:55.872Z",
+      "endedAt": "2026-08-31T05:00:01.000Z",
+      "show": "Equinox Top Techno Tracks",
+      "persona": "Tom",
+      "turns": 54
+    },
+    {
+      "id": "sess_64015483",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-31T01:47:26.521Z",
+      "endedAt": "2026-08-31T03:53:55.866Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 139
+    },
+    {
+      "id": "sess_01611f0c",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-30T21:45:53.841Z",
+      "endedAt": "2026-08-31T01:47:26.511Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 286
+    },
+    {
+      "id": "sess_e85b2b9f",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-30T17:44:25.654Z",
+      "endedAt": "2026-08-30T21:45:53.833Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 277
+    },
+    {
+      "id": "sess_9e7ac1a5",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-30T13:30:08.686Z",
+      "endedAt": "2026-08-30T17:44:25.643Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 226
+    },
+    {
+      "id": "sess_5a539933",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-30T10:00:00.181Z",
+      "endedAt": "2026-08-30T13:30:08.678Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 99
+    },
+    {
+      "id": "sess_f67b1dbd",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-08-30T07:00:00.529Z",
+      "endedAt": "2026-08-30T10:00:00.170Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 5
+    },
+    {
+      "id": "sess_cf1d480b",
+      "kind": "show",
+      "key": "show:s_acf239",
+      "startedAt": "2026-08-30T02:00:00.316Z",
+      "endedAt": "2026-08-30T07:00:00.515Z",
+      "show": "Sunday Chill Session",
+      "persona": "Emma",
+      "turns": 23
+    },
+    {
+      "id": "sess_36d4efeb",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-08-30T00:00:46.936Z",
+      "endedAt": "2026-08-30T02:00:00.306Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 108
+    },
+    {
+      "id": "sess_9b051d20",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-08-29T20:00:00.890Z",
+      "endedAt": "2026-08-30T00:00:46.930Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 171
+    },
+    {
+      "id": "sess_8d4d54f4",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-29T19:00:00.585Z",
+      "endedAt": "2026-08-29T20:00:00.880Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 9
+    },
+    {
+      "id": "sess_f00962c5",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-29T14:00:00.484Z",
+      "endedAt": "2026-08-29T19:00:00.577Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 32
+    },
+    {
+      "id": "sess_227e8488",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-29T11:00:00.944Z",
+      "endedAt": "2026-08-29T14:00:00.470Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 60
+    },
+    {
+      "id": "sess_43de1756",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-29T06:55:39.237Z",
+      "endedAt": "2026-08-29T11:00:00.937Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 130
+    },
+    {
+      "id": "sess_ee1e5869",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-29T05:57:26.088Z",
+      "endedAt": "2026-08-29T06:55:39.233Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 75
+    },
+    {
+      "id": "sess_f29e949c",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-29T01:57:22.585Z",
+      "endedAt": "2026-08-29T05:57:26.082Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 160
+    },
+    {
+      "id": "sess_fe845aca",
+      "kind": "show",
+      "key": "show:s_0f45e1",
+      "startedAt": "2026-08-29T01:53:39.033Z",
+      "endedAt": "2026-08-29T01:57:22.583Z",
+      "show": "Dark Architects Hour",
+      "persona": "John",
+      "turns": 7
+    },
+    {
+      "id": "sess_9695af2e",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-28T23:52:06.142Z",
+      "endedAt": "2026-08-29T01:53:39.028Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 119
+    },
+    {
+      "id": "sess_93ac8137",
+      "kind": "show",
+      "key": "show:s_7d41ab",
+      "startedAt": "2026-08-28T19:55:23.135Z",
+      "endedAt": "2026-08-28T23:52:06.136Z",
+      "show": "Equinox Decades - 60s to 90s",
+      "persona": "Tom",
+      "turns": 219
+    },
+    {
+      "id": "sess_50c481fb",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-28T19:19:53.905Z",
+      "endedAt": "2026-08-28T19:55:23.132Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 43
+    },
+    {
+      "id": "sess_d989ccf0",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-28T15:19:44.483Z",
+      "endedAt": "2026-08-28T19:19:53.897Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 223
+    },
+    {
+      "id": "sess_c5213311",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-28T12:56:57.732Z",
+      "endedAt": "2026-08-28T15:19:44.479Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 77
+    },
+    {
+      "id": "sess_06a9bc6a",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-28T08:55:23.974Z",
+      "endedAt": "2026-08-28T12:56:57.728Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 128
+    },
+    {
+      "id": "sess_3804aa73",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-28T08:25:42.237Z",
+      "endedAt": "2026-08-28T08:55:23.972Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 35
+    },
+    {
+      "id": "sess_1f5d026b",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-28T04:24:15.574Z",
+      "endedAt": "2026-08-28T08:25:42.230Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 249
+    },
+    {
+      "id": "sess_39963e4c",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-28T00:24:07.758Z",
+      "endedAt": "2026-08-28T04:24:15.565Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 286
+    },
+    {
+      "id": "sess_bf006f6d",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-27T20:20:38.218Z",
+      "endedAt": "2026-08-28T00:24:07.751Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 271
+    },
+    {
+      "id": "sess_fb6c3c1f",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-27T16:17:46.725Z",
+      "endedAt": "2026-08-27T20:20:38.209Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 250
+    },
+    {
+      "id": "sess_ee37e078",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-27T13:00:00.775Z",
+      "endedAt": "2026-08-27T16:17:46.722Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 82
+    },
+    {
+      "id": "sess_0f024072",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-27T08:54:14.362Z",
+      "endedAt": "2026-08-27T13:00:00.769Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 82
+    },
+    {
+      "id": "sess_a4f47b25",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-27T08:51:33.828Z",
+      "endedAt": "2026-08-27T08:54:14.360Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 4
+    },
+    {
+      "id": "sess_985acf6a",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-27T04:48:57.238Z",
+      "endedAt": "2026-08-27T08:51:33.815Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 279
+    },
+    {
+      "id": "sess_d1c21342",
+      "kind": "show",
+      "key": "show:s_dbaf7b",
+      "startedAt": "2026-08-27T03:54:31.450Z",
+      "endedAt": "2026-08-27T04:48:57.236Z",
+      "show": "Best of Above & Beyond",
+      "persona": "Tom",
+      "turns": 41
+    },
+    {
+      "id": "sess_090414d8",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-27T01:54:55.657Z",
+      "endedAt": "2026-08-27T03:54:31.444Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 138
+    },
+    {
+      "id": "sess_ba1f983d",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-26T21:54:08.702Z",
+      "endedAt": "2026-08-27T01:54:55.652Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 211
+    },
+    {
+      "id": "sess_7ea618c8",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-26T17:53:45.882Z",
+      "endedAt": "2026-08-26T21:54:08.694Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 280
+    },
+    {
+      "id": "sess_71f96077",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-26T13:51:16.484Z",
+      "endedAt": "2026-08-26T17:53:45.870Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Tom",
+      "turns": 277
+    },
+    {
+      "id": "sess_a2e280ed",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-26T12:40:20.192Z",
+      "endedAt": "2026-08-26T13:51:16.482Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Tom",
+      "turns": 58
+    },
+    {
+      "id": "sess_6d01465d",
+      "kind": "auto",
+      "key": "auto:late-evening:calm",
+      "startedAt": "2026-08-26T12:18:01.772Z",
+      "endedAt": "2026-08-26T12:40:20.190Z",
+      "show": null,
+      "persona": "Tom",
+      "turns": 26
+    },
+    {
+      "id": "sess_0effc8c3",
+      "kind": "show",
+      "key": "show:s_1f052b",
+      "startedAt": "2026-08-26T11:16:58.156Z",
+      "endedAt": "2026-08-26T12:18:01.771Z",
+      "show": "Dolly Parton - In Remembrance",
+      "persona": "The Archivist",
+      "turns": 8
+    },
+    {
+      "id": "sess_5b4e9901",
+      "kind": "show",
+      "key": "show:s_1f052b",
+      "startedAt": "2026-08-26T07:00:01.123Z",
+      "endedAt": "2026-08-26T11:16:58.155Z",
+      "show": "Dolly Parton - In Remembrance",
+      "persona": "The Archivist",
+      "turns": 64
+    },
+    {
+      "id": "sess_9b44e3d4",
+      "kind": "show",
+      "key": "show:s_1f052b",
+      "startedAt": "2026-08-26T02:59:07.030Z",
+      "endedAt": "2026-08-26T07:00:00.764Z",
+      "show": "Dolly Parton - In Remembrance",
+      "persona": "The Archivist",
+      "turns": 82
+    },
+    {
+      "id": "sess_9a7a24e7",
+      "kind": "show",
+      "key": "show:s_1f052b",
+      "startedAt": "2026-08-25T22:54:27.027Z",
+      "endedAt": "2026-08-26T02:59:07.027Z",
+      "show": "Dolly Parton - In Remembrance",
+      "persona": "The Archivist",
+      "turns": 156
+    },
+    {
+      "id": "sess_b71a6ef5",
+      "kind": "auto",
+      "key": "auto:early-morning:calm",
+      "startedAt": "2026-08-25T22:00:01.098Z",
+      "endedAt": "2026-08-25T22:54:27.025Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 31
+    },
+    {
+      "id": "sess_217da0a9",
+      "kind": "auto",
+      "key": "auto:early-morning:calm",
+      "startedAt": "2026-08-25T17:28:36.619Z",
+      "endedAt": "2026-08-25T22:00:00.714Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 163
+    },
+    {
+      "id": "sess_72b71d0f",
+      "kind": "show",
+      "key": "show:s_2cd92b",
+      "startedAt": "2026-08-25T16:54:12.062Z",
+      "endedAt": "2026-08-25T17:28:36.617Z",
+      "show": "Vangelis Hour",
+      "persona": "Wren",
+      "turns": 23
+    },
+    {
+      "id": "sess_c7a30132",
+      "kind": "auto",
+      "key": "auto:after-hours:calm",
+      "startedAt": "2026-08-25T15:52:57.358Z",
+      "endedAt": "2026-08-25T16:54:12.059Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 41
+    },
+    {
+      "id": "sess_98052e2c",
+      "kind": "auto",
+      "key": "auto:after-hours:calm",
+      "startedAt": "2026-08-25T11:51:02.913Z",
+      "endedAt": "2026-08-25T15:52:57.353Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 181
+    },
+    {
+      "id": "sess_d7602513",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-25T08:54:10.544Z",
+      "endedAt": "2026-08-25T11:51:02.910Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 83
+    },
+    {
+      "id": "sess_3f5f0534",
+      "kind": "auto",
+      "key": "auto:drive-time:calm",
+      "startedAt": "2026-08-25T04:55:50.206Z",
+      "endedAt": "2026-08-25T08:54:10.539Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 190
+    },
+    {
+      "id": "sess_e4d03cf2",
+      "kind": "show",
+      "key": "show:s_dbaf7b",
+      "startedAt": "2026-08-25T03:55:09.783Z",
+      "endedAt": "2026-08-25T04:55:50.204Z",
+      "show": "Best of Above & Beyond",
+      "persona": "Marlowe",
+      "turns": 42
+    },
+    {
+      "id": "sess_817964ee",
+      "kind": "auto",
+      "key": "auto:midday:calm",
+      "startedAt": "2026-08-25T01:35:07.285Z",
+      "endedAt": "2026-08-25T03:55:09.779Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 119
+    },
+    {
+      "id": "sess_d20b4145",
+      "kind": "auto",
+      "key": "auto:morning:calm",
+      "startedAt": "2026-08-24T21:29:48.639Z",
+      "endedAt": "2026-08-25T01:35:07.280Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 177
+    },
+    {
+      "id": "sess_b2f8bbf0",
+      "kind": "auto",
+      "key": "auto:early-morning:calm",
+      "startedAt": "2026-08-24T17:27:19.763Z",
+      "endedAt": "2026-08-24T21:29:48.633Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 188
+    },
+    {
+      "id": "sess_2bf3c379",
+      "kind": "auto",
+      "key": "auto:after-hours:rainy",
+      "startedAt": "2026-08-24T13:25:10.114Z",
+      "endedAt": "2026-08-24T17:27:19.757Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 204
+    },
+    {
+      "id": "sess_5c3b007a",
+      "kind": "auto",
+      "key": "auto:late-evening:rainy",
+      "startedAt": "2026-08-24T09:23:52.957Z",
+      "endedAt": "2026-08-24T13:25:10.108Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 202
+    },
+    {
+      "id": "sess_42c8b85f",
+      "kind": "auto",
+      "key": "auto:evening:calm",
+      "startedAt": "2026-08-24T05:00:00.693Z",
+      "endedAt": "2026-08-24T09:23:52.953Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 123
+    },
+    {
+      "id": "sess_34faa764",
+      "kind": "show",
+      "key": "show:s_2ec125",
+      "startedAt": "2026-08-24T02:23:27.888Z",
+      "endedAt": "2026-08-24T05:00:00.284Z",
+      "show": "Equinox Top Techno Tracks",
+      "persona": "Marlowe",
+      "turns": 25
+    },
+    {
+      "id": "sess_547c066a",
+      "kind": "auto",
+      "key": "auto:midday:calm",
+      "startedAt": "2026-08-24T01:54:50.686Z",
+      "endedAt": "2026-08-24T02:23:27.886Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 20
+    },
+    {
+      "id": "sess_96c5c3da",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-23T22:56:43.001Z",
+      "endedAt": "2026-08-24T01:54:50.678Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Wren",
+      "turns": 175
+    },
+    {
+      "id": "sess_794157c9",
+      "kind": "auto",
+      "key": "auto:early-morning:calm",
+      "startedAt": "2026-08-23T19:00:27.369Z",
+      "endedAt": "2026-08-23T22:56:42.996Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 180
+    },
+    {
+      "id": "sess_f4a712ab",
+      "kind": "auto",
+      "key": "auto:early-morning:calm",
+      "startedAt": "2026-08-23T15:00:02.285Z",
+      "endedAt": "2026-08-23T19:00:27.364Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 206
+    },
+    {
+      "id": "sess_c3f64e25",
+      "kind": "auto",
+      "key": "auto:after-hours:calm",
+      "startedAt": "2026-08-23T10:56:07.386Z",
+      "endedAt": "2026-08-23T15:00:02.279Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 190
+    },
+    {
+      "id": "sess_630ba17d",
+      "kind": "auto",
+      "key": "auto:evening:calm",
+      "startedAt": "2026-08-23T06:55:41.249Z",
+      "endedAt": "2026-08-23T10:56:07.380Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 203
+    },
+    {
+      "id": "sess_65b65c89",
+      "kind": "show",
+      "key": "show:s_acf239",
+      "startedAt": "2026-08-23T05:56:55.086Z",
+      "endedAt": "2026-08-23T06:55:41.247Z",
+      "show": "Sunday Chill Session",
+      "persona": "Wren",
+      "turns": 38
+    },
+    {
+      "id": "sess_a32fa685",
+      "kind": "show",
+      "key": "show:s_acf239",
+      "startedAt": "2026-08-23T01:54:06.197Z",
+      "endedAt": "2026-08-23T05:56:55.082Z",
+      "show": "Sunday Chill Session",
+      "persona": "Wren",
+      "turns": 153
+    },
+    {
+      "id": "sess_e93b7635",
+      "kind": "auto",
+      "key": "auto:morning:calm",
+      "startedAt": "2026-08-23T01:30:52.317Z",
+      "endedAt": "2026-08-23T01:54:06.195Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 15
+    },
+    {
+      "id": "sess_cd0c9cce",
+      "kind": "auto",
+      "key": "auto:morning:sunny",
+      "startedAt": "2026-08-22T21:26:03.323Z",
+      "endedAt": "2026-08-23T01:30:52.311Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 202
+    },
+    {
+      "id": "sess_a54cf80b",
+      "kind": "auto",
+      "key": "auto:early-morning:calm",
+      "startedAt": "2026-08-22T17:21:40.939Z",
+      "endedAt": "2026-08-22T21:26:03.319Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 185
+    },
+    {
+      "id": "sess_cf1f79ba",
+      "kind": "auto",
+      "key": "auto:after-hours:calm",
+      "startedAt": "2026-08-22T13:19:06.572Z",
+      "endedAt": "2026-08-22T17:21:40.933Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 184
+    },
+    {
+      "id": "sess_fccbc883",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-22T12:58:28.466Z",
+      "endedAt": "2026-08-22T13:19:06.571Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 13
+    },
+    {
+      "id": "sess_0d629763",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-22T08:57:06.947Z",
+      "endedAt": "2026-08-22T12:58:28.463Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 123
+    },
+    {
+      "id": "sess_8ab2de36",
+      "kind": "auto",
+      "key": "auto:drive-time:calm",
+      "startedAt": "2026-08-22T06:06:51.846Z",
+      "endedAt": "2026-08-22T08:57:06.941Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 147
+    },
+    {
+      "id": "sess_42a20127",
+      "kind": "auto",
+      "key": "auto:afternoon:calm",
+      "startedAt": "2026-08-22T02:04:19.768Z",
+      "endedAt": "2026-08-22T06:06:51.840Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 166
+    },
+    {
+      "id": "sess_98308395",
+      "kind": "show",
+      "key": "show:s_0f45e1",
+      "startedAt": "2026-08-22T01:56:32.989Z",
+      "endedAt": "2026-08-22T02:04:19.767Z",
+      "show": "Dark Architects Hour",
+      "persona": "Hale",
+      "turns": 7
+    },
+    {
+      "id": "sess_cc81ef60",
+      "kind": "auto",
+      "key": "auto:morning:calm",
+      "startedAt": "2026-08-21T22:00:00.885Z",
+      "endedAt": "2026-08-22T01:56:32.982Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 193
+    },
+    {
+      "id": "sess_56efa2d8",
+      "kind": "auto",
+      "key": "auto:early-morning:calm",
+      "startedAt": "2026-08-21T17:58:30.029Z",
+      "endedAt": "2026-08-21T22:00:00.482Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 177
+    },
+    {
+      "id": "sess_fbd0786e",
+      "kind": "auto",
+      "key": "auto:after-hours:calm",
+      "startedAt": "2026-08-21T13:56:23.108Z",
+      "endedAt": "2026-08-21T17:58:30.024Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 194
+    },
+    {
+      "id": "sess_a4147abf",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-21T12:56:39.884Z",
+      "endedAt": "2026-08-21T13:56:23.107Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 41
+    },
+    {
+      "id": "sess_c126e873",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-21T08:55:34.730Z",
+      "endedAt": "2026-08-21T12:56:39.880Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 129
+    },
+    {
+      "id": "sess_268edd3b",
+      "kind": "auto",
+      "key": "auto:drive-time:calm",
+      "startedAt": "2026-08-21T05:56:56.917Z",
+      "endedAt": "2026-08-21T08:55:34.725Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 159
+    },
+    {
+      "id": "sess_fcfead23",
+      "kind": "auto",
+      "key": "auto:afternoon:calm",
+      "startedAt": "2026-08-21T01:55:09.031Z",
+      "endedAt": "2026-08-21T05:56:56.910Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 188
+    },
+    {
+      "id": "sess_2a79d04b",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-20T23:00:00.734Z",
+      "endedAt": "2026-08-21T01:55:09.024Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Wren",
+      "turns": 141
+    },
+    {
+      "id": "sess_9907d47e",
+      "kind": "auto",
+      "key": "auto:early-morning:calm",
+      "startedAt": "2026-08-20T20:02:12.338Z",
+      "endedAt": "2026-08-20T23:00:00.721Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 115
+    },
+    {
+      "id": "sess_60b932a5",
+      "kind": "auto",
+      "key": "auto:early-morning:sunny",
+      "startedAt": "2026-08-20T16:00:00.771Z",
+      "endedAt": "2026-08-20T20:02:12.334Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 141
+    },
+    {
+      "id": "sess_88760a11",
+      "kind": "auto",
+      "key": "auto:after-hours:sunny",
+      "startedAt": "2026-08-20T11:51:17.518Z",
+      "endedAt": "2026-08-20T16:00:00.561Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 118
+    },
+    {
+      "id": "sess_e5784540",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-20T08:57:20.792Z",
+      "endedAt": "2026-08-20T11:51:17.515Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 88
+    },
+    {
+      "id": "sess_cab1e772",
+      "kind": "auto",
+      "key": "auto:drive-time:calm",
+      "startedAt": "2026-08-20T04:53:48.805Z",
+      "endedAt": "2026-08-20T08:57:20.787Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 177
+    },
+    {
+      "id": "sess_3e7b913d",
+      "kind": "show",
+      "key": "show:s_dbaf7b",
+      "startedAt": "2026-08-20T03:53:36.724Z",
+      "endedAt": "2026-08-20T04:53:48.802Z",
+      "show": "Best of Above & Beyond",
+      "persona": "Marlowe",
+      "turns": 44
+    },
+    {
+      "id": "sess_0ba00e75",
+      "kind": "auto",
+      "key": "auto:midday:calm",
+      "startedAt": "2026-08-20T01:16:45.526Z",
+      "endedAt": "2026-08-20T03:53:36.721Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 109
+    },
+    {
+      "id": "sess_f3df3cda",
+      "kind": "auto",
+      "key": "auto:morning:calm",
+      "startedAt": "2026-08-19T21:13:47.481Z",
+      "endedAt": "2026-08-20T01:16:45.522Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 117
+    },
+    {
+      "id": "sess_e1e94ee9",
+      "kind": "auto",
+      "key": "auto:early-morning:calm",
+      "startedAt": "2026-08-19T17:09:11.897Z",
+      "endedAt": "2026-08-19T21:13:47.475Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 165
+    },
+    {
+      "id": "sess_3fb42df3",
+      "kind": "auto",
+      "key": "auto:after-hours:calm",
+      "startedAt": "2026-08-19T13:06:47.682Z",
+      "endedAt": "2026-08-19T17:09:11.890Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 183
+    },
+    {
+      "id": "sess_ac208fbe",
+      "kind": "auto",
+      "key": "auto:late-evening:calm",
+      "startedAt": "2026-08-19T09:02:59.291Z",
+      "endedAt": "2026-08-19T13:06:47.676Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 169
+    },
+    {
+      "id": "sess_24b41b43",
+      "kind": "auto",
+      "key": "auto:evening:rainy",
+      "startedAt": "2026-08-19T05:00:00.789Z",
+      "endedAt": "2026-08-19T09:02:59.287Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 101
+    },
+    {
+      "id": "sess_5a07ae11",
+      "kind": "show",
+      "key": "show:s_2ec125",
+      "startedAt": "2026-08-19T03:56:41.287Z",
+      "endedAt": "2026-08-19T05:00:00.441Z",
+      "show": "Equinox Top Techno Tracks",
+      "persona": "Marlowe",
+      "turns": 35
+    },
+    {
+      "id": "sess_e8fb84db",
+      "kind": "auto",
+      "key": "auto:midday:calm",
+      "startedAt": "2026-08-19T02:00:00.352Z",
+      "endedAt": "2026-08-19T03:56:41.284Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 72
+    },
+    {
+      "id": "sess_cf7ce709",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-18T22:56:07.526Z",
+      "endedAt": "2026-08-19T02:00:00.292Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Wren",
+      "turns": 10
+    },
+    {
+      "id": "sess_fea7e300",
+      "kind": "auto",
+      "key": "auto:early-morning:rainy",
+      "startedAt": "2026-08-18T21:40:10.526Z",
+      "endedAt": "2026-08-18T22:56:07.523Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 61
+    },
+    {
+      "id": "sess_60425819",
+      "kind": "auto",
+      "key": "auto:early-morning:rainy",
+      "startedAt": "2026-08-18T17:37:14.172Z",
+      "endedAt": "2026-08-18T21:40:10.522Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 150
+    },
+    {
+      "id": "sess_bdfe962d",
+      "kind": "show",
+      "key": "show:s_2cd92b",
+      "startedAt": "2026-08-18T16:55:52.200Z",
+      "endedAt": "2026-08-18T17:37:14.170Z",
+      "show": "Vangelis Hour",
+      "persona": "Wren",
+      "turns": 33
+    },
+    {
+      "id": "sess_6c3eb04e",
+      "kind": "auto",
+      "key": "auto:after-hours:calm",
+      "startedAt": "2026-08-18T15:58:16.514Z",
+      "endedAt": "2026-08-18T16:55:52.196Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 39
+    },
+    {
+      "id": "sess_f25e2ba5",
+      "kind": "auto",
+      "key": "auto:after-hours:calm",
+      "startedAt": "2026-08-18T11:53:12.780Z",
+      "endedAt": "2026-08-18T15:58:16.508Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 182
+    },
+    {
+      "id": "sess_4d8ea76b",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-18T08:54:07.414Z",
+      "endedAt": "2026-08-18T11:53:12.775Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 91
+    },
+    {
+      "id": "sess_9ec71d5e",
+      "kind": "auto",
+      "key": "auto:drive-time:calm",
+      "startedAt": "2026-08-18T04:53:40.054Z",
+      "endedAt": "2026-08-18T08:54:07.409Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 171
+    },
+    {
+      "id": "sess_d632204b",
+      "kind": "show",
+      "key": "show:s_dbaf7b",
+      "startedAt": "2026-08-18T03:54:10.424Z",
+      "endedAt": "2026-08-18T04:53:40.052Z",
+      "show": "Best of Above & Beyond",
+      "persona": "Marlowe",
+      "turns": 43
+    },
+    {
+      "id": "sess_bfdf805f",
+      "kind": "auto",
+      "key": "auto:midday:calm",
+      "startedAt": "2026-08-18T01:54:24.653Z",
+      "endedAt": "2026-08-18T03:54:10.420Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 92
+    },
+    {
+      "id": "sess_e9ea68b4",
+      "kind": "auto",
+      "key": "auto:morning:sunny",
+      "startedAt": "2026-08-17T21:17:02.585Z",
+      "endedAt": "2026-08-18T01:54:24.650Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 107
+    },
+    {
+      "id": "sess_89231615",
+      "kind": "auto",
+      "key": "auto:early-morning:sunny",
+      "startedAt": "2026-08-17T17:16:53.285Z",
+      "endedAt": "2026-08-17T21:17:02.581Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 169
+    },
+    {
+      "id": "sess_9ddd1004",
+      "kind": "auto",
+      "key": "auto:after-hours:calm",
+      "startedAt": "2026-08-17T13:04:11.533Z",
+      "endedAt": "2026-08-17T17:16:53.279Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 163
+    },
+    {
+      "id": "sess_da9374ae",
+      "kind": "auto",
+      "key": "auto:late-evening:sunny",
+      "startedAt": "2026-08-17T09:00:00.849Z",
+      "endedAt": "2026-08-17T13:04:11.528Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 158
+    },
+    {
+      "id": "sess_96681d64",
+      "kind": "auto",
+      "key": "auto:drive-time:calm",
+      "startedAt": "2026-08-17T05:00:00.336Z",
+      "endedAt": "2026-08-17T09:00:00.500Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 111
+    },
+    {
+      "id": "sess_61c15d45",
+      "kind": "show",
+      "key": "show:s_2ec125",
+      "startedAt": "2026-08-17T03:56:22.776Z",
+      "endedAt": "2026-08-17T05:00:00.059Z",
+      "show": "Equinox Top Techno Tracks",
+      "persona": "Marlowe",
+      "turns": 26
+    },
+    {
+      "id": "sess_71e02512",
+      "kind": "auto",
+      "key": "auto:midday:calm",
+      "startedAt": "2026-08-17T02:00:00.489Z",
+      "endedAt": "2026-08-17T03:56:22.773Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 80
+    },
+    {
+      "id": "sess_dc976e72",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-16T22:52:05.168Z",
+      "endedAt": "2026-08-17T02:00:00.338Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Wren",
+      "turns": 10
+    },
+    {
+      "id": "sess_1062735a",
+      "kind": "auto",
+      "key": "auto:early-morning:calm",
+      "startedAt": "2026-08-16T21:49:26.412Z",
+      "endedAt": "2026-08-16T22:52:05.167Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 43
+    },
+    {
+      "id": "sess_1237d006",
+      "kind": "auto",
+      "key": "auto:early-morning:calm",
+      "startedAt": "2026-08-16T17:49:24.135Z",
+      "endedAt": "2026-08-16T21:49:26.405Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 175
+    },
+    {
+      "id": "sess_2d5c8591",
+      "kind": "auto",
+      "key": "auto:after-hours:calm",
+      "startedAt": "2026-08-16T13:48:37.188Z",
+      "endedAt": "2026-08-16T17:49:24.128Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 204
+    },
+    {
+      "id": "sess_2cd35278",
+      "kind": "auto",
+      "key": "auto:late-evening:calm",
+      "startedAt": "2026-08-16T09:37:38.049Z",
+      "endedAt": "2026-08-16T13:48:37.184Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 126
+    },
+    {
+      "id": "sess_2c0f0c72",
+      "kind": "auto",
+      "key": "auto:evening:sunny",
+      "startedAt": "2026-08-16T05:33:29.781Z",
+      "endedAt": "2026-08-16T09:37:38.047Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 53
+    },
+    {
+      "id": "sess_97fb78bd",
+      "kind": "show",
+      "key": "show:s_acf239",
+      "startedAt": "2026-08-16T01:55:24.256Z",
+      "endedAt": "2026-08-16T05:33:29.775Z",
+      "show": "Sunday Chill Session",
+      "persona": "Wren",
+      "turns": 118
+    },
+    {
+      "id": "sess_0a260a85",
+      "kind": "auto",
+      "key": "auto:morning:calm",
+      "startedAt": "2026-08-16T01:05:41.235Z",
+      "endedAt": "2026-08-16T01:55:24.254Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 58
+    },
+    {
+      "id": "sess_1276f901",
+      "kind": "auto",
+      "key": "auto:morning:morning",
+      "startedAt": "2026-08-15T21:00:48.059Z",
+      "endedAt": "2026-08-16T01:05:41.232Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 92
+    },
+    {
+      "id": "sess_2755c915",
+      "kind": "auto",
+      "key": "auto:early-morning:calm",
+      "startedAt": "2026-08-15T17:00:00.908Z",
+      "endedAt": "2026-08-15T21:00:48.055Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 187
+    },
+    {
+      "id": "sess_ace48f71",
+      "kind": "auto",
+      "key": "auto:after-hours:sunny",
+      "startedAt": "2026-08-15T12:18:36.964Z",
+      "endedAt": "2026-08-15T17:00:00.768Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 148
+    },
+    {
+      "id": "sess_d5b3532a",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-15T09:00:00.635Z",
+      "endedAt": "2026-08-15T12:18:36.961Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 109
+    },
+    {
+      "id": "sess_755e8e6a",
+      "kind": "auto",
+      "key": "auto:drive-time:calm",
+      "startedAt": "2026-08-15T06:00:00.656Z",
+      "endedAt": "2026-08-15T09:00:00.628Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 89
+    },
+    {
+      "id": "sess_0ca62024",
+      "kind": "auto",
+      "key": "auto:afternoon:calm",
+      "startedAt": "2026-08-15T01:59:59.789Z",
+      "endedAt": "2026-08-15T06:00:00.290Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 47
+    },
+    {
+      "id": "sess_98360f74",
+      "kind": "show",
+      "key": "show:s_0f45e1",
+      "startedAt": "2026-08-15T01:54:46.150Z",
+      "endedAt": "2026-08-15T01:59:59.788Z",
+      "show": "Dark Architects Hour",
+      "persona": "Hale",
+      "turns": 6
+    },
+    {
+      "id": "sess_f06ec00e",
+      "kind": "auto",
+      "key": "auto:morning:sunny",
+      "startedAt": "2026-08-14T21:59:52.805Z",
+      "endedAt": "2026-08-15T01:54:46.146Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 132
+    },
+    {
+      "id": "sess_3c6c0643",
+      "kind": "auto",
+      "key": "auto:early-morning:calm",
+      "startedAt": "2026-08-14T17:55:13.533Z",
+      "endedAt": "2026-08-14T21:59:52.800Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 138
+    },
+    {
+      "id": "sess_5975006c",
+      "kind": "auto",
+      "key": "auto:after-hours:calm",
+      "startedAt": "2026-08-14T13:51:32.684Z",
+      "endedAt": "2026-08-14T17:55:13.527Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 177
+    },
+    {
+      "id": "sess_aa82773a",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-14T12:56:05.879Z",
+      "endedAt": "2026-08-14T13:51:32.683Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 28
+    },
+    {
+      "id": "sess_9f94892d",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-14T08:55:29.777Z",
+      "endedAt": "2026-08-14T12:56:05.876Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 85
+    },
+    {
+      "id": "sess_7197c84b",
+      "kind": "auto",
+      "key": "auto:drive-time:calm",
+      "startedAt": "2026-08-14T07:00:00.949Z",
+      "endedAt": "2026-08-14T08:55:29.774Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 64
+    },
+    {
+      "id": "sess_fae065ef",
+      "kind": "auto",
+      "key": "auto:afternoon:calm",
+      "startedAt": "2026-08-14T02:00:00.557Z",
+      "endedAt": "2026-08-14T07:00:00.576Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 186
+    },
+    {
+      "id": "sess_6b4594d0",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-13T22:54:34.547Z",
+      "endedAt": "2026-08-14T02:00:00.223Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Wren",
+      "turns": 12
+    },
+    {
+      "id": "sess_0584c1de",
+      "kind": "auto",
+      "key": "auto:early-morning:calm",
+      "startedAt": "2026-08-13T20:00:01.180Z",
+      "endedAt": "2026-08-13T22:54:34.545Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 32
+    },
+    {
+      "id": "sess_245ad90f",
+      "kind": "auto",
+      "key": "auto:early-morning:calm",
+      "startedAt": "2026-08-13T15:57:41.038Z",
+      "endedAt": "2026-08-13T20:00:00.869Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 132
+    },
+    {
+      "id": "sess_55a494d0",
+      "kind": "auto",
+      "key": "auto:after-hours:sunny",
+      "startedAt": "2026-08-13T11:56:08.799Z",
+      "endedAt": "2026-08-13T15:57:41.033Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 173
+    },
+    {
+      "id": "sess_1e724013",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-13T08:57:19.929Z",
+      "endedAt": "2026-08-13T11:56:08.796Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 85
+    },
+    {
+      "id": "sess_a8b73c7e",
+      "kind": "auto",
+      "key": "auto:drive-time:calm",
+      "startedAt": "2026-08-13T04:53:12.956Z",
+      "endedAt": "2026-08-13T08:57:19.924Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 178
+    },
+    {
+      "id": "sess_464f19a6",
+      "kind": "show",
+      "key": "show:s_dbaf7b",
+      "startedAt": "2026-08-13T03:55:56.392Z",
+      "endedAt": "2026-08-13T04:53:12.954Z",
+      "show": "Best of Above & Beyond",
+      "persona": "Marlowe",
+      "turns": 44
+    },
+    {
+      "id": "sess_d85491ab",
+      "kind": "auto",
+      "key": "auto:midday:calm",
+      "startedAt": "2026-08-13T02:37:04.936Z",
+      "endedAt": "2026-08-13T03:55:56.390Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 65
+    },
+    {
+      "id": "sess_f728f536",
+      "kind": "auto",
+      "key": "auto:midday:calm",
+      "startedAt": "2026-08-12T22:00:01.245Z",
+      "endedAt": "2026-08-13T02:37:04.930Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 196
+    },
+    {
+      "id": "sess_1d9b546d",
+      "kind": "auto",
+      "key": "auto:early-morning:calm",
+      "startedAt": "2026-08-12T18:00:00.462Z",
+      "endedAt": "2026-08-12T22:00:00.900Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 221
+    },
+    {
+      "id": "sess_78212ffc",
+      "kind": "auto",
+      "key": "auto:after-hours:calm",
+      "startedAt": "2026-08-12T13:57:52.262Z",
+      "endedAt": "2026-08-12T18:00:00.161Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 190
+    },
+    {
+      "id": "sess_f59d0377",
+      "kind": "auto",
+      "key": "auto:late-evening:calm",
+      "startedAt": "2026-08-12T09:54:48.581Z",
+      "endedAt": "2026-08-12T13:57:52.258Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 159
+    },
+    {
+      "id": "sess_0030c6d9",
+      "kind": "auto",
+      "key": "auto:evening:calm",
+      "startedAt": "2026-08-12T05:00:01.260Z",
+      "endedAt": "2026-08-12T09:54:48.577Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 130
+    },
+    {
+      "id": "sess_aa6f7799",
+      "kind": "show",
+      "key": "show:s_2ec125",
+      "startedAt": "2026-08-12T03:55:08.547Z",
+      "endedAt": "2026-08-12T05:00:00.960Z",
+      "show": "Equinox Top Techno Tracks",
+      "persona": "Marlowe",
+      "turns": 30
+    },
+    {
+      "id": "sess_9acf2f3d",
+      "kind": "auto",
+      "key": "auto:midday:calm",
+      "startedAt": "2026-08-12T01:53:43.855Z",
+      "endedAt": "2026-08-12T03:55:08.544Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 88
+    },
+    {
+      "id": "sess_8f670793",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-11T22:56:37.792Z",
+      "endedAt": "2026-08-12T01:53:43.849Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Wren",
+      "turns": 173
+    },
+    {
+      "id": "sess_0fdf97d9",
+      "kind": "auto",
+      "key": "auto:early-morning:rainy",
+      "startedAt": "2026-08-11T21:29:11.881Z",
+      "endedAt": "2026-08-11T22:56:37.789Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 70
+    },
+    {
+      "id": "sess_1058c590",
+      "kind": "auto",
+      "key": "auto:early-morning:calm",
+      "startedAt": "2026-08-11T17:26:05.226Z",
+      "endedAt": "2026-08-11T21:29:11.876Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 145
+    },
+    {
+      "id": "sess_6f8bf0cc",
+      "kind": "show",
+      "key": "show:s_2cd92b",
+      "startedAt": "2026-08-11T16:54:24.057Z",
+      "endedAt": "2026-08-11T17:26:05.224Z",
+      "show": "Vangelis Hour",
+      "persona": "Wren",
+      "turns": 27
+    },
+    {
+      "id": "sess_e680aa6f",
+      "kind": "auto",
+      "key": "auto:after-hours:calm",
+      "startedAt": "2026-08-11T16:00:00.485Z",
+      "endedAt": "2026-08-11T16:54:24.054Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 51
+    },
+    {
+      "id": "sess_8536ecb7",
+      "kind": "auto",
+      "key": "auto:after-hours:calm",
+      "startedAt": "2026-08-11T11:56:24.928Z",
+      "endedAt": "2026-08-11T16:00:00.153Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 164
+    },
+    {
+      "id": "sess_4cb89de0",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-11T08:54:47.177Z",
+      "endedAt": "2026-08-11T11:56:24.926Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 92
+    },
+    {
+      "id": "sess_eaff6617",
+      "kind": "auto",
+      "key": "auto:drive-time:calm",
+      "startedAt": "2026-08-11T05:00:00.815Z",
+      "endedAt": "2026-08-11T08:54:47.172Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 181
+    },
+    {
+      "id": "sess_de1f47d7",
+      "kind": "show",
+      "key": "show:s_dbaf7b",
+      "startedAt": "2026-08-11T03:54:17.320Z",
+      "endedAt": "2026-08-11T05:00:00.807Z",
+      "show": "Best of Above & Beyond",
+      "persona": "Marlowe",
+      "turns": 49
+    },
+    {
+      "id": "sess_35a6d483",
+      "kind": "auto",
+      "key": "auto:midday:calm",
+      "startedAt": "2026-08-11T01:09:14.785Z",
+      "endedAt": "2026-08-11T03:54:17.316Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 132
+    },
+    {
+      "id": "sess_2e283fcd",
+      "kind": "auto",
+      "key": "auto:morning:sunny",
+      "startedAt": "2026-08-10T21:08:01.619Z",
+      "endedAt": "2026-08-11T01:09:14.778Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 211
+    },
+    {
+      "id": "sess_32ae0e76",
+      "kind": "auto",
+      "key": "auto:early-morning:sunny",
+      "startedAt": "2026-08-10T17:07:20.623Z",
+      "endedAt": "2026-08-10T21:08:01.614Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 167
+    },
+    {
+      "id": "sess_bc546a29",
+      "kind": "auto",
+      "key": "auto:after-hours:calm",
+      "startedAt": "2026-08-10T13:05:26.370Z",
+      "endedAt": "2026-08-10T17:07:20.617Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 217
+    },
+    {
+      "id": "sess_5bb14294",
+      "kind": "auto",
+      "key": "auto:late-evening:calm",
+      "startedAt": "2026-08-10T09:05:10.715Z",
+      "endedAt": "2026-08-10T13:05:26.363Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 178
+    },
+    {
+      "id": "sess_44018f23",
+      "kind": "auto",
+      "key": "auto:evening:calm",
+      "startedAt": "2026-08-10T05:00:00.283Z",
+      "endedAt": "2026-08-10T09:05:10.705Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 112
+    },
+    {
+      "id": "sess_831f23b2",
+      "kind": "show",
+      "key": "show:s_2ec125",
+      "startedAt": "2026-08-10T03:59:43.012Z",
+      "endedAt": "2026-08-10T05:00:00.271Z",
+      "show": "Equinox Top Techno Tracks",
+      "persona": "Marlowe",
+      "turns": 24
+    },
+    {
+      "id": "sess_3e4b36e7",
+      "kind": "auto",
+      "key": "auto:midday:rainy",
+      "startedAt": "2026-08-10T01:57:18.925Z",
+      "endedAt": "2026-08-10T03:59:43.006Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 77
+    },
+    {
+      "id": "sess_c70c8284",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-09T22:58:17.285Z",
+      "endedAt": "2026-08-10T01:57:18.920Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Wren",
+      "turns": 149
+    },
+    {
+      "id": "sess_1eb55ad7",
+      "kind": "auto",
+      "key": "auto:early-morning:rainy",
+      "startedAt": "2026-08-09T19:12:03.859Z",
+      "endedAt": "2026-08-09T22:58:17.249Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 80
+    },
+    {
+      "id": "sess_b67ffa7d",
+      "kind": "auto",
+      "key": "auto:early-morning:rainy",
+      "startedAt": "2026-08-09T15:05:37.381Z",
+      "endedAt": "2026-08-09T19:12:03.840Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 137
+    },
+    {
+      "id": "sess_c88845ff",
+      "kind": "auto",
+      "key": "auto:after-hours:rainy",
+      "startedAt": "2026-08-09T11:02:57.392Z",
+      "endedAt": "2026-08-09T15:05:37.376Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 192
+    },
+    {
+      "id": "sess_3a95480f",
+      "kind": "auto",
+      "key": "auto:evening:rainy",
+      "startedAt": "2026-08-09T07:00:00.640Z",
+      "endedAt": "2026-08-09T11:02:57.390Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 143
+    },
+    {
+      "id": "sess_602f78e6",
+      "kind": "show",
+      "key": "show:s_acf239",
+      "startedAt": "2026-08-09T06:00:00.252Z",
+      "endedAt": "2026-08-09T07:00:00.611Z",
+      "show": "Sunday Chill Session",
+      "persona": "Wren",
+      "turns": 21
+    },
+    {
+      "id": "sess_2b4c0426",
+      "kind": "show",
+      "key": "show:s_acf239",
+      "startedAt": "2026-08-09T01:56:29.343Z",
+      "endedAt": "2026-08-09T06:00:00.228Z",
+      "show": "Sunday Chill Session",
+      "persona": "Wren",
+      "turns": 108
+    },
+    {
+      "id": "sess_8a2f4fbe",
+      "kind": "auto",
+      "key": "auto:morning:rainy",
+      "startedAt": "2026-08-08T22:03:23.080Z",
+      "endedAt": "2026-08-09T01:56:29.339Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 105
+    },
+    {
+      "id": "sess_362b7fc2",
+      "kind": "auto",
+      "key": "auto:early-morning:rainy",
+      "startedAt": "2026-08-08T18:00:00.874Z",
+      "endedAt": "2026-08-08T22:03:23.075Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 212
+    },
+    {
+      "id": "sess_6add6dff",
+      "kind": "auto",
+      "key": "auto:after-hours:reflective",
+      "startedAt": "2026-08-08T13:56:21.524Z",
+      "endedAt": "2026-08-08T18:00:00.587Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 192
+    },
+    {
+      "id": "sess_6c59e12c",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-08T12:55:36.762Z",
+      "endedAt": "2026-08-08T13:56:21.522Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 31
+    },
+    {
+      "id": "sess_b8344d8a",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-08T08:54:52.590Z",
+      "endedAt": "2026-08-08T12:55:36.759Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 81
+    },
+    {
+      "id": "sess_cc1ea6a5",
+      "kind": "auto",
+      "key": "auto:drive-time:driving",
+      "startedAt": "2026-08-08T05:58:37.921Z",
+      "endedAt": "2026-08-08T08:54:52.585Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 144
+    },
+    {
+      "id": "sess_ba1a24c2",
+      "kind": "auto",
+      "key": "auto:afternoon:focus",
+      "startedAt": "2026-08-08T01:55:45.471Z",
+      "endedAt": "2026-08-08T05:58:37.915Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 226
+    },
+    {
+      "id": "sess_3181fc2e",
+      "kind": "auto",
+      "key": "auto:morning:morning",
+      "startedAt": "2026-08-07T21:54:37.859Z",
+      "endedAt": "2026-08-08T01:55:45.468Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 103
+    },
+    {
+      "id": "sess_d30f68d7",
+      "kind": "auto",
+      "key": "auto:early-morning:morning",
+      "startedAt": "2026-08-07T17:50:48.515Z",
+      "endedAt": "2026-08-07T21:54:37.854Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 198
+    },
+    {
+      "id": "sess_501b442f",
+      "kind": "auto",
+      "key": "auto:after-hours:reflective",
+      "startedAt": "2026-08-07T13:50:34.441Z",
+      "endedAt": "2026-08-07T17:50:48.510Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 189
+    },
+    {
+      "id": "sess_93196cc3",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-07T13:00:00.206Z",
+      "endedAt": "2026-08-07T13:50:34.438Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 27
+    },
+    {
+      "id": "sess_cadce8eb",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-07T08:56:36.881Z",
+      "endedAt": "2026-08-07T13:00:00.197Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 109
+    },
+    {
+      "id": "sess_33b5aff2",
+      "kind": "auto",
+      "key": "auto:drive-time:driving",
+      "startedAt": "2026-08-07T06:00:00.529Z",
+      "endedAt": "2026-08-07T08:56:36.877Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 121
+    },
+    {
+      "id": "sess_b7c6db3a",
+      "kind": "auto",
+      "key": "auto:afternoon:focus",
+      "startedAt": "2026-08-07T01:56:21.810Z",
+      "endedAt": "2026-08-07T06:00:00.466Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 168
+    },
+    {
+      "id": "sess_f38e44e5",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-06T22:54:25.062Z",
+      "endedAt": "2026-08-07T01:56:21.804Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Wren",
+      "turns": 175
+    },
+    {
+      "id": "sess_18134d94",
+      "kind": "auto",
+      "key": "auto:early-morning:morning",
+      "startedAt": "2026-08-06T19:02:43.055Z",
+      "endedAt": "2026-08-06T22:54:25.057Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 182
+    },
+    {
+      "id": "sess_ddb7a83d",
+      "kind": "auto",
+      "key": "auto:early-morning:morning",
+      "startedAt": "2026-08-06T15:00:01.752Z",
+      "endedAt": "2026-08-06T19:02:43.049Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 200
+    },
+    {
+      "id": "sess_0363f79c",
+      "kind": "auto",
+      "key": "auto:after-hours:rainy",
+      "startedAt": "2026-08-06T10:54:49.038Z",
+      "endedAt": "2026-08-06T15:00:01.745Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 175
+    },
+    {
+      "id": "sess_e69f2310",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-06T09:00:00.537Z",
+      "endedAt": "2026-08-06T10:54:49.035Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 46
+    },
+    {
+      "id": "sess_89e2059f",
+      "kind": "auto",
+      "key": "auto:drive-time:driving",
+      "startedAt": "2026-08-06T07:03:41.446Z",
+      "endedAt": "2026-08-06T09:00:00.528Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 34
+    },
+    {
+      "id": "sess_107eaa49",
+      "kind": "auto",
+      "key": "auto:drive-time:driving",
+      "startedAt": "2026-08-06T03:00:00.651Z",
+      "endedAt": "2026-08-06T07:03:41.441Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 198
+    },
+    {
+      "id": "sess_8a8cd140",
+      "kind": "auto",
+      "key": "auto:midday:energetic",
+      "startedAt": "2026-08-05T23:00:00.135Z",
+      "endedAt": "2026-08-06T03:00:00.644Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 198
+    },
+    {
+      "id": "sess_c0a6906f",
+      "kind": "auto",
+      "key": "auto:early-morning:morning",
+      "startedAt": "2026-08-05T18:00:57.334Z",
+      "endedAt": "2026-08-05T23:00:00.129Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 130
+    },
+    {
+      "id": "sess_517af7da",
+      "kind": "auto",
+      "key": "auto:after-hours:reflective",
+      "startedAt": "2026-08-05T14:00:00.973Z",
+      "endedAt": "2026-08-05T18:00:57.330Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 188
+    },
+    {
+      "id": "sess_f9d87c31",
+      "kind": "auto",
+      "key": "auto:late-evening:night",
+      "startedAt": "2026-08-05T09:58:25.844Z",
+      "endedAt": "2026-08-05T14:00:00.945Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 206
+    },
+    {
+      "id": "sess_359667da",
+      "kind": "auto",
+      "key": "auto:evening:evening",
+      "startedAt": "2026-08-05T05:58:16.593Z",
+      "endedAt": "2026-08-05T09:58:25.838Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 184
+    },
+    {
+      "id": "sess_558cec76",
+      "kind": "auto",
+      "key": "auto:afternoon:focus",
+      "startedAt": "2026-08-05T01:54:53.258Z",
+      "endedAt": "2026-08-05T05:58:16.589Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 157
+    },
+    {
+      "id": "sess_bc08b063",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-04T22:29:05.294Z",
+      "endedAt": "2026-08-05T01:54:53.252Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Wren",
+      "turns": 156
+    },
+    {
+      "id": "sess_a18d1408",
+      "kind": "auto",
+      "key": "auto:early-morning:morning",
+      "startedAt": "2026-08-04T21:21:11.289Z",
+      "endedAt": "2026-08-04T22:29:05.289Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 52
+    },
+    {
+      "id": "sess_52f9fec5",
+      "kind": "auto",
+      "key": "auto:early-morning:morning",
+      "startedAt": "2026-08-04T17:15:00.230Z",
+      "endedAt": "2026-08-04T21:21:11.285Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 166
+    },
+    {
+      "id": "sess_238f1ad5",
+      "kind": "show",
+      "key": "show:s_2cd92b",
+      "startedAt": "2026-08-04T16:55:02.546Z",
+      "endedAt": "2026-08-04T17:15:00.228Z",
+      "show": "Vangelis Hour",
+      "persona": "Wren",
+      "turns": 17
+    },
+    {
+      "id": "sess_0252300e",
+      "kind": "auto",
+      "key": "auto:after-hours:reflective",
+      "startedAt": "2026-08-04T15:58:58.519Z",
+      "endedAt": "2026-08-04T16:55:02.544Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 45
+    },
+    {
+      "id": "sess_6e6b62f9",
+      "kind": "auto",
+      "key": "auto:after-hours:reflective",
+      "startedAt": "2026-08-04T11:57:19.996Z",
+      "endedAt": "2026-08-04T15:58:58.514Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 196
+    },
+    {
+      "id": "sess_bad48290",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-04T08:54:13.642Z",
+      "endedAt": "2026-08-04T11:57:19.993Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 93
+    },
+    {
+      "id": "sess_fe7a33b2",
+      "kind": "auto",
+      "key": "auto:drive-time:rainy",
+      "startedAt": "2026-08-04T06:08:11.528Z",
+      "endedAt": "2026-08-04T08:54:13.637Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 147
+    },
+    {
+      "id": "sess_f87bd479",
+      "kind": "auto",
+      "key": "auto:afternoon:rainy",
+      "startedAt": "2026-08-04T02:04:36.837Z",
+      "endedAt": "2026-08-04T06:08:11.523Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 197
+    },
+    {
+      "id": "sess_3293aece",
+      "kind": "auto",
+      "key": "auto:midday:rainy",
+      "startedAt": "2026-08-03T22:02:49.110Z",
+      "endedAt": "2026-08-04T02:04:36.832Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 185
+    },
+    {
+      "id": "sess_d44f1fe0",
+      "kind": "auto",
+      "key": "auto:early-morning:morning",
+      "startedAt": "2026-08-03T18:02:36.075Z",
+      "endedAt": "2026-08-03T22:02:49.105Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 181
+    },
+    {
+      "id": "sess_60459e16",
+      "kind": "auto",
+      "key": "auto:after-hours:sunny",
+      "startedAt": "2026-08-03T14:01:46.060Z",
+      "endedAt": "2026-08-03T18:02:36.068Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 202
+    },
+    {
+      "id": "sess_7795d32a",
+      "kind": "auto",
+      "key": "auto:late-evening:night",
+      "startedAt": "2026-08-03T10:00:00.733Z",
+      "endedAt": "2026-08-03T14:01:46.053Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 191
+    },
+    {
+      "id": "sess_84b7461b",
+      "kind": "auto",
+      "key": "auto:evening:evening",
+      "startedAt": "2026-08-03T05:59:54.206Z",
+      "endedAt": "2026-08-03T10:00:00.726Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 161
+    },
+    {
+      "id": "sess_8684c030",
+      "kind": "auto",
+      "key": "auto:afternoon:focus",
+      "startedAt": "2026-08-03T01:56:05.174Z",
+      "endedAt": "2026-08-03T05:59:54.200Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 199
+    },
+    {
+      "id": "sess_141cb0ef",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-08-02T22:54:46.766Z",
+      "endedAt": "2026-08-03T01:56:05.168Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Wren",
+      "turns": 177
+    },
+    {
+      "id": "sess_f0a4f0d5",
+      "kind": "auto",
+      "key": "auto:early-morning:morning",
+      "startedAt": "2026-08-02T19:04:23.319Z",
+      "endedAt": "2026-08-02T22:54:46.763Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 169
+    },
+    {
+      "id": "sess_66bcaf98",
+      "kind": "auto",
+      "key": "auto:early-morning:sunny",
+      "startedAt": "2026-08-02T15:01:21.084Z",
+      "endedAt": "2026-08-02T19:04:23.314Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 194
+    },
+    {
+      "id": "sess_8e85ecee",
+      "kind": "auto",
+      "key": "auto:after-hours:sunny",
+      "startedAt": "2026-08-02T11:00:00.613Z",
+      "endedAt": "2026-08-02T15:01:21.078Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 217
+    },
+    {
+      "id": "sess_4a94d557",
+      "kind": "auto",
+      "key": "auto:evening:sunny",
+      "startedAt": "2026-08-02T07:00:00.419Z",
+      "endedAt": "2026-08-02T11:00:00.513Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 165
+    },
+    {
+      "id": "sess_71a3df78",
+      "kind": "show",
+      "key": "show:s_acf239",
+      "startedAt": "2026-08-02T06:00:01.904Z",
+      "endedAt": "2026-08-02T07:00:00.338Z",
+      "show": "Sunday Chill Session",
+      "persona": "Wren",
+      "turns": 54
+    },
+    {
+      "id": "sess_eea65486",
+      "kind": "show",
+      "key": "show:s_acf239",
+      "startedAt": "2026-08-02T01:57:28.610Z",
+      "endedAt": "2026-08-02T06:00:01.629Z",
+      "show": "Sunday Chill Session",
+      "persona": "Wren",
+      "turns": 205
+    },
+    {
+      "id": "sess_b3aef788",
+      "kind": "auto",
+      "key": "auto:morning:sunny",
+      "startedAt": "2026-08-01T22:00:00.616Z",
+      "endedAt": "2026-08-02T01:57:28.605Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 191
+    },
+    {
+      "id": "sess_09fc7aa3",
+      "kind": "auto",
+      "key": "auto:early-morning:sunny",
+      "startedAt": "2026-08-01T17:57:33.067Z",
+      "endedAt": "2026-08-01T22:00:00.499Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 204
+    },
+    {
+      "id": "sess_b977e61e",
+      "kind": "auto",
+      "key": "auto:after-hours:sunny",
+      "startedAt": "2026-08-01T13:57:13.843Z",
+      "endedAt": "2026-08-01T17:57:33.062Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 198
+    },
+    {
+      "id": "sess_7b4d28ae",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-01T13:00:00.404Z",
+      "endedAt": "2026-08-01T13:57:13.842Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 28
+    },
+    {
+      "id": "sess_d68ee67c",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-08-01T08:56:47.408Z",
+      "endedAt": "2026-08-01T13:00:00.393Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 94
+    },
+    {
+      "id": "sess_64469b43",
+      "kind": "auto",
+      "key": "auto:drive-time:sunny",
+      "startedAt": "2026-08-01T08:28:51.856Z",
+      "endedAt": "2026-08-01T08:56:47.406Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 27
+    },
+    {
+      "id": "sess_aedff5f3",
+      "kind": "auto",
+      "key": "auto:drive-time:sunny",
+      "startedAt": "2026-08-01T04:25:00.805Z",
+      "endedAt": "2026-08-01T08:28:51.841Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 199
+    },
+    {
+      "id": "sess_9a4387d7",
+      "kind": "auto",
+      "key": "auto:afternoon:sunny",
+      "startedAt": "2026-08-01T00:24:51.324Z",
+      "endedAt": "2026-08-01T04:25:00.800Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 181
+    },
+    {
+      "id": "sess_81fabbdd",
+      "kind": "auto",
+      "key": "auto:morning:sunny",
+      "startedAt": "2026-07-31T20:21:41.348Z",
+      "endedAt": "2026-08-01T00:24:51.319Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 198
+    },
+    {
+      "id": "sess_c8d7a7ad",
+      "kind": "auto",
+      "key": "auto:early-morning:morning",
+      "startedAt": "2026-07-31T16:20:47.884Z",
+      "endedAt": "2026-07-31T20:21:41.343Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 197
+    },
+    {
+      "id": "sess_e36d7a90",
+      "kind": "auto",
+      "key": "auto:after-hours:sunny",
+      "startedAt": "2026-07-31T12:18:37.132Z",
+      "endedAt": "2026-07-31T16:20:47.881Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 111
+    },
+    {
+      "id": "sess_69f84d86",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-07-31T08:57:49.161Z",
+      "endedAt": "2026-07-31T12:18:37.129Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 95
+    },
+    {
+      "id": "sess_24fdd39f",
+      "kind": "auto",
+      "key": "auto:drive-time:sunny",
+      "startedAt": "2026-07-31T05:58:25.522Z",
+      "endedAt": "2026-07-31T08:57:49.157Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 71
+    },
+    {
+      "id": "sess_6b3d5302",
+      "kind": "auto",
+      "key": "auto:afternoon:focus",
+      "startedAt": "2026-07-31T01:56:51.123Z",
+      "endedAt": "2026-07-31T05:58:25.519Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 140
+    },
+    {
+      "id": "sess_43aa856f",
+      "kind": "show",
+      "key": "show:s_5bade4",
+      "startedAt": "2026-07-30T22:57:25.251Z",
+      "endedAt": "2026-07-31T01:56:51.109Z",
+      "show": "Equinox Top 100 UK & Australia Tunes",
+      "persona": "Wren",
+      "turns": 179
+    },
+    {
+      "id": "sess_e10933b7",
+      "kind": "auto",
+      "key": "auto:early-morning:sunny",
+      "startedAt": "2026-07-30T22:10:49.980Z",
+      "endedAt": "2026-07-30T22:57:25.249Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 37
+    },
+    {
+      "id": "sess_71853982",
+      "kind": "auto",
+      "key": "auto:early-morning:sunny",
+      "startedAt": "2026-07-30T18:07:43.487Z",
+      "endedAt": "2026-07-30T22:10:49.975Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 171
+    },
+    {
+      "id": "sess_1b5f785e",
+      "kind": "auto",
+      "key": "auto:after-hours:sunny",
+      "startedAt": "2026-07-30T14:07:40.153Z",
+      "endedAt": "2026-07-30T18:07:43.483Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 157
+    },
+    {
+      "id": "sess_981e49a3",
+      "kind": "auto",
+      "key": "auto:late-evening:night",
+      "startedAt": "2026-07-30T10:07:37.207Z",
+      "endedAt": "2026-07-30T14:07:40.149Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 163
+    },
+    {
+      "id": "sess_4b73b3b9",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-07-30T08:55:11.363Z",
+      "endedAt": "2026-07-30T10:07:37.204Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 39
+    },
+    {
+      "id": "sess_9e89e9df",
+      "kind": "auto",
+      "key": "auto:drive-time:driving",
+      "startedAt": "2026-07-30T07:57:59.753Z",
+      "endedAt": "2026-07-30T08:55:11.361Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 54
+    },
+    {
+      "id": "sess_9d8b5450",
+      "kind": "auto",
+      "key": "auto:drive-time:driving",
+      "startedAt": "2026-07-30T03:55:44.661Z",
+      "endedAt": "2026-07-30T07:57:59.748Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 192
+    },
+    {
+      "id": "sess_4f3aefba",
+      "kind": "auto",
+      "key": "auto:midday:energetic",
+      "startedAt": "2026-07-29T23:55:18.530Z",
+      "endedAt": "2026-07-30T03:55:44.658Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 183
+    },
+    {
+      "id": "sess_1c0e472b",
+      "kind": "auto",
+      "key": "auto:morning:morning",
+      "startedAt": "2026-07-29T19:54:49.420Z",
+      "endedAt": "2026-07-29T23:55:18.526Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 166
+    },
+    {
+      "id": "sess_61138354",
+      "kind": "auto",
+      "key": "auto:early-morning:morning",
+      "startedAt": "2026-07-29T15:54:10.176Z",
+      "endedAt": "2026-07-29T19:54:49.416Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 201
+    },
+    {
+      "id": "sess_1ee4aa63",
+      "kind": "auto",
+      "key": "auto:after-hours:reflective",
+      "startedAt": "2026-07-29T11:52:10.785Z",
+      "endedAt": "2026-07-29T15:54:10.172Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 134
+    },
+    {
+      "id": "sess_fe3e47d2",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-07-29T08:55:01.169Z",
+      "endedAt": "2026-07-29T11:52:10.783Z",
+      "show": "The Equinox Proggy Sessions",
+      "persona": "Wren",
+      "turns": 84
+    },
+    {
+      "id": "sess_430ff76a",
+      "kind": "auto",
+      "key": "auto:drive-time:driving",
+      "startedAt": "2026-07-29T05:39:10.832Z",
+      "endedAt": "2026-07-29T08:55:01.166Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 138
+    },
+    {
+      "id": "sess_a59feb90",
+      "kind": "auto",
+      "key": "auto:afternoon:rainy",
+      "startedAt": "2026-07-29T01:39:09.496Z",
+      "endedAt": "2026-07-29T05:39:10.829Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 187
+    },
+    {
+      "id": "sess_e7970e6e",
+      "kind": "auto",
+      "key": "auto:morning:rainy",
+      "startedAt": "2026-07-28T21:34:24.955Z",
+      "endedAt": "2026-07-29T01:39:09.493Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 159
+    },
+    {
+      "id": "sess_6aae9433",
+      "kind": "auto",
+      "key": "auto:early-morning:morning",
+      "startedAt": "2026-07-28T17:32:16.355Z",
+      "endedAt": "2026-07-28T21:34:24.952Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 149
+    },
+    {
+      "id": "sess_17922e16",
+      "kind": "show",
+      "key": "show:s_2cd92b",
+      "startedAt": "2026-07-28T16:55:37.192Z",
+      "endedAt": "2026-07-28T17:32:16.351Z",
+      "show": "Vangelis Hour",
+      "persona": "Wren",
+      "turns": 29
+    },
+    {
+      "id": "sess_2a1c4092",
+      "kind": "auto",
+      "key": "auto:after-hours:reflective",
+      "startedAt": "2026-07-28T15:52:59.549Z",
+      "endedAt": "2026-07-28T16:55:37.190Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 56
+    },
+    {
+      "id": "sess_098e81d4",
+      "kind": "auto",
+      "key": "auto:after-hours:reflective",
+      "startedAt": "2026-07-28T11:50:47.565Z",
+      "endedAt": "2026-07-28T15:52:59.545Z",
+      "show": null,
+      "persona": "Wren",
+      "turns": 140
+    },
+    {
+      "id": "sess_d4b2a186",
+      "kind": "show",
+      "key": "show:s_c16da4",
+      "startedAt": "2026-07-28T10:14:04.587Z",
+      "endedAt": "2026-07-28T11:50:47.563Z",
+      "show": "The Nightly Proggy Sessions",
+      "persona": "Marlowe",
+      "turns": 48
+    },
+    {
+      "id": "sess_85c51aab",
+      "kind": "auto",
+      "key": "auto:evening:rainy",
+      "startedAt": "2026-07-28T08:00:00.436Z",
+      "endedAt": "2026-07-28T10:14:04.585Z",
+      "show": null,
+      "persona": "Marlowe",
+      "turns": 104
+    },
+    {
+      "id": "sess_98c0d11b",
+      "kind": "auto",
+      "key": "auto:drive-time:driving",
+      "startedAt": "2026-07-28T03:19:51.190Z",
+      "endedAt": "2026-07-28T08:00:00.427Z",
+      "show": null,
+      "persona": "Marlowe",
+      "turns": 158
+    },
+    {
+      "id": "sess_cd18cfbb",
+      "kind": "auto",
+      "key": "auto:midday:energetic",
+      "startedAt": "2026-07-27T23:19:21.233Z",
+      "endedAt": "2026-07-28T03:19:51.186Z",
+      "show": null,
+      "persona": "Marlowe",
+      "turns": 207
+    },
+    {
+      "id": "sess_77c42413",
+      "kind": "auto",
+      "key": "auto:morning:morning",
+      "startedAt": "2026-07-27T19:17:19.539Z",
+      "endedAt": "2026-07-27T23:19:21.230Z",
+      "show": null,
+      "persona": "Marlowe",
+      "turns": 156
+    },
+    {
+      "id": "sess_9d36e779",
+      "kind": "auto",
+      "key": "auto:early-morning:morning",
+      "startedAt": "2026-07-27T15:13:24.990Z",
+      "endedAt": "2026-07-27T19:17:19.533Z",
+      "show": null,
+      "persona": "Marlowe",
+      "turns": 199
+    },
+    {
+      "id": "sess_25046737",
+      "kind": "auto",
+      "key": "auto:after-hours:reflective",
+      "startedAt": "2026-07-27T11:10:57.074Z",
+      "endedAt": "2026-07-27T15:13:24.988Z",
+      "show": null,
+      "persona": "Marlowe",
+      "turns": 91
+    },
+    {
+      "id": "sess_f8e63d6e",
+      "kind": "auto",
+      "key": "auto:evening:rainy",
+      "startedAt": "2026-07-27T10:55:06.022Z",
+      "endedAt": "2026-07-27T11:10:57.073Z",
+      "show": null,
+      "persona": "Marlowe",
+      "turns": 8
+    }
+  ]
+}

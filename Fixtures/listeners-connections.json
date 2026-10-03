@@ -1,0 +1,13 @@
+{
+  "count": 0,
+  "connections": [],
+  "trustedProxies": {
+    "known": true,
+    "count": 1,
+    "source": "ICECAST_TRUSTED_PROXY_HOSTS",
+    "proxies": [
+      "10.0.0.4"
+    ],
+    "dropped": []
+  }
+}

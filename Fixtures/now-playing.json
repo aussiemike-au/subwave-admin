@@ -1,0 +1,138 @@
+{
+  "nowPlaying": {
+    "title": "Mysticism (Jamie Stevens Remix)",
+    "artist": "Li-Polymer",
+    "album": "Mysticism",
+    "subsonic_id": "ibSy34K6Cwxkf9LtG6GGSE",
+    "filename": "/tmp/liq-curl-0badcd.mp3",
+    "timestamp": 1791030514,
+    "genres": [
+      "Progressive House"
+    ],
+    "genre": "Progressive House",
+    "bpm": 123,
+    "musicalKey": "9A",
+    "moods": [
+      "reflective",
+      "focus"
+    ],
+    "energy": "medium",
+    "year": 2017,
+    "duration": 442
+  },
+  "context": {
+    "at": "2026-10-03T12:35:36.836Z",
+    "time": {
+      "period": "late-evening",
+      "mood": "night",
+      "vibe": "late hours",
+      "show": "late"
+    },
+    "weather": {
+      "condition": "cloudy",
+      "mood": "calm",
+      "temp": 13,
+      "tempUnit": "C",
+      "isDay": false,
+      "location": "Melbourne, Victoria, Australia"
+    },
+    "festival": null,
+    "dominantMood": "calm",
+    "date": {
+      "iso": "2026-10-03",
+      "dayOfWeek": 6,
+      "dayLabel": "Saturday",
+      "monthLabel": "October",
+      "dayOfMonth": 3,
+      "season": "spring"
+    },
+    "clock": {
+      "hhmm": "22:35",
+      "display": "10:35 pm",
+      "spokenHour": "ten at night",
+      "spokenTime": "half past ten at night",
+      "spokenDaypart": "at night",
+      "isWeekend": true,
+      "isLateNight": false,
+      "isCommute": false,
+      "isDark": true
+    },
+    "activeShow": {
+      "id": "s_c16da4",
+      "name": "The Equinox Proggy Sessions",
+      "topic": "Random Progressive House tunes, favouring my favourite remixers \"Ewan Rill\",\"Li-Polymer\" every 4th track, and any track in between from any other artist dated within the last 3 years. Crossover quicker than usual. Feel free to announce the previous & next track/artist every 2nd track",
+      "moods": [],
+      "genres": [
+        "Progressive House"
+      ],
+      "eras": [],
+      "energies": [],
+      "vocals": "",
+      "filtersStrict": true,
+      "maxTrackSeconds": 0,
+      "minTrackLengthSeconds": null,
+      "fadeAtShowEnd": null,
+      "pauseTalk": false,
+      "playlistIds": [],
+      "playlistStrict": false,
+      "playlistExhaust": false,
+      "excludedPlaylistIds": [],
+      "themeId": "vinyl",
+      "persona": {
+        "id": "p_66377e",
+        "name": "Tom",
+        "avatar": "p_66377e.webp"
+      },
+      "guests": [],
+      "banter": false,
+      "programme": true,
+      "segmentSkill": "library-deep-cut",
+      "episodeAngle": "Late-spring, late-evening cool-down — a thoughtful, slightly deeper progressive set that eases weekend momentum into a reflective night, leaning on atmospheric remixes and warm lows."
+    },
+    "showHandover": null,
+    "listeners": {
+      "count": 1
+    }
+  },
+  "dj": {
+    "name": "Tom",
+    "tagline": "",
+    "avatar": "/persona-avatar/p_66377e",
+    "station": "Equinox Radio"
+  },
+  "activeShow": {
+    "name": "The Equinox Proggy Sessions",
+    "persona": {
+      "id": "p_66377e",
+      "name": "Tom",
+      "avatar": "/persona-avatar/p_66377e"
+    },
+    "guests": []
+  },
+  "session": {
+    "id": "sess_51ba7521",
+    "kind": "show",
+    "startedAt": "2026-10-03T11:02:53.729Z",
+    "show": "The Equinox Proggy Sessions"
+  },
+  "listeners": {
+    "current": 1,
+    "peak": 2
+  },
+  "streamOnline": true,
+  "streamBitrate": 192,
+  "stream": {
+    "mount": "/stream.mp3",
+    "format": "mp3",
+    "bitrate": 192,
+    "sampleRate": 44100,
+    "channels": 2,
+    "bufferSeconds": 22,
+    "opusEnabled": false,
+    "flacEnabled": false,
+    "aacEnabled": false
+  },
+  "llmTokens": 599951,
+  "timezone": "Australia/Melbourne",
+  "locale": "en-US"
+}

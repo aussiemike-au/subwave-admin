@@ -1,0 +1,48 @@
+{
+  "personas": [
+    {
+      "id": "p_default0",
+      "name": "Marlowe",
+      "tagline": "Late-night company and well-chosen records.",
+      "avatar": "/persona-avatar/p_default0"
+    },
+    {
+      "id": "p_default1",
+      "name": "Wren",
+      "tagline": "Small details, quiet rooms, one good image.",
+      "avatar": "/persona-avatar/p_default1"
+    },
+    {
+      "id": "p_default2",
+      "name": "Hale",
+      "tagline": "Says less, means more. Leaves space.",
+      "avatar": "/persona-avatar/p_default2"
+    },
+    {
+      "id": "p_5f9804",
+      "name": "The Archivist",
+      "tagline": "Liner notes, pressing dates, and why this take.",
+      "avatar": "/persona-avatar/p_5f9804"
+    },
+    {
+      "id": "p_a9c31d",
+      "name": "Emma",
+      "tagline": "Long way from anywhere, and in no hurry.",
+      "avatar": "/persona-avatar/p_a9c31d"
+    },
+    {
+      "id": "p_d06402",
+      "name": "John",
+      "tagline": "",
+      "avatar": "/persona-avatar/p_d06402"
+    },
+    {
+      "id": "p_66377e",
+      "name": "Tom",
+      "tagline": "",
+      "avatar": "/persona-avatar/p_66377e"
+    }
+  ],
+  "activePersonaId": "p_66377e",
+  "soulsPublished": false
+}

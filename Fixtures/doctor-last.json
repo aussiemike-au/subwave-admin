@@ -1,0 +1,205 @@
+{
+  "report": {
+    "t": "2026-10-03T03:17:04.559Z",
+    "sections": [
+      {
+        "name": "LLM",
+        "findings": [
+          {
+            "label": "provider",
+            "status": "ok",
+            "detail": "openai · openai:gpt-5-mini · reachable"
+          },
+          {
+            "label": "fallback",
+            "status": "skip",
+            "detail": "none configured (optional)"
+          },
+          {
+            "label": "recent calls",
+            "status": "ok",
+            "detail": "0/20 failed (0%)"
+          },
+          {
+            "label": "picker agent",
+            "status": "ok",
+            "detail": "on — session DJ agent (wants ~12B+ / good cloud model)"
+          },
+          {
+            "label": "chain-of-thought",
+            "status": "ok",
+            "detail": "reasoning OFF (faster, cheaper — good for small/local models)"
+          },
+          {
+            "label": "agent deadline",
+            "status": "ok",
+            "detail": "45s before falling back to the pool"
+          }
+        ]
+      },
+      {
+        "name": "Navidrome & library",
+        "findings": [
+          {
+            "label": "connectivity",
+            "status": "ok",
+            "detail": "http://10.0.0.1:4533 · authenticated"
+          },
+          {
+            "label": "call errors",
+            "status": "ok",
+            "detail": "1/19432 calls errored (0%)"
+          },
+          {
+            "label": "mood-tag coverage",
+            "status": "ok",
+            "detail": "27986 tracks tagged · 7523 artists"
+          },
+          {
+            "label": "embedding model",
+            "status": "ok",
+            "detail": "openai:text-embedding-3-small"
+          }
+        ]
+      },
+      {
+        "name": "Broadcast",
+        "findings": [
+          {
+            "label": "Icecast stream",
+            "status": "ok",
+            "detail": "online · 1 listening · 192kbps"
+          },
+          {
+            "label": "mixer (Liquidsoap)",
+            "status": "ok",
+            "detail": "telnet reachable · stream on"
+          }
+        ]
+      },
+      {
+        "name": "Voice (TTS)",
+        "findings": [
+          {
+            "label": "configured engines",
+            "status": "ok",
+            "detail": "cloud — available"
+          },
+          {
+            "label": "active routing",
+            "status": "ok",
+            "detail": "remote"
+          }
+        ]
+      },
+      {
+        "name": "Capabilities",
+        "findings": [
+          {
+            "label": "web search",
+            "status": "ok",
+            "detail": "duckduckgo · reachable"
+          }
+        ]
+      },
+      {
+        "name": "Content",
+        "findings": [
+          {
+            "label": "fallback playlist",
+            "status": "ok",
+            "detail": "32 entries"
+          },
+          {
+            "label": "jingles",
+            "status": "ok",
+            "detail": "1 entries"
+          }
+        ]
+      },
+      {
+        "name": "Resources",
+        "findings": [
+          {
+            "label": "CPU",
+            "status": "ok",
+            "detail": "8 cores · load 0.61 / 0.59 / 0.58"
+          },
+          {
+            "label": "memory",
+            "status": "ok",
+            "detail": "5.3 / 15.0 GB used (35%)"
+          },
+          {
+            "label": "containers",
+            "status": "ok",
+            "detail": "7 running · busiest broadcast 24% CPU"
+          }
+        ]
+      },
+      {
+        "name": "Tuning",
+        "findings": [
+          {
+            "label": "token budget",
+            "status": "skip",
+            "detail": "no daily cap (unlimited)"
+          },
+          {
+            "label": "agent deadline vs latency",
+            "status": "ok",
+            "detail": "p90 model latency 8.8s vs 45s deadline"
+          },
+          {
+            "label": "broadcast encoders",
+            "status": "ok",
+            "detail": "2 encoders (mp3 + hourly archive) · 8 cores, load 0.61"
+          }
+        ]
+      },
+      {
+        "name": "Storage",
+        "findings": [
+          {
+            "label": "hourly archive",
+            "status": "ok",
+            "detail": "2.8 GB across 54 files"
+          },
+          {
+            "label": "logs",
+            "status": "ok",
+            "detail": "200.2 MB across 21 files"
+          }
+        ]
+      },
+      {
+        "name": "Setup",
+        "findings": [
+          {
+            "label": "configuration",
+            "status": "ok",
+            "detail": "complete (setup-config)"
+          },
+          {
+            "label": "settings",
+            "status": "ok",
+            "detail": "loaded"
+          },
+          {
+            "label": "backups",
+            "status": "skip",
+            "detail": "on demand",
+            "hint": "Export a backup from Admin → Backup so settings, personas, custom skills and library tags can be restored — especially before re-tagging or switching providers."
+          }
+        ]
+      }
+    ],
+    "counts": {
+      "ok": 25,
+      "warn": 0,
+      "fail": 0,
+      "skip": 3
+    }
+  },
+  "review": null
+}

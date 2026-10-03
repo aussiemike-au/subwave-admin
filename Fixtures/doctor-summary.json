@@ -1,0 +1,10 @@
+{
+  "t": "2026-10-03T03:17:04.559Z",
+  "counts": {
+    "ok": 25,
+    "warn": 0,
+    "fail": 0,
+    "skip": 3
+  },
+  "overall": "healthy"
+}

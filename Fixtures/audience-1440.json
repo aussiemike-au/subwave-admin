@@ -1,0 +1,88 @@
+{
+  "sinceMinutes": 1440,
+  "sessions": 15,
+  "referrers": [
+    {
+      "source": "direct",
+      "count": 6
+    },
+    {
+      "source": "app-android",
+      "count": 3
+    },
+    {
+      "source": "facebook.com",
+      "count": 3
+    },
+    {
+      "source": "app-ios",
+      "count": 1
+    },
+    {
+      "source": "10.0.0.1",
+      "count": 1
+    },
+    {
+      "source": "equinoxradio.app",
+      "count": 1
+    }
+  ],
+  "countries": [
+    {
+      "country": "US",
+      "count": 4
+    },
+    {
+      "country": "AU",
+      "count": 3
+    },
+    {
+      "country": "CN",
+      "count": 2
+    },
+    {
+      "country": "BO",
+      "count": 1
+    },
+    {
+      "country": "NO",
+      "count": 1
+    },
+    {
+      "country": "SE",
+      "count": 1
+    },
+    {
+      "country": "UY",
+      "count": 1
+    },
+    {
+      "country": "IE",
+      "count": 1
+    }
+  ],
+  "paths": [
+    {
+      "path": "/",
+      "count": 9
+    },
+    {
+      "path": "/app",
+      "count": 4
+    },
+    {
+      "path": "/listen",
+      "count": 2
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-10-02",
+      "sessions": 5
+    },
+    {
+      "date": "2026-10-03",
+      "sessions": 10
+    }
+  ]
+}

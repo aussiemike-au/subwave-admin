@@ -1,0 +1,5284 @@
+{
+  "session": {
+    "id": "sess_51ba7521",
+    "kind": "show",
+    "key": "show:s_c16da4",
+    "startedAt": "2026-10-03T11:02:53.729Z",
+    "show": "The Equinox Proggy Sessions"
+  },
+  "messages": [
+    {
+      "t": "2026-10-03T11:02:53.729Z",
+      "role": "event",
+      "kind": "scenario",
+      "text": "Show \"The Equinox Proggy Sessions\" begins — theme: Random Progressive House tunes, favouring my favourite remixers \"Ewan Rill\",\"Li-Polymer\" every 4th track, and any track in between from any other artist dated within the last 3 years. Crossover quicker than usual. Feel free to announce the previous & next track/artist every 2nd track. Host: Tom.",
+      "meta": {}
+    },
+    {
+      "t": "2026-10-03T11:03:07.934Z",
+      "role": "event",
+      "kind": "pick",
+      "text": "Pick-cycle anchor: \"Haze (Ewan Rill Remix)\" by Sjoerd Korsuize [id: J4MVTplrNIo6N8BevdQMfB] (after \"Viola (Original Mix) - 7A - 125 (Original Mix)\" by Kassey Voorn). This queued track is the intended predecessor for this selection. Pick the track intended to follow that anchor.",
+      "meta": {
+        "promptSuffix": " Listener favourites — the most-liked tracks on this station recently: \"Dhurandhar The Revenge - Aari Aari\" by Shashwat Sachdev, Bombay Rockers, Irshad Kamil, Khan Saab, Reble, Token, Jasmine Sandlas, Sudhir Yaduvanshi & Navtej Singh Rehal (1); \"Satisfy\" by Calvin Harris & Jazzy (1); \"Mysticism (Jamie Stevens Remix)\" by Li-Polymer (1); \"Rubberz\" by Fenix Flexin & Purps On The Beat (1); \"Ascension 2026\" by DJ Equinox (1). Treat these as a strong preference signal when they fit the moment — but keep variety, never loop the same favourites back-to-back. Set \"transition\" by what THIS moment needs, per the TRANSITION EFFECTS guidance — \"washout\"/\"loop\" end your pick, \"sweep\"/\"dissolve\"/\"chop\" resolve a clash, \"blend\" only for an exceptionally locked pair, \"normal\" otherwise. Vary your craft: never the same transition three picks running, and if your last pick used an effect, lean \"normal\" now unless the moment clearly calls again. Your recent transition choices, oldest first: normal, normal, normal, normal — the station strips a third repeat, so vary deliberately. You're mid-run — keep the energy moving in the same direction (a touch mellower)."
+      }
+    },
+    {
+      "t": "2026-10-03T11:03:09.272Z",
+      "role": "segment",
+      "kind": "programme-intro",
+      "text": "Good evening. It’s Saturday, about nine, and this hour’s a cooler, deeper take on progressive house — smoother than last time, still moving forward. I’ll slip in a few atmospheric remixes, a library deep-cut that’s been forgotten, and every fourth track from Ewan Rill or Li-Polymer. Stay tuned.",
+      "meta": {
+        "personaId": "p_66377e",
+        "personaName": "Tom",
+        "airedAt": "2026-10-03T11:03:08.870Z"
+      }
+    },
+    {
+      "t": "2026-10-03T11:03:19.841Z",
+      "role": "dj",
+      "kind": "pick",
+      "text": "mellower energy, medium pace, unaired favours variety",
+      "meta": {
+        "trackId": "ZaOiIjIdmVkHYj3x9eT3oX",
+        "title": "Aesthetic Experience (Agrande Remix)",
+        "artist": "Domased Electronica",
+        "steps": 4,
+        "toolCalls": [
+          {
+            "name": "tracksLikeThis",
+            "args": {
+              "songId": "J4MVTplrNIo6N8BevdQMfB"
+            },
+            "result": [
+              {
+                "id": "FCsWz1xsnAUj1uqB3qVQdT",
+                "title": "Liquid Planet - M&D Substance Remix",
+                "artist": "Echofusion",
+                "album": "Liquid Planet",
+                "year": 2010,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 563,
+                "bpm": 129.2,
+                "key": "1A",
+                "intro_ms": 0,
+                "pace": 0.105,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 13,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 13
+              },
+              {
+                "id": "WJeVMT7qdQ4lRMQVGOV8eq",
+                "title": "Things Ain't What They Used to Be (Cream & Deep Fog Remix)",
+                "artist": "Stage Van H, Rogier",
+                "album": "Things Ain't What They Used to Be",
+                "year": 2015,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "festival"
+                ],
+                "energy": "high",
+                "duration_sec": 454,
+                "bpm": 123,
+                "key": "6A",
+                "intro_ms": 23,
+                "pace": 0.112,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "U7yvYyRkF7qwuaeIvz795s",
+                "title": "Finally Here (Original Mix)",
+                "artist": "Ewan Rill",
+                "album": "Finally Here",
+                "year": 2016,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 515,
+                "bpm": 123,
+                "key": "1A",
+                "intro_ms": 0,
+                "pace": 0.082,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 33,
+                "artist_play_count": 260,
+                "artist_last_played_days_ago": 0
+              },
+              {
+                "id": "JYlEMVkBE7agyEtuyb8TbF",
+                "title": "Bold Words (Progress Inn Strikethrough Remix)",
+                "artist": "Ewan Rill",
+                "album": "Bold Words",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 580,
+                "bpm": 123,
+                "key": "6A",
+                "intro_ms": 0,
+                "pace": 0.112,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 36,
+                "artist_play_count": 260,
+                "artist_last_played_days_ago": 0
+              },
+              {
+                "id": "9kcxx3w3IQ2IOdL6aNTvF4",
+                "title": "Burning Sun (Original Mix)",
+                "artist": "Ewan Rill",
+                "album": "Progressive House Waves, Vol.10",
+                "year": 2026,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "sunny"
+                ],
+                "energy": "high",
+                "duration_sec": 392,
+                "bpm": 123,
+                "key": "11A",
+                "intro_ms": 417,
+                "pace": 0.118,
+                "sections": 3,
+                "play_count": 14,
+                "last_played_days_ago": 11,
+                "artist_play_count": 260,
+                "artist_last_played_days_ago": 0
+              },
+              {
+                "id": "ZaOiIjIdmVkHYj3x9eT3oX",
+                "title": "Aesthetic Experience (Agrande Remix)",
+                "artist": "Domased Electronica",
+                "album": "Aesthetic Experience",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "calm"
+                ],
+                "energy": "medium",
+                "duration_sec": 487,
+                "bpm": 129.2,
+                "key": "4B",
+                "intro_ms": 0,
+                "pace": 0.116,
+                "sections": 3,
+                "play_count": 3,
+                "last_played_days_ago": 6,
+                "artist_play_count": 3,
+                "artist_last_played_days_ago": 6
+              },
+              {
+                "id": "JuJjqknuK7aVrub4jKO8G5",
+                "title": "Progressive Insight 2016",
+                "artist": "DJ Equinox",
+                "album": "Progressive Insight ",
+                "year": 2016,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "calm"
+                ],
+                "energy": "medium",
+                "duration_sec": 6024,
+                "bpm": 123,
+                "key": "6A",
+                "intro_ms": 1369,
+                "pace": 0.038,
+                "sections": 3,
+                "play_count": 8,
+                "last_played_days_ago": 4,
+                "artist_play_count": 128,
+                "artist_last_played_days_ago": 4
+              },
+              {
+                "id": "m99Xw0tzDenesJ8fcUEx3Q",
+                "title": "Progressive Insight 2012",
+                "artist": "DJ Equinox",
+                "album": "Progressive Insight 2012",
+                "year": null,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "calm"
+                ],
+                "energy": "medium",
+                "duration_sec": 4638,
+                "bpm": 99.4,
+                "key": "9B",
+                "intro_ms": 11679,
+                "pace": 0.092,
+                "sections": 3,
+                "play_count": 7,
+                "last_played_days_ago": 7,
+                "artist_play_count": 128,
+                "artist_last_played_days_ago": 4
+              }
+            ]
+          },
+          {
+            "name": "searchLibrary",
+            "args": {
+              "query": "Ewan Rill Progressive House 2024 2025 remix Li-Polymer progressive house recent"
+            },
+            "result": [
+              {
+                "id": "dhsZlmbmVJvXxOk3W6IIk2",
+                "title": "Road to Afterparty (Original Mix)",
+                "artist": "Ewan Rill",
+                "album": "Road to Afterparty",
+                "year": 2014,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "festival"
+                ],
+                "energy": "high",
+                "duration_sec": 428,
+                "bpm": 123,
+                "key": "1B",
+                "intro_ms": 208,
+                "pace": 0.119,
+                "sections": 3,
+                "play_count": 8,
+                "last_played_days_ago": 10,
+                "artist_play_count": 260,
+                "artist_last_played_days_ago": 0
+              },
+              {
+                "id": "rkJzpzC2DeFTjqyNqyUnTc",
+                "title": "Platafroms (Original Mix)",
+                "artist": "Li-Polymer",
+                "album": "Plataforms",
+                "year": 2012,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 552,
+                "bpm": 129.2,
+                "key": "6A",
+                "intro_ms": 116,
+                "pace": 0.151,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 12,
+                "artist_play_count": 126,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "YiT6CowmfCOlvj9lGlI958",
+                "title": "Mellifluous (LoQuai Remix)",
+                "artist": "Li-Polymer",
+                "album": "Mellifluous",
+                "year": 2017,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 490,
+                "bpm": 123,
+                "key": "5B",
+                "intro_ms": 15557,
+                "pace": 0.07,
+                "sections": 3,
+                "play_count": 5,
+                "last_played_days_ago": 7,
+                "artist_play_count": 126,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "0d9mKQsK3nnCsKYuxHinS4",
+                "title": "Mental Activity (ISMAIL.M Remix)",
+                "artist": "Ewan Rill",
+                "album": "Mental Activity",
+                "year": 2024,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "focus"
+                ],
+                "energy": "high",
+                "duration_sec": 444,
+                "bpm": 123,
+                "key": "11A",
+                "intro_ms": 0,
+                "pace": 0.145,
+                "sections": 3,
+                "play_count": 20,
+                "last_played_days_ago": 7,
+                "artist_play_count": 260,
+                "artist_last_played_days_ago": 0
+              },
+              {
+                "id": "Of9Pz234T3HuppSBak6nbU",
+                "title": "Heart (Juli Lee Remix)",
+                "artist": "Ewan Rill",
+                "album": "Heart Remixes",
+                "year": 2017,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "romantic"
+                ],
+                "energy": "medium",
+                "duration_sec": 440,
+                "bpm": 117.5,
+                "key": "8A",
+                "intro_ms": 0,
+                "pace": 0.097,
+                "sections": 3,
+                "play_count": 8,
+                "last_played_days_ago": 8,
+                "artist_play_count": 260,
+                "artist_last_played_days_ago": 0
+              },
+              {
+                "id": "PhkHM7NeDSq4dXYEew5XMi",
+                "title": "Full Moon (Original Mix)",
+                "artist": "Li-Polymer",
+                "album": "Full Moon",
+                "year": 2026,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 397,
+                "bpm": 123,
+                "key": "3A",
+                "intro_ms": 0,
+                "pace": 0.126,
+                "sections": 3,
+                "play_count": 28,
+                "last_played_days_ago": 6,
+                "artist_play_count": 126,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "JBXbcHBBe6nP2ouR6vnX9m",
+                "title": "Library (Original Mix)",
+                "artist": "Ewan Rill, Novalex, Ivan Lu",
+                "album": "Clinique Sampler, Pt. 206",
+                "year": 2019,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "energetic"
+                ],
+                "energy": "high",
+                "duration_sec": 357,
+                "bpm": 117.5,
+                "key": "12A",
+                "intro_ms": 0,
+                "pace": 0.103,
+                "sections": 3,
+                "play_count": 9,
+                "last_played_days_ago": 9,
+                "artist_play_count": 9,
+                "artist_last_played_days_ago": 9
+              },
+              {
+                "id": "o2SGVWRb8I3WOYFgvtTbkZ",
+                "title": "Retrolution (Li-Polymer Remix)",
+                "artist": "J. Khobb",
+                "album": "Retrolution",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "festival"
+                ],
+                "energy": "high",
+                "duration_sec": 425,
+                "bpm": 123,
+                "key": "3A",
+                "intro_ms": 1950,
+                "pace": 0.073,
+                "sections": 3,
+                "play_count": 11,
+                "last_played_days_ago": 2,
+                "artist_play_count": 11,
+                "artist_last_played_days_ago": 2
+              }
+            ]
+          },
+          {
+            "name": "tracksLikeThis",
+            "args": {
+              "songId": "WJeVMT7qdQ4lRMQVGOV8eq"
+            },
+            "result": [
+              {
+                "id": "OEKhZvJVbpbBM6F9IARA8B",
+                "title": "Heat (Stage Van H & Rogier Remix)",
+                "artist": "Stergios",
+                "album": "Heat",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 482,
+                "bpm": 123,
+                "key": "11A",
+                "intro_ms": 0,
+                "pace": 0.1,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 3,
+                "artist_last_played_days_ago": 14
+              },
+              {
+                "id": "R8rb6z07sCCUyR0ZG3Wcwr",
+                "title": "Driven By (Andrea Cassino Remix)",
+                "artist": "Nicholas Van Orton",
+                "album": "Driven by Remixes",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 474,
+                "bpm": 123,
+                "key": "2B",
+                "intro_ms": 464,
+                "pace": 0.089,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "nruWgUiLCOsaf5ldwVDlbJ",
+                "title": "Circles (Loquai Remix)",
+                "artist": "Peter Van Der",
+                "album": "Circles",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 421,
+                "bpm": 61.5,
+                "key": "2A",
+                "intro_ms": 0,
+                "pace": 0.124,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "PhT4fU3WRLt5TTm33ZNSSP",
+                "title": "Motion",
+                "artist": "Voyager",
+                "album": "Renaissance Awakening: The Masters Series, Part 1 [Disc 2]",
+                "year": 2000,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 268,
+                "bpm": 136,
+                "key": "8A",
+                "intro_ms": 952,
+                "pace": 0.042,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 42
+              },
+              {
+                "id": "fXVK3ltfDF0TOXWZiRlcMv",
+                "title": "Ascendance (Original Mix)",
+                "artist": "HAFT",
+                "album": "Ascendance / Skybound",
+                "year": 2025,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "focus"
+                ],
+                "energy": "high",
+                "duration_sec": 407,
+                "bpm": 123,
+                "key": "6A",
+                "intro_ms": 0,
+                "pace": 0.123,
+                "sections": 3,
+                "play_count": 8,
+                "last_played_days_ago": 14,
+                "artist_play_count": 11,
+                "artist_last_played_days_ago": 0
+              },
+              {
+                "id": "5XAn87yLQSdWBCPmNA5XFD",
+                "title": "Change (extended mix)",
+                "artist": "Phats and Small",
+                "album": "Cream Anthems 2002 [Disc 1]",
+                "year": 2001,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 310,
+                "bpm": 129.2,
+                "key": "5A",
+                "intro_ms": 0,
+                "pace": 0.131,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "1EX21YMKKhHIISyU1uSkbh",
+                "title": "Changes (Vocal Club Mix)",
+                "artist": "Chris Lake",
+                "album": "Changes",
+                "year": 2006,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "celebratory"
+                ],
+                "energy": "high",
+                "duration_sec": 504,
+                "bpm": 123,
+                "key": "8A",
+                "intro_ms": 255,
+                "pace": 0.086,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "oBdwZT1dyA7gnR9nGb7Zpf",
+                "title": "Time Travel",
+                "artist": "Voyager",
+                "album": "Bedrock [Disc 2]",
+                "year": 1999,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "calm"
+                ],
+                "energy": "medium",
+                "duration_sec": 357,
+                "bpm": 136,
+                "key": "9A",
+                "intro_ms": 0,
+                "pace": 0.16,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 42,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 42
+              }
+            ]
+          }
+        ],
+        "say": null
+      }
+    },
+    {
+      "t": "2026-10-03T11:04:47.774Z",
+      "role": "track",
+      "kind": "play",
+      "text": "▶ \"Haze (Ewan Rill Remix)\" by Sjoerd Korsuize",
+      "meta": {
+        "source": "ai",
+        "requestedBy": null
+      }
+    },
+    {
+      "t": "2026-10-03T11:11:41.858Z",
+      "role": "event",
+      "kind": "pick",
+      "text": "Pick-cycle anchor: \"Aesthetic Experience (Agrande Remix)\" by Domased Electronica [id: ZaOiIjIdmVkHYj3x9eT3oX] (after \"Haze (Ewan Rill Remix)\" by Sjoerd Korsuize). This queued track is the intended predecessor for this selection. Pick the track intended to follow that anchor.",
+      "meta": {
+        "promptSuffix": " Listener favourites — the most-liked tracks on this station recently: \"Dhurandhar The Revenge - Aari Aari\" by Shashwat Sachdev, Bombay Rockers, Irshad Kamil, Khan Saab, Reble, Token, Jasmine Sandlas, Sudhir Yaduvanshi & Navtej Singh Rehal (1); \"Satisfy\" by Calvin Harris & Jazzy (1); \"Mysticism (Jamie Stevens Remix)\" by Li-Polymer (1); \"Rubberz\" by Fenix Flexin & Purps On The Beat (1); \"Ascension 2026\" by DJ Equinox (1). Treat these as a strong preference signal when they fit the moment — but keep variety, never loop the same favourites back-to-back. Set \"transition\" by what THIS moment needs, per the TRANSITION EFFECTS guidance — \"washout\"/\"loop\" end your pick, \"sweep\"/\"dissolve\"/\"chop\" resolve a clash, \"blend\" only for an exceptionally locked pair, \"normal\" otherwise. Vary your craft: never the same transition three picks running, and if your last pick used an effect, lean \"normal\" now unless the moment clearly calls again. Your recent transition choices, oldest first: normal, normal, normal, normal — the station strips a third repeat, so vary deliberately. You're mid-run — keep the energy moving in the same direction (a touch mellower)."
+      }
+    },
+    {
+      "t": "2026-10-03T11:12:02.792Z",
+      "role": "dj",
+      "kind": "pick",
+      "text": "smooth energy match, unaired remix gives freshness",
+      "meta": {
+        "trackId": "OeXZGTpkWHzSAcnEezcgAH",
+        "title": "Sendher (Simos Tagias Remix)",
+        "artist": "Luc Angenehm",
+        "steps": 4,
+        "toolCalls": [
+          {
+            "name": "tracksByEnergy",
+            "args": {
+              "energy": "medium"
+            },
+            "result": [
+              {
+                "id": "BDow2AXYe2DBJdPmYjbqmv",
+                "title": "Need (Satoshi Tomiie un released dark path mix )",
+                "artist": "Little Green Men",
+                "album": "Forensicscience",
+                "year": 2004,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 287,
+                "bpm": 129.2,
+                "key": "4A",
+                "intro_ms": 23,
+                "pace": 0.08,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 45
+              },
+              {
+                "id": "qZfwvoymsXw5V72HwN7N9N",
+                "title": "Anything You Want",
+                "artist": "Delta Lady",
+                "album": "Northern Exposure: Expeditions [Disc 2]",
+                "year": 1999,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "romantic"
+                ],
+                "energy": "medium",
+                "duration_sec": 484,
+                "bpm": 129.2,
+                "key": "5A",
+                "intro_ms": 0,
+                "pace": 0.261,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 33,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 33
+              },
+              {
+                "id": "t6GRBIqjHftmfCrXLpThvr",
+                "title": "I Thought You Were There (Paul Angelo & Don Argento Extended Mix)",
+                "artist": "space between me & you",
+                "album": "Atmospheria: Volume One",
+                "year": 2019,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "reflective"
+                ],
+                "energy": "medium",
+                "duration_sec": 452,
+                "bpm": 117.5,
+                "key": "6A",
+                "intro_ms": 464,
+                "pace": 0.113,
+                "sections": 3,
+                "play_count": 4,
+                "last_played_days_ago": 30,
+                "artist_play_count": 4,
+                "artist_last_played_days_ago": 30
+              },
+              {
+                "id": "eMOeCMSmXHhnzezKCwuArK",
+                "title": "Love Has Come Again (featuring Sophie Moleta)",
+                "artist": "Human Movement Feat. Sophie Moleta",
+                "album": "Renaissance Awakening: The Masters Series, Part 1 [Disc 1]",
+                "year": 2000,
+                "genre": "Progressive House",
+                "moods": [
+                  "romantic",
+                  "reflective"
+                ],
+                "energy": "medium",
+                "duration_sec": 459,
+                "bpm": 136,
+                "key": "1A",
+                "intro_ms": 0,
+                "pace": 0.123,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "EALcoF2X8gjj3zkHjx82pE",
+                "title": "Panorama (Original Mix)",
+                "artist": "Marcelo Vasami",
+                "album": "Sudbeats 3",
+                "year": 2015,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "sunny"
+                ],
+                "energy": "medium",
+                "duration_sec": 494,
+                "bpm": 117.5,
+                "key": "6A",
+                "intro_ms": 10634,
+                "pace": 0.137,
+                "sections": 3,
+                "play_count": 3,
+                "last_played_days_ago": 14,
+                "artist_play_count": 5,
+                "artist_last_played_days_ago": 12
+              },
+              {
+                "id": "uZPwL93CRS5wDQI1qyhfDP",
+                "title": "On My Mind",
+                "artist": "Roland Klinkenberg",
+                "album": "Progressive Session - January 2008",
+                "year": null,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "calm"
+                ],
+                "energy": "medium",
+                "duration_sec": 314,
+                "play_count": 1,
+                "last_played_days_ago": 51,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 51
+              },
+              {
+                "id": "4orZ78H7uRrNl1zOwcalCY",
+                "title": "Interference",
+                "artist": "Pappa and Gilbey",
+                "album": "Renaissance Awakening: The Masters Series, Part 1 [Disc 2]",
+                "year": 2000,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 296,
+                "bpm": 136,
+                "key": "8A",
+                "intro_ms": 0,
+                "pace": 0.117,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 65,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 65
+              },
+              {
+                "id": "8tWUSTcNbPdlLEbIwqkOnd",
+                "title": "Through with you (little green dub)",
+                "artist": "Little Green Men Feat. Eliza",
+                "album": "Forensicscience",
+                "year": 2004,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "calm"
+                ],
+                "energy": "medium",
+                "duration_sec": 252,
+                "bpm": 92.3,
+                "key": "10B",
+                "intro_ms": 23,
+                "pace": 0.056,
+                "sections": 3,
+                "unaired": true
+              }
+            ]
+          },
+          {
+            "name": "searchLibrary",
+            "args": {
+              "query": "Mysticism (Jamie Stevens Remix) Li-Polymer"
+            },
+            "result": [
+              {
+                "id": "A1qsM1dPnwPfA93v8TQsov",
+                "title": "After The Love Processes (Li-Polymer Remix) (Li-Polymer Remix)",
+                "artist": "Magnetic Brothers",
+                "album": "After The Love Processes",
+                "year": 2012,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 481,
+                "bpm": 123,
+                "key": "11B",
+                "intro_ms": 0,
+                "pace": 0.11,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 4,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 4
+              },
+              {
+                "id": "OIMAKpLYgIuAwwwNDBwE6K",
+                "title": "Loverground (Reflection Soul Remix)",
+                "artist": "Li-Polymer",
+                "album": "The Best of Green House 2013",
+                "year": 2015,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "festival"
+                ],
+                "energy": "high",
+                "duration_sec": 448,
+                "bpm": 123,
+                "key": "6A",
+                "intro_ms": 0,
+                "pace": 0.129,
+                "sections": 3,
+                "play_count": 8,
+                "last_played_days_ago": 2,
+                "artist_play_count": 126,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "o2SGVWRb8I3WOYFgvtTbkZ",
+                "title": "Retrolution (Li-Polymer Remix)",
+                "artist": "J. Khobb",
+                "album": "Retrolution",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "festival"
+                ],
+                "energy": "high",
+                "duration_sec": 425,
+                "bpm": 123,
+                "key": "3A",
+                "intro_ms": 1950,
+                "pace": 0.073,
+                "sections": 3,
+                "play_count": 11,
+                "last_played_days_ago": 2,
+                "artist_play_count": 11,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "4CQykFuPKVM9aHiI0bEWDy",
+                "title": "Masonic Pyramid (Original Mix)",
+                "artist": "Redspace",
+                "album": "Not the Same Anymore",
+                "year": 2026,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 432,
+                "bpm": 123,
+                "key": "4A",
+                "intro_ms": 0,
+                "pace": 0.108,
+                "sections": 3,
+                "play_count": 4,
+                "last_played_days_ago": 3,
+                "artist_play_count": 6,
+                "artist_last_played_days_ago": 0
+              },
+              {
+                "id": "ed1RtNmRzeRnSVFgnT4CM2",
+                "title": "Mellifluous (Tatsama Remix)",
+                "artist": "Li-Polymer",
+                "album": "Visceral 050",
+                "year": 2017,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "reflective"
+                ],
+                "energy": "medium",
+                "duration_sec": 491,
+                "bpm": 123,
+                "key": "12A",
+                "intro_ms": 0,
+                "pace": 0.068,
+                "sections": 3,
+                "play_count": 32,
+                "last_played_days_ago": 3,
+                "artist_play_count": 126,
+                "artist_last_played_days_ago": 2
+              }
+            ]
+          },
+          {
+            "name": "tracksLikeThis",
+            "args": {
+              "songId": "ZaOiIjIdmVkHYj3x9eT3oX"
+            },
+            "result": [
+              {
+                "id": "OVPNuVFhn7dKrtMNrsQn7d",
+                "title": "Another World (Petar Dundov Remix)",
+                "artist": "Andrologic",
+                "album": "Another World",
+                "year": 2017,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "calm"
+                ],
+                "energy": "medium",
+                "duration_sec": 564,
+                "bpm": 123,
+                "key": "4B",
+                "intro_ms": 23,
+                "pace": 0.084,
+                "sections": 3,
+                "play_count": 10,
+                "last_played_days_ago": 15,
+                "artist_play_count": 10,
+                "artist_last_played_days_ago": 15
+              },
+              {
+                "id": "OeXZGTpkWHzSAcnEezcgAH",
+                "title": "Sendher (Simos Tagias Remix)",
+                "artist": "Luc Angenehm",
+                "album": "Kaiserkraft (Simos Tagias, Michael A Remixes)",
+                "year": 2017,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 491,
+                "bpm": 123,
+                "key": "4A",
+                "intro_ms": 0,
+                "pace": 0.097,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "7SSkczkGvVZsVVlJzLBXS8",
+                "title": "Etheric Signal (Silinder Remix ) (Silinder Remix )",
+                "artist": "Santi Mossman",
+                "album": "Etheric Signal",
+                "year": 2012,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "focus"
+                ],
+                "energy": "high",
+                "duration_sec": 507,
+                "bpm": 123,
+                "key": "6A",
+                "intro_ms": 92,
+                "pace": 0.078,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "qFyS9egNtTYBqyJCuuAjzG",
+                "title": "Reflective Ambitions",
+                "artist": "DJ Equinox",
+                "album": "Reflective Ambitions",
+                "year": null,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "focus"
+                ],
+                "energy": "high",
+                "duration_sec": 4343,
+                "bpm": 123,
+                "key": "1A",
+                "intro_ms": 116,
+                "pace": 0.096,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 49,
+                "artist_play_count": 128,
+                "artist_last_played_days_ago": 4
+              },
+              {
+                "id": "YWYBY7BH2fy5e4cNa7Mnr5",
+                "title": "Infinite (Original Mix)",
+                "artist": "Grisel Esquivel",
+                "album": "Ethereal Soul",
+                "year": 2025,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "energetic"
+                ],
+                "energy": "high",
+                "duration_sec": 417,
+                "bpm": 123,
+                "key": "11A",
+                "intro_ms": 15719,
+                "pace": 0.103,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 51,
+                "artist_play_count": 11,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "OEKhZvJVbpbBM6F9IARA8B",
+                "title": "Heat (Stage Van H & Rogier Remix)",
+                "artist": "Stergios",
+                "album": "Heat",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 482,
+                "bpm": 123,
+                "key": "11A",
+                "intro_ms": 0,
+                "pace": 0.1,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 3,
+                "artist_last_played_days_ago": 14
+              },
+              {
+                "id": "BnDJI7pQylHisjQQXzN76g",
+                "title": "Pushing (Agustin Sasson Remix)",
+                "artist": "Ewan Rill",
+                "album": "Pushing",
+                "year": 2020,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 478,
+                "bpm": 123,
+                "key": "10A",
+                "intro_ms": 487,
+                "pace": 0.15,
+                "sections": 3,
+                "play_count": 16,
+                "last_played_days_ago": 7,
+                "artist_play_count": 260,
+                "artist_last_played_days_ago": 0
+              },
+              {
+                "id": "JWYDS76hOttAR5CREQd1qO",
+                "title": "Reflective Ambitions",
+                "artist": "DJ Equinox",
+                "album": "Reflective Ambitions",
+                "year": null,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "focus"
+                ],
+                "energy": "high",
+                "duration_sec": 4343,
+                "bpm": 123,
+                "key": "1A",
+                "intro_ms": 116,
+                "pace": 0.096,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 49,
+                "artist_play_count": 128,
+                "artist_last_played_days_ago": 4
+              }
+            ]
+          }
+        ],
+        "say": "You’re hearing Sendher, the Simos Tagias remix by Luc Angenehm, from the 2017 Kaiserkraft remix set. This is The Equinox Proggy Sessions, just after half past nine on a Saturday."
+      }
+    },
+    {
+      "t": "2026-10-03T11:13:32.879Z",
+      "role": "track",
+      "kind": "play",
+      "text": "▶ \"Aesthetic Experience (Agrande Remix)\" by Domased Electronica",
+      "meta": {
+        "source": "ai",
+        "requestedBy": null
+      }
+    },
+    {
+      "t": "2026-10-03T11:19:40.458Z",
+      "role": "event",
+      "kind": "pick",
+      "text": "Pick-cycle anchor: \"Sendher (Simos Tagias Remix)\" by Luc Angenehm [id: OeXZGTpkWHzSAcnEezcgAH] (after \"Aesthetic Experience (Agrande Remix)\" by Domased Electronica). This queued track is the intended predecessor for this selection. Pick the track intended to follow that anchor.",
+      "meta": {
+        "promptSuffix": " Listener favourites — the most-liked tracks on this station recently: \"Dhurandhar The Revenge - Aari Aari\" by Shashwat Sachdev, Bombay Rockers, Irshad Kamil, Khan Saab, Reble, Token, Jasmine Sandlas, Sudhir Yaduvanshi & Navtej Singh Rehal (1); \"Satisfy\" by Calvin Harris & Jazzy (1); \"Mysticism (Jamie Stevens Remix)\" by Li-Polymer (1); \"Rubberz\" by Fenix Flexin & Purps On The Beat (1); \"Ascension 2026\" by DJ Equinox (1). Treat these as a strong preference signal when they fit the moment — but keep variety, never loop the same favourites back-to-back. Set \"transition\" by what THIS moment needs, per the TRANSITION EFFECTS guidance — \"washout\"/\"loop\" end your pick, \"sweep\"/\"dissolve\"/\"chop\" resolve a clash, \"blend\" only for an exceptionally locked pair, \"normal\" otherwise. Vary your craft: never the same transition three picks running, and if your last pick used an effect, lean \"normal\" now unless the moment clearly calls again. Your recent transition choices, oldest first: normal, normal, normal, normal — the station strips a third repeat, so vary deliberately."
+      }
+    },
+    {
+      "t": "2026-10-03T11:19:45.082Z",
+      "role": "dj",
+      "kind": "pick",
+      "text": "fresh, recent 2025 release keeps set current",
+      "meta": {
+        "trackId": "BWaBgud92UdZT3Et2LtQYG",
+        "title": "Melodia (Original Mix)",
+        "artist": "AndrewzVee",
+        "steps": 2,
+        "toolCalls": [
+          {
+            "name": "tracksLikeThis",
+            "args": {
+              "songId": "OeXZGTpkWHzSAcnEezcgAH"
+            },
+            "result": [
+              {
+                "id": "NOL8qXjWfuG4tGJbnVQtBV",
+                "title": "Natural Touches (Silinder Remix)",
+                "artist": "Kay-D",
+                "album": "Club Traxx - Progressive House 7",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "focus"
+                ],
+                "energy": "high",
+                "duration_sec": 473,
+                "bpm": 123,
+                "key": "1A",
+                "intro_ms": 255,
+                "pace": 0.081,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 3,
+                "artist_last_played_days_ago": 0
+              },
+              {
+                "id": "XQXEbL5dNlypYaKGupXLFx",
+                "title": "Kidsos - Wippenberg Remix",
+                "artist": "Sebastian Ingrosso",
+                "album": "Kidsos",
+                "year": 2009,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "festival"
+                ],
+                "energy": "high",
+                "duration_sec": 473,
+                "bpm": 129.2,
+                "key": "1A",
+                "intro_ms": 580,
+                "pace": 0.087,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "BWaBgud92UdZT3Et2LtQYG",
+                "title": "Melodia (Original Mix)",
+                "artist": "AndrewzVee",
+                "album": "Melodia",
+                "year": 2025,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 485,
+                "bpm": 123,
+                "key": "9A",
+                "intro_ms": 278,
+                "pace": 0.095,
+                "sections": 3,
+                "play_count": 7,
+                "last_played_days_ago": 14,
+                "artist_play_count": 7,
+                "artist_last_played_days_ago": 14
+              },
+              {
+                "id": "kxlLX1vA1vU984l80cOYLg",
+                "title": "Hi (Cid Inc. Remix)",
+                "artist": "Kasper Koman",
+                "album": "Reflections 2019",
+                "year": 2019,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "focus"
+                ],
+                "energy": "high",
+                "duration_sec": 487,
+                "bpm": 123,
+                "key": "11A",
+                "intro_ms": 0,
+                "pace": 0.147,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 57,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 57
+              },
+              {
+                "id": "fXVK3ltfDF0TOXWZiRlcMv",
+                "title": "Ascendance (Original Mix)",
+                "artist": "HAFT",
+                "album": "Ascendance / Skybound",
+                "year": 2025,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "focus"
+                ],
+                "energy": "high",
+                "duration_sec": 407,
+                "bpm": 123,
+                "key": "6A",
+                "intro_ms": 0,
+                "pace": 0.123,
+                "sections": 3,
+                "play_count": 8,
+                "last_played_days_ago": 14,
+                "artist_play_count": 11,
+                "artist_last_played_days_ago": 0
+              },
+              {
+                "id": "A2SnXWgo6kVrfJShDWkotn",
+                "title": "Drive (Nicolas Petracca Remix)",
+                "artist": "Royal Sapien",
+                "album": "Drive (Nicolas Petracca Remix)",
+                "year": 2016,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 520,
+                "bpm": 117.5,
+                "key": "8A",
+                "intro_ms": 0,
+                "pace": 0.106,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "9ohrP1RZx0VqcOip1lD6XJ",
+                "title": "Always",
+                "artist": "Cream Sound",
+                "album": "Progressive Session: July 2008",
+                "year": 2008,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 489,
+                "bpm": 129.2,
+                "key": "6A",
+                "intro_ms": 5247,
+                "pace": 0.096,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 57,
+                "artist_play_count": 10,
+                "artist_last_played_days_ago": 10
+              },
+              {
+                "id": "LYhu1eJiH3PfEg004LWxB0",
+                "title": "Run From the Shadow (Original Mix)",
+                "artist": "Simos Tagias",
+                "album": "Tefra",
+                "year": 2017,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 491,
+                "bpm": 123,
+                "key": "4A",
+                "intro_ms": 0,
+                "pace": 0.165,
+                "sections": 3,
+                "play_count": 4,
+                "last_played_days_ago": 16,
+                "artist_play_count": 4,
+                "artist_last_played_days_ago": 16
+              }
+            ]
+          }
+        ],
+        "say": null
+      }
+    },
+    {
+      "t": "2026-10-03T11:21:33.093Z",
+      "role": "track",
+      "kind": "play",
+      "text": "▶ \"Sendher (Simos Tagias Remix)\" by Luc Angenehm",
+      "meta": {
+        "source": "ai",
+        "requestedBy": null
+      }
+    },
+    {
+      "t": "2026-10-03T11:21:34.823Z",
+      "role": "segment",
+      "kind": "link",
+      "text": "You’re hearing Sendher, the Simos Tagias remix by Luc Angenehm, from the 2017 Kaiserkraft remix set. This is The Equinox Proggy Sessions, just after half past nine on a Saturday.",
+      "meta": {
+        "personaId": "p_66377e",
+        "personaName": "Tom",
+        "airedAt": "2026-10-03T11:21:34.410Z"
+      }
+    },
+    {
+      "t": "2026-10-03T11:27:45.185Z",
+      "role": "event",
+      "kind": "pick",
+      "text": "Pick-cycle anchor: \"Melodia (Original Mix)\" by AndrewzVee [id: BWaBgud92UdZT3Et2LtQYG] (after \"Sendher (Simos Tagias Remix)\" by Luc Angenehm). This queued track is the intended predecessor for this selection. Pick the track intended to follow that anchor.",
+      "meta": {
+        "promptSuffix": " Listener favourites — the most-liked tracks on this station recently: \"Dhurandhar The Revenge - Aari Aari\" by Shashwat Sachdev, Bombay Rockers, Irshad Kamil, Khan Saab, Reble, Token, Jasmine Sandlas, Sudhir Yaduvanshi & Navtej Singh Rehal (1); \"Satisfy\" by Calvin Harris & Jazzy (1); \"Mysticism (Jamie Stevens Remix)\" by Li-Polymer (1); \"Rubberz\" by Fenix Flexin & Purps On The Beat (1); \"Ascension 2026\" by DJ Equinox (1). Treat these as a strong preference signal when they fit the moment — but keep variety, never loop the same favourites back-to-back. Set \"transition\" by what THIS moment needs, per the TRANSITION EFFECTS guidance — \"washout\"/\"loop\" end your pick, \"sweep\"/\"dissolve\"/\"chop\" resolve a clash, \"blend\" only for an exceptionally locked pair, \"normal\" otherwise. Vary your craft: never the same transition three picks running, and if your last pick used an effect, lean \"normal\" now unless the moment clearly calls again. Your recent transition choices, oldest first: normal, normal, normal, normal — the station strips a third repeat, so vary deliberately."
+      }
+    },
+    {
+      "t": "2026-10-03T11:27:51.268Z",
+      "role": "dj",
+      "kind": "pick",
+      "text": "medium energy match, recent-ish, keeps set current",
+      "meta": {
+        "trackId": "q8BMwZ921RtvA0plWzOVEd",
+        "title": "Castalia (Original Mix)",
+        "artist": "Persya",
+        "steps": 3,
+        "toolCalls": [
+          {
+            "name": "tracksByEnergy",
+            "args": {
+              "energy": "medium"
+            },
+            "result": [
+              {
+                "id": "KHmjhcF95RxdYD2WYEm3DP",
+                "title": "Days Go By [Acoustic]",
+                "artist": "Dirty Vegas",
+                "album": "The Chillout Session 2 [Disc 2]",
+                "year": 2001,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "romantic",
+                  "reflective"
+                ],
+                "energy": "medium",
+                "duration_sec": 163,
+                "bpm": 95.7,
+                "key": "7A",
+                "intro_ms": 69,
+                "pace": 0.071,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "tDLIzKH8hhTj9qThvJq9rU",
+                "title": "No Sudden Moves",
+                "artist": "Glenn Morrison",
+                "album": "Progressive Session - January 2008",
+                "year": null,
+                "genre": "Progressive House",
+                "moods": [
+                  "driving",
+                  "focus"
+                ],
+                "energy": "medium",
+                "duration_sec": 286,
+                "bpm": 129.2,
+                "key": "8A",
+                "intro_ms": 0,
+                "pace": 0.114,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 43,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 43
+              },
+              {
+                "id": "8FMOj070Y8ItksLdKMQD9m",
+                "title": "Dark And Long",
+                "artist": "Underworld",
+                "album": "The Best Ever Chillout Mix [Disc 2]",
+                "year": null,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 594,
+                "bpm": 136,
+                "key": "3A",
+                "intro_ms": 650,
+                "pace": 0.079,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "tkP9n295TYdpPwjpR2EYQs",
+                "title": "Morning Sub (Dyo Atoma Remix)",
+                "artist": "Stergios",
+                "album": "Morning Sub",
+                "year": 2017,
+                "genre": "Progressive House",
+                "moods": [
+                  "sunny",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 528,
+                "bpm": 117.5,
+                "key": "6A",
+                "intro_ms": 0,
+                "pace": 0.135,
+                "sections": 3,
+                "play_count": 3,
+                "last_played_days_ago": 14,
+                "artist_play_count": 3,
+                "artist_last_played_days_ago": 14
+              },
+              {
+                "id": "dTyTOHcoWUFwxsjuiqEooi",
+                "title": "Space Between (Original Mix)",
+                "artist": "GMJ, Matter",
+                "album": "Superposition",
+                "year": 2016,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "reflective"
+                ],
+                "energy": "medium",
+                "duration_sec": 531,
+                "bpm": 123,
+                "key": "6A",
+                "intro_ms": 348,
+                "pace": 0.11,
+                "sections": 3,
+                "play_count": 9,
+                "last_played_days_ago": 14,
+                "artist_play_count": 12,
+                "artist_last_played_days_ago": 3
+              },
+              {
+                "id": "jT80nH2wUWNTOb7jetxTqU",
+                "title": "Days Go By (Full vocal Mix)",
+                "artist": "Dirty Vegas",
+                "album": "Cream Anthems 2002 [Disc 2]",
+                "year": 2001,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "romantic"
+                ],
+                "energy": "medium",
+                "duration_sec": 269,
+                "bpm": 129.2,
+                "key": "8A",
+                "intro_ms": 0,
+                "pace": 0.166,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "yUyI42C5bSbswjKPgQZQhP",
+                "title": "What Sound",
+                "artist": "Lamb",
+                "album": "Global Underground 022: Melbourne [Disc 2]",
+                "year": 2002,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "night"
+                ],
+                "energy": "medium",
+                "duration_sec": 437,
+                "play_count": 1,
+                "last_played_days_ago": 53,
+                "artist_play_count": 6,
+                "artist_last_played_days_ago": 6
+              },
+              {
+                "id": "muMUW8mN5r6UpST26gtGeg",
+                "title": "Back On Track (Original Mix)",
+                "artist": "Airwave, Phi Phi",
+                "album": "Back On Track",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 542,
+                "bpm": 103.4,
+                "key": "2A",
+                "intro_ms": 69,
+                "pace": 0.124,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 18
+              }
+            ]
+          },
+          {
+            "name": "tracksLikeThis",
+            "args": {
+              "songId": "BWaBgud92UdZT3Et2LtQYG"
+            },
+            "result": [
+              {
+                "id": "yNOXgIU3q05MlVBkpMKBea",
+                "title": "Hydrology - Original Mix",
+                "artist": "Glenn Morrison",
+                "album": "Hydrology",
+                "year": null,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 645,
+                "unaired": true,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 43
+              },
+              {
+                "id": "q8BMwZ921RtvA0plWzOVEd",
+                "title": "Castalia (Original Mix)",
+                "artist": "Persya",
+                "album": "Castalia",
+                "year": 2016,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "focus"
+                ],
+                "energy": "medium",
+                "duration_sec": 522,
+                "bpm": 123,
+                "key": "10B",
+                "intro_ms": 0,
+                "pace": 0.105,
+                "sections": 3,
+                "play_count": 4,
+                "last_played_days_ago": 9,
+                "artist_play_count": 4,
+                "artist_last_played_days_ago": 9
+              },
+              {
+                "id": "FJlpi14M0Hn3nTmiaGPK9T",
+                "title": "Exoplanet (Original Mix)",
+                "artist": "Felipe Novaes",
+                "album": "Exoplanet",
+                "year": 2025,
+                "genre": "Progressive House",
+                "moods": [
+                  "driving",
+                  "energetic"
+                ],
+                "energy": "high",
+                "duration_sec": 523,
+                "bpm": 123,
+                "key": "4A",
+                "intro_ms": 185,
+                "pace": 0.099,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 5,
+                "artist_play_count": 4,
+                "artist_last_played_days_ago": 0
+              },
+              {
+                "id": "Xfx58jnWvhAs48lzj5e7gc",
+                "title": "Bend (Original Mix)",
+                "artist": "Luca Abayan",
+                "album": "Bend",
+                "year": 2026,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 417,
+                "bpm": 123,
+                "key": "1A",
+                "intro_ms": 0,
+                "pace": 0.171,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 3
+              },
+              {
+                "id": "hbRiGEmXJBERvdJmF2Lr0e",
+                "title": "Apocalipsis (Original Mix)",
+                "artist": "Anhauser, Nicolas Leonelli",
+                "album": "Analog Collapse",
+                "year": 2025,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 374,
+                "bpm": 123,
+                "key": "6A",
+                "intro_ms": 0,
+                "pace": 0.146,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 2,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "zCIq1Cf2YxzC4X4gChz2Df",
+                "title": "Mars (Original Mix)",
+                "artist": "Simon Vuarambon",
+                "album": "Mars / DEC",
+                "year": 2025,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 371,
+                "unaired": true
+              },
+              {
+                "id": "WTsL54m8f1sQSD2HtWkWb6",
+                "title": "Antananarivo (Original Mix)",
+                "artist": "K3V (SL)",
+                "album": "7 Aliens",
+                "year": 2019,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 589,
+                "bpm": 123,
+                "key": "7A",
+                "intro_ms": 0,
+                "pace": 0.168,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 6,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 6
+              },
+              {
+                "id": "SlyRwqVExDUd0Pz6hotCSE",
+                "title": "Quimera (Original Mix)",
+                "artist": "Jonatan Ramonda",
+                "album": "Mythology",
+                "year": 2026,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 433,
+                "bpm": 123,
+                "key": "4A",
+                "intro_ms": 14860,
+                "pace": 0.123,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 2,
+                "artist_play_count": 7,
+                "artist_last_played_days_ago": 2
+              }
+            ]
+          }
+        ],
+        "say": null
+      }
+    },
+    {
+      "t": "2026-10-03T11:29:39.273Z",
+      "role": "track",
+      "kind": "play",
+      "text": "▶ \"Melodia (Original Mix)\" by AndrewzVee",
+      "meta": {
+        "source": "ai",
+        "requestedBy": null
+      }
+    },
+    {
+      "t": "2026-10-03T11:29:41.036Z",
+      "role": "segment",
+      "kind": "station-id",
+      "text": "This is Tom on Equinox Radio, broadcasting in the evening from a small room in Melbourne where one set of headphones and one listener can still change the night.",
+      "meta": {
+        "personaId": "p_66377e",
+        "personaName": "Tom",
+        "airedAt": "2026-10-03T11:29:40.720Z"
+      }
+    },
+    {
+      "t": "2026-10-03T11:35:45.696Z",
+      "role": "event",
+      "kind": "pick",
+      "text": "Pick-cycle anchor: \"Castalia (Original Mix)\" by Persya [id: q8BMwZ921RtvA0plWzOVEd] (after \"Melodia (Original Mix)\" by AndrewzVee). This queued track is the intended predecessor for this selection. Pick the track intended to follow that anchor.",
+      "meta": {
+        "promptSuffix": " Listener favourites — the most-liked tracks on this station recently: \"Dhurandhar The Revenge - Aari Aari\" by Shashwat Sachdev, Bombay Rockers, Irshad Kamil, Khan Saab, Reble, Token, Jasmine Sandlas, Sudhir Yaduvanshi & Navtej Singh Rehal (1); \"Satisfy\" by Calvin Harris & Jazzy (1); \"Mysticism (Jamie Stevens Remix)\" by Li-Polymer (1); \"Rubberz\" by Fenix Flexin & Purps On The Beat (1); \"Ascension 2026\" by DJ Equinox (1). Treat these as a strong preference signal when they fit the moment — but keep variety, never loop the same favourites back-to-back. Set \"transition\" by what THIS moment needs, per the TRANSITION EFFECTS guidance — \"washout\"/\"loop\" end your pick, \"sweep\"/\"dissolve\"/\"chop\" resolve a clash, \"blend\" only for an exceptionally locked pair, \"normal\" otherwise. Vary your craft: never the same transition three picks running, and if your last pick used an effect, lean \"normal\" now unless the moment clearly calls again. Your recent transition choices, oldest first: normal, normal, normal, normal — the station strips a third repeat, so vary deliberately. You're mid-run — keep the energy moving in the same direction (a touch mellower)."
+      }
+    },
+    {
+      "t": "2026-10-03T11:35:50.682Z",
+      "role": "dj",
+      "kind": "pick",
+      "text": "harmony and tempo match, mellower medium energy, unaired remix gives variety",
+      "meta": {
+        "trackId": "M54tTUk0f2ZtguFhweKCZ4",
+        "title": "Strange (Original Mix)",
+        "artist": "David Podhel",
+        "steps": 3,
+        "toolCalls": [
+          {
+            "name": "tracksLikeThis",
+            "args": {
+              "songId": "q8BMwZ921RtvA0plWzOVEd"
+            },
+            "result": [
+              {
+                "id": "UDHga8qDtsqEUiGV7pdFuj",
+                "title": "Reach (Original Mix)",
+                "artist": "Crocy",
+                "album": "Valve",
+                "year": 2016,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 484,
+                "bpm": 117.5,
+                "key": "11A",
+                "intro_ms": 92,
+                "pace": 0.091,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "fXVK3ltfDF0TOXWZiRlcMv",
+                "title": "Ascendance (Original Mix)",
+                "artist": "HAFT",
+                "album": "Ascendance / Skybound",
+                "year": 2025,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "focus"
+                ],
+                "energy": "high",
+                "duration_sec": 407,
+                "bpm": 123,
+                "key": "6A",
+                "intro_ms": 0,
+                "pace": 0.123,
+                "sections": 3,
+                "play_count": 8,
+                "last_played_days_ago": 14,
+                "artist_play_count": 11,
+                "artist_last_played_days_ago": 0
+              },
+              {
+                "id": "ysucPnr9sP6OD6l21Tg0cs",
+                "title": "Moonlight - Original Mix",
+                "artist": "Colorless",
+                "album": "Moonlight EP",
+                "year": 2009,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 453,
+                "unaired": true
+              },
+              {
+                "id": "M54tTUk0f2ZtguFhweKCZ4",
+                "title": "Strange (Original Mix)",
+                "artist": "David Podhel",
+                "album": "Mysterious",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "calm"
+                ],
+                "energy": "medium",
+                "duration_sec": 451,
+                "bpm": 123,
+                "key": "11A",
+                "intro_ms": 0,
+                "pace": 0.124,
+                "sections": 3,
+                "play_count": 6,
+                "last_played_days_ago": 5,
+                "artist_play_count": 6,
+                "artist_last_played_days_ago": 5
+              },
+              {
+                "id": "NLVxp7ebQsxnF5rWQteXcX",
+                "title": "Abyss (Original Mix)",
+                "artist": "Cid Inc.",
+                "album": "Abyss",
+                "year": 2018,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 484,
+                "bpm": 123,
+                "key": "4A",
+                "intro_ms": 0,
+                "pace": 0.145,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 5,
+                "artist_play_count": 24,
+                "artist_last_played_days_ago": 0
+              },
+              {
+                "id": "JuJjqknuK7aVrub4jKO8G5",
+                "title": "Progressive Insight 2016",
+                "artist": "DJ Equinox",
+                "album": "Progressive Insight ",
+                "year": 2016,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "calm"
+                ],
+                "energy": "medium",
+                "duration_sec": 6024,
+                "bpm": 123,
+                "key": "6A",
+                "intro_ms": 1369,
+                "pace": 0.038,
+                "sections": 3,
+                "play_count": 8,
+                "last_played_days_ago": 4,
+                "artist_play_count": 128,
+                "artist_last_played_days_ago": 4
+              },
+              {
+                "id": "4falrEEj9g7270HaYvfZZ2",
+                "title": "In Here (Matan Caspi Remix)",
+                "artist": "Ben Coda",
+                "album": "Progressive Luxury Dreams",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "romantic",
+                  "evening"
+                ],
+                "energy": "medium",
+                "duration_sec": 390,
+                "bpm": 83.4,
+                "key": "6A",
+                "intro_ms": 3784,
+                "pace": 0.086,
+                "sections": 3,
+                "play_count": 4,
+                "last_played_days_ago": 6,
+                "artist_play_count": 4,
+                "artist_last_played_days_ago": 6
+              },
+              {
+                "id": "bPhFdm5WAY25dKoGQb5cc3",
+                "title": "Fog Lights (Original Mix)",
+                "artist": "Loquai",
+                "album": "Fog Lights",
+                "year": 2016,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 634,
+                "bpm": 123,
+                "key": "4A",
+                "intro_ms": 0,
+                "pace": 0.112,
+                "sections": 3,
+                "play_count": 3,
+                "last_played_days_ago": 2,
+                "artist_play_count": 6,
+                "artist_last_played_days_ago": 2
+              }
+            ]
+          },
+          {
+            "name": "tracksByEnergy",
+            "args": {
+              "energy": "medium"
+            },
+            "result": [
+              {
+                "id": "nV5LpM6VjJJu02guS5nC0Y",
+                "title": "Progressive Insight 2013 Volume 1",
+                "artist": "DJ Equinox",
+                "album": "Progressive Insight 2013",
+                "year": null,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "morning"
+                ],
+                "energy": "medium",
+                "duration_sec": 4844,
+                "bpm": 123,
+                "key": "4B",
+                "intro_ms": 6037,
+                "pace": 0.058,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 31,
+                "artist_play_count": 128,
+                "artist_last_played_days_ago": 4
+              },
+              {
+                "id": "BGfXkwcpp3AaqDEgnFbmp8",
+                "title": "Fusion",
+                "artist": "Sasha and John Digweed",
+                "album": "Communicate [Disc 1]",
+                "year": 2000,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 356,
+                "bpm": 129.2,
+                "key": "8B",
+                "intro_ms": 255,
+                "pace": 0.08,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 57,
+                "artist_play_count": 7,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "b8Z5BTuzBbo7yhOvmatxIx",
+                "title": "Lamur (AM Mix)",
+                "artist": "Guy J",
+                "album": "John Digweed Structures Two",
+                "year": 2011,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "focus"
+                ],
+                "energy": "medium",
+                "duration_sec": 413,
+                "bpm": 83.4,
+                "key": "7A",
+                "intro_ms": 1184,
+                "pace": 0.059,
+                "sections": 3,
+                "play_count": 3,
+                "last_played_days_ago": 46,
+                "artist_play_count": 15,
+                "artist_last_played_days_ago": 1
+              },
+              {
+                "id": "esj6dpV7yLCcR3TUU0ASRb",
+                "title": "Sundown",
+                "artist": "Max Payne",
+                "album": "Sundown",
+                "year": null,
+                "genre": "Progressive House",
+                "moods": [
+                  "evening",
+                  "reflective"
+                ],
+                "energy": "medium",
+                "duration_sec": 7340,
+                "bpm": 123,
+                "key": "6B",
+                "intro_ms": 0,
+                "pace": 0.14,
+                "sections": 3,
+                "play_count": 3,
+                "last_played_days_ago": 15,
+                "artist_play_count": 3,
+                "artist_last_played_days_ago": 15
+              },
+              {
+                "id": "WIMeCAv5GdxOaSftLIgvm3",
+                "title": "He Chilled Out '99",
+                "artist": "L'iasons D",
+                "album": "GU Prototype 1 Seb Fontaine [Disc 1]",
+                "year": 1999,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "reflective"
+                ],
+                "energy": "medium",
+                "duration_sec": 251,
+                "bpm": 136,
+                "key": "10A",
+                "intro_ms": 0,
+                "pace": 0.119,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "bkyZbTlJqUb1t8NgATE17V",
+                "title": "Cc16",
+                "artist": "Interstate",
+                "album": "Bedrock [Disc 2]",
+                "year": 1999,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 250,
+                "bpm": 107.7,
+                "key": "4B",
+                "intro_ms": 162,
+                "pace": 0.138,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "0GJjN5unmie91pdleHY3t4",
+                "title": "To Be In Love",
+                "artist": "Masters At Work Feat. India",
+                "album": "Cream Classics [Disc 1]",
+                "year": 1997,
+                "genre": "Progressive House",
+                "moods": [
+                  "romantic",
+                  "reflective",
+                  "calm"
+                ],
+                "energy": "medium",
+                "duration_sec": 326,
+                "bpm": 123,
+                "key": "3A",
+                "intro_ms": 23,
+                "pace": 0.076,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 43,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 43
+              },
+              {
+                "id": "JrDFhBwvOzvoXzBhdC4h4H",
+                "title": "Midnight Sunlight (Venne Extended Remix)",
+                "artist": "Kornum, Venne",
+                "album": "Trax For The Track 042",
+                "year": 2025,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "reflective"
+                ],
+                "energy": "medium",
+                "duration_sec": 442,
+                "bpm": 123,
+                "key": "4A",
+                "intro_ms": 0,
+                "pace": 0.109,
+                "sections": 3,
+                "play_count": 9,
+                "last_played_days_ago": 14,
+                "artist_play_count": 9,
+                "artist_last_played_days_ago": 14
+              }
+            ]
+          }
+        ],
+        "say": null
+      }
+    },
+    {
+      "t": "2026-10-03T11:37:11.757Z",
+      "role": "segment",
+      "kind": "programme-feature",
+      "text": "Late-spring, late-evening cool-down set. A rare progressive-house remix from the last three years, low and warm, with roomy pads and gentle sub-bass. Two tracks back-to-back for about ten minutes: a deep remix that strips the tops and leans on atmosphere, then a warmer, slightly more rhythmic take to ease the night. Quiet, thoughtful, nothing flashy — just steady lows and space to breathe.",
+      "meta": {
+        "personaId": "p_66377e",
+        "personaName": "Tom",
+        "airedAt": "2026-10-03T11:37:11.490Z"
+      }
+    },
+    {
+      "t": "2026-10-03T11:37:40.872Z",
+      "role": "track",
+      "kind": "play",
+      "text": "▶ \"Castalia (Original Mix)\" by Persya",
+      "meta": {
+        "source": "ai",
+        "requestedBy": null
+      }
+    },
+    {
+      "t": "2026-10-03T11:37:42.789Z",
+      "role": "segment",
+      "kind": "station-id",
+      "text": "In the evening, you’re tuned to Equinox Radio with Tom, easing into the night on The Equinox Proggy Sessions.",
+      "meta": {
+        "personaId": "p_66377e",
+        "personaName": "Tom",
+        "airedAt": "2026-10-03T11:37:42.330Z"
+      }
+    },
+    {
+      "t": "2026-10-03T11:44:23.209Z",
+      "role": "event",
+      "kind": "pick",
+      "text": "Pick-cycle anchor: \"Strange (Original Mix)\" by David Podhel [id: M54tTUk0f2ZtguFhweKCZ4] (after \"Castalia (Original Mix)\" by Persya). This queued track is the intended predecessor for this selection. Pick the track intended to follow that anchor.",
+      "meta": {
+        "promptSuffix": " Listener favourites — the most-liked tracks on this station recently: \"Dhurandhar The Revenge - Aari Aari\" by Shashwat Sachdev, Bombay Rockers, Irshad Kamil, Khan Saab, Reble, Token, Jasmine Sandlas, Sudhir Yaduvanshi & Navtej Singh Rehal (1); \"Satisfy\" by Calvin Harris & Jazzy (1); \"Mysticism (Jamie Stevens Remix)\" by Li-Polymer (1); \"Rubberz\" by Fenix Flexin & Purps On The Beat (1); \"Ascension 2026\" by DJ Equinox (1). Treat these as a strong preference signal when they fit the moment — but keep variety, never loop the same favourites back-to-back. Set \"transition\" by what THIS moment needs, per the TRANSITION EFFECTS guidance — \"washout\"/\"loop\" end your pick, \"sweep\"/\"dissolve\"/\"chop\" resolve a clash, \"blend\" only for an exceptionally locked pair, \"normal\" otherwise. Vary your craft: never the same transition three picks running, and if your last pick used an effect, lean \"normal\" now unless the moment clearly calls again. Your recent transition choices, oldest first: normal, normal, normal, normal — the station strips a third repeat, so vary deliberately."
+      }
+    },
+    {
+      "t": "2026-10-03T11:44:35.649Z",
+      "role": "dj",
+      "kind": "pick",
+      "text": "mellow medium energy, harmonic tempo match, unaired remix offers variety",
+      "meta": {
+        "trackId": "OVPNuVFhn7dKrtMNrsQn7d",
+        "title": "Another World (Petar Dundov Remix)",
+        "artist": "Andrologic",
+        "steps": 4,
+        "toolCalls": [
+          {
+            "name": "tracksLikeThis",
+            "args": {
+              "songId": "M54tTUk0f2ZtguFhweKCZ4"
+            },
+            "result": [
+              {
+                "id": "snpzmP8e6Sage53bt62vXS",
+                "title": "2012ProgNov",
+                "artist": "DJ Equinox",
+                "album": "November Progressions",
+                "year": null,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 4371,
+                "bpm": 129.2,
+                "key": "6A",
+                "intro_ms": 69,
+                "pace": 0.098,
+                "sections": 3,
+                "play_count": 3,
+                "last_played_days_ago": 20,
+                "artist_play_count": 128,
+                "artist_last_played_days_ago": 4
+              },
+              {
+                "id": "EKcWnS97twR3vGQo6T3rhM",
+                "title": "Progressive Insight 2017",
+                "artist": "DJ Equinox",
+                "album": "Progressive Insight ",
+                "year": 2017,
+                "genre": "Progressive House",
+                "moods": [
+                  "driving",
+                  "energetic"
+                ],
+                "energy": "high",
+                "duration_sec": 5305,
+                "bpm": 117.5,
+                "key": "8A",
+                "intro_ms": 2298,
+                "pace": 0.34,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 22,
+                "artist_play_count": 128,
+                "artist_last_played_days_ago": 4
+              },
+              {
+                "id": "OVPNuVFhn7dKrtMNrsQn7d",
+                "title": "Another World (Petar Dundov Remix)",
+                "artist": "Andrologic",
+                "album": "Another World",
+                "year": 2017,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "calm"
+                ],
+                "energy": "medium",
+                "duration_sec": 564,
+                "bpm": 123,
+                "key": "4B",
+                "intro_ms": 23,
+                "pace": 0.084,
+                "sections": 3,
+                "play_count": 10,
+                "last_played_days_ago": 15,
+                "artist_play_count": 10,
+                "artist_last_played_days_ago": 15
+              },
+              {
+                "id": "nV5LpM6VjJJu02guS5nC0Y",
+                "title": "Progressive Insight 2013 Volume 1",
+                "artist": "DJ Equinox",
+                "album": "Progressive Insight 2013",
+                "year": null,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "morning"
+                ],
+                "energy": "medium",
+                "duration_sec": 4844,
+                "bpm": 123,
+                "key": "4B",
+                "intro_ms": 6037,
+                "pace": 0.058,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 31,
+                "artist_play_count": 128,
+                "artist_last_played_days_ago": 4
+              },
+              {
+                "id": "R3k0QSDgxqnwYXjS5GficO",
+                "title": "Wanderer (Original Mix)",
+                "artist": "Dmitry Molosh",
+                "album": "Dark Trax Halloween Edition",
+                "year": 2016,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "festival"
+                ],
+                "energy": "high",
+                "duration_sec": 457,
+                "bpm": 95.7,
+                "key": "8A",
+                "intro_ms": 0,
+                "pace": 0.126,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 25,
+                "artist_last_played_days_ago": 1
+              },
+              {
+                "id": "f5Q2c3JFAF4JqRqHaKc3TU",
+                "title": "Sensation Seekers (club mix)",
+                "artist": "Mind-X",
+                "album": "Progressive Session: July 2008",
+                "year": 2008,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 330,
+                "bpm": 129.2,
+                "key": "9B",
+                "intro_ms": 0,
+                "pace": 0.124,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "2MLOGrNdWNvo9QbaNS5rpG",
+                "title": "Alone (Original Mix)",
+                "artist": "Phi Phi",
+                "album": "Alone",
+                "year": 2015,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 579,
+                "bpm": 129.2,
+                "key": "1A",
+                "intro_ms": 0,
+                "pace": 0.075,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "FCsWz1xsnAUj1uqB3qVQdT",
+                "title": "Liquid Planet - M&D Substance Remix",
+                "artist": "Echofusion",
+                "album": "Liquid Planet",
+                "year": 2010,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 563,
+                "bpm": 129.2,
+                "key": "1A",
+                "intro_ms": 0,
+                "pace": 0.105,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 13,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 13
+              }
+            ]
+          },
+          {
+            "name": "searchLibrary",
+            "args": {
+              "query": "Li-Polymer Mysticism Jamie Stevens Remix"
+            },
+            "result": [
+              {
+                "id": "QjLIZgjTFESJm65WztmJN0",
+                "title": "Kinetoscope (Li-Polymer Remix)",
+                "artist": "Matan Caspi",
+                "album": "Kinetoscope The Remixes",
+                "year": 2017,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 415,
+                "bpm": 123,
+                "key": "11A",
+                "intro_ms": 487,
+                "pace": 0.142,
+                "sections": 3,
+                "play_count": 14,
+                "last_played_days_ago": 7,
+                "artist_play_count": 33,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "SvEg8FCzeGry8p0eImpcTk",
+                "title": "Hummerling - Jamie Stevens Remix",
+                "artist": "Rich Curtis",
+                "album": "Antix - Best Of Our Sets",
+                "year": 2011,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 483,
+                "bpm": 123,
+                "key": "6A",
+                "intro_ms": 116,
+                "pace": 0.083,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 1
+              },
+              {
+                "id": "rkJzpzC2DeFTjqyNqyUnTc",
+                "title": "Platafroms (Original Mix)",
+                "artist": "Li-Polymer",
+                "album": "Plataforms",
+                "year": 2012,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 552,
+                "bpm": 129.2,
+                "key": "6A",
+                "intro_ms": 116,
+                "pace": 0.151,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 12,
+                "artist_play_count": 126,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "ibSy34K6Cwxkf9LtG6GGSE",
+                "title": "Mysticism (Jamie Stevens Remix)",
+                "artist": "Li-Polymer",
+                "album": "Mysticism",
+                "year": 2017,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "focus"
+                ],
+                "energy": "medium",
+                "duration_sec": 442,
+                "bpm": 123,
+                "key": "9A",
+                "intro_ms": 0,
+                "pace": 0.108,
+                "sections": 3,
+                "play_count": 27,
+                "last_played_days_ago": 2,
+                "artist_play_count": 126,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "ed1RtNmRzeRnSVFgnT4CM2",
+                "title": "Mellifluous (Tatsama Remix)",
+                "artist": "Li-Polymer",
+                "album": "Visceral 050",
+                "year": 2017,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "reflective"
+                ],
+                "energy": "medium",
+                "duration_sec": 491,
+                "bpm": 123,
+                "key": "12A",
+                "intro_ms": 0,
+                "pace": 0.068,
+                "sections": 3,
+                "play_count": 32,
+                "last_played_days_ago": 3,
+                "artist_play_count": 126,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "o2SGVWRb8I3WOYFgvtTbkZ",
+                "title": "Retrolution (Li-Polymer Remix)",
+                "artist": "J. Khobb",
+                "album": "Retrolution",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "festival"
+                ],
+                "energy": "high",
+                "duration_sec": 425,
+                "bpm": 123,
+                "key": "3A",
+                "intro_ms": 1950,
+                "pace": 0.073,
+                "sections": 3,
+                "play_count": 11,
+                "last_played_days_ago": 2,
+                "artist_play_count": 11,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "A1qsM1dPnwPfA93v8TQsov",
+                "title": "After The Love Processes (Li-Polymer Remix) (Li-Polymer Remix)",
+                "artist": "Magnetic Brothers",
+                "album": "After The Love Processes",
+                "year": 2012,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 481,
+                "bpm": 123,
+                "key": "11B",
+                "intro_ms": 0,
+                "pace": 0.11,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 4,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 4
+              },
+              {
+                "id": "dSqqf5CqCV4CuwjdkWvqvi",
+                "title": "Escape (Li-Polymer remix)",
+                "artist": "Beat Factory",
+                "album": "Escape",
+                "year": 2012,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout",
+                  "festival"
+                ],
+                "energy": "high",
+                "duration_sec": 449,
+                "bpm": 123,
+                "key": "11A",
+                "intro_ms": 0,
+                "pace": 0.158,
+                "sections": 3,
+                "play_count": 7,
+                "last_played_days_ago": 4,
+                "artist_play_count": 7,
+                "artist_last_played_days_ago": 4
+              }
+            ]
+          },
+          {
+            "name": "tracksByEnergy",
+            "args": {
+              "energy": "medium"
+            },
+            "result": [
+              {
+                "id": "PhT4fU3WRLt5TTm33ZNSSP",
+                "title": "Motion",
+                "artist": "Voyager",
+                "album": "Renaissance Awakening: The Masters Series, Part 1 [Disc 2]",
+                "year": 2000,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 268,
+                "bpm": 136,
+                "key": "8A",
+                "intro_ms": 952,
+                "pace": 0.042,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 42
+              },
+              {
+                "id": "SL2FxDBjq4u4EKh3KarbBl",
+                "title": "Fiji",
+                "artist": "Atlantis",
+                "album": "GU Prototype 1 Seb Fontaine [Disc 2]",
+                "year": 1999,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "sunny"
+                ],
+                "energy": "medium",
+                "duration_sec": 435,
+                "bpm": 92.3,
+                "key": "7B",
+                "intro_ms": 0,
+                "pace": 0.167,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 44,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 44
+              },
+              {
+                "id": "uuNRsZO4Np9QdOIox1RRc2",
+                "title": "Tiger Forest (Original)",
+                "artist": "David Young & Dibby Dougherty",
+                "album": "John Digweed Structures Two",
+                "year": 2011,
+                "genre": "Progressive House",
+                "moods": [
+                  "driving",
+                  "focus"
+                ],
+                "energy": "medium",
+                "duration_sec": 466,
+                "play_count": 2,
+                "last_played_days_ago": 59,
+                "artist_play_count": 11,
+                "artist_last_played_days_ago": 17
+              },
+              {
+                "id": "KGLQJT0HEmNFoVup6PxmUD",
+                "title": "Walking On Waves (Original Mix)",
+                "artist": "JJ Grant",
+                "album": "Waves Of Life",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "sunny"
+                ],
+                "energy": "medium",
+                "duration_sec": 597,
+                "bpm": 129.2,
+                "key": "1A",
+                "intro_ms": 0,
+                "pace": 0.115,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 49,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 49
+              },
+              {
+                "id": "K6QKt9Nl40LhFsDVt4aosg",
+                "title": "Everytime (Funkagenda Remix)",
+                "artist": "Lustral",
+                "album": "Progressive Session: July 2008",
+                "year": 2008,
+                "genre": "Progressive House",
+                "moods": [
+                  "romantic",
+                  "reflective"
+                ],
+                "energy": "medium",
+                "duration_sec": 293,
+                "bpm": 129.2,
+                "key": "12B",
+                "intro_ms": 0,
+                "pace": 0.156,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 42,
+                "artist_play_count": 3,
+                "artist_last_played_days_ago": 42
+              },
+              {
+                "id": "W2NVvY2x9yF9hnNJQYRpfE",
+                "title": "Longest Road",
+                "artist": "Morgan Page feat. Lissie",
+                "album": "Progressive Session: July 2008",
+                "year": 2008,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "romantic"
+                ],
+                "energy": "medium",
+                "duration_sec": 352,
+                "bpm": 129.2,
+                "key": "11A",
+                "intro_ms": 4829,
+                "pace": 0.062,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 1
+              },
+              {
+                "id": "qZfwvoymsXw5V72HwN7N9N",
+                "title": "Anything You Want",
+                "artist": "Delta Lady",
+                "album": "Northern Exposure: Expeditions [Disc 2]",
+                "year": 1999,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "romantic"
+                ],
+                "energy": "medium",
+                "duration_sec": 484,
+                "bpm": 129.2,
+                "key": "5A",
+                "intro_ms": 0,
+                "pace": 0.261,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 33,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 33
+              },
+              {
+                "id": "bkyZbTlJqUb1t8NgATE17V",
+                "title": "Cc16",
+                "artist": "Interstate",
+                "album": "Bedrock [Disc 2]",
+                "year": 1999,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 250,
+                "bpm": 107.7,
+                "key": "4B",
+                "intro_ms": 162,
+                "pace": 0.138,
+                "sections": 3,
+                "unaired": true
+              }
+            ]
+          }
+        ],
+        "say": null
+      }
+    },
+    {
+      "t": "2026-10-03T11:46:17.504Z",
+      "role": "track",
+      "kind": "play",
+      "text": "▶ \"Strange (Original Mix)\" by David Podhel",
+      "meta": {
+        "source": "ai",
+        "requestedBy": null
+      }
+    },
+    {
+      "t": "2026-10-03T11:46:18.559Z",
+      "role": "segment",
+      "kind": "station-id",
+      "text": "Quiet little station, one room, one pair of speakers — Equinox Radio with Tom, in the evening.",
+      "meta": {
+        "personaId": "p_66377e",
+        "personaName": "Tom",
+        "airedAt": "2026-10-03T11:46:18.530Z"
+      }
+    },
+    {
+      "t": "2026-10-03T11:51:49.077Z",
+      "role": "event",
+      "kind": "pick",
+      "text": "Pick-cycle anchor: \"Another World (Petar Dundov Remix)\" by Andrologic [id: OVPNuVFhn7dKrtMNrsQn7d] (after \"Strange (Original Mix)\" by David Podhel). This queued track is the intended predecessor for this selection. Pick the track intended to follow that anchor.",
+      "meta": {
+        "promptSuffix": " Listener favourites — the most-liked tracks on this station recently: \"Dhurandhar The Revenge - Aari Aari\" by Shashwat Sachdev, Bombay Rockers, Irshad Kamil, Khan Saab, Reble, Token, Jasmine Sandlas, Sudhir Yaduvanshi & Navtej Singh Rehal (1); \"Satisfy\" by Calvin Harris & Jazzy (1); \"Mysticism (Jamie Stevens Remix)\" by Li-Polymer (1); \"Rubberz\" by Fenix Flexin & Purps On The Beat (1); \"Ascension 2026\" by DJ Equinox (1). Treat these as a strong preference signal when they fit the moment — but keep variety, never loop the same favourites back-to-back. Set \"transition\" by what THIS moment needs, per the TRANSITION EFFECTS guidance — \"washout\"/\"loop\" end your pick, \"sweep\"/\"dissolve\"/\"chop\" resolve a clash, \"blend\" only for an exceptionally locked pair, \"normal\" otherwise. Vary your craft: never the same transition three picks running, and if your last pick used an effect, lean \"normal\" now unless the moment clearly calls again. Your recent transition choices, oldest first: normal, normal, normal, normal — the station strips a third repeat, so vary deliberately."
+      }
+    },
+    {
+      "t": "2026-10-03T11:51:58.980Z",
+      "role": "dj",
+      "kind": "pick",
+      "text": "keeps energy up, harmonically close, unaired remix for variety",
+      "meta": {
+        "trackId": "ma4QTJxkq0f4N9ryuoIgh3",
+        "title": "Held Over (Rise and Fall Remix)",
+        "artist": "Andre Sobota",
+        "steps": 3,
+        "toolCalls": [
+          {
+            "name": "searchLibrary",
+            "args": {
+              "query": "progressive house 2023 2024 Li-Polymer Ewan Rill remix"
+            },
+            "result": [
+              {
+                "id": "dhsZlmbmVJvXxOk3W6IIk2",
+                "title": "Road to Afterparty (Original Mix)",
+                "artist": "Ewan Rill",
+                "album": "Road to Afterparty",
+                "year": 2014,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "festival"
+                ],
+                "energy": "high",
+                "duration_sec": 428,
+                "bpm": 123,
+                "key": "1B",
+                "intro_ms": 208,
+                "pace": 0.119,
+                "sections": 3,
+                "play_count": 8,
+                "last_played_days_ago": 10,
+                "artist_play_count": 260,
+                "artist_last_played_days_ago": 0
+              },
+              {
+                "id": "WIwSab8QAXKG3ZnRKVevuc",
+                "title": "Iuoto (Original Mix)",
+                "artist": "Ewan Rill",
+                "album": "Best of Symmetric 2019",
+                "year": 2020,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "focus"
+                ],
+                "energy": "high",
+                "duration_sec": 474,
+                "bpm": 123,
+                "key": "10A",
+                "intro_ms": 0,
+                "pace": 0.099,
+                "sections": 3,
+                "play_count": 14,
+                "last_played_days_ago": 9,
+                "artist_play_count": 260,
+                "artist_last_played_days_ago": 0
+              },
+              {
+                "id": "BnDJI7pQylHisjQQXzN76g",
+                "title": "Pushing (Agustin Sasson Remix)",
+                "artist": "Ewan Rill",
+                "album": "Pushing",
+                "year": 2020,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 478,
+                "bpm": 123,
+                "key": "10A",
+                "intro_ms": 487,
+                "pace": 0.15,
+                "sections": 3,
+                "play_count": 16,
+                "last_played_days_ago": 7,
+                "artist_play_count": 260,
+                "artist_last_played_days_ago": 0
+              },
+              {
+                "id": "ed1RtNmRzeRnSVFgnT4CM2",
+                "title": "Mellifluous (Tatsama Remix)",
+                "artist": "Li-Polymer",
+                "album": "Visceral 050",
+                "year": 2017,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "reflective"
+                ],
+                "energy": "medium",
+                "duration_sec": 491,
+                "bpm": 123,
+                "key": "12A",
+                "intro_ms": 0,
+                "pace": 0.068,
+                "sections": 3,
+                "play_count": 32,
+                "last_played_days_ago": 3,
+                "artist_play_count": 126,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "EcCBXtorSvYlFoRBJUBlA8",
+                "title": "Progressive Insight 2024",
+                "artist": "DJ Equinox",
+                "album": "Progressive Insight 2024",
+                "year": 2024,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "festival"
+                ],
+                "energy": "high",
+                "duration_sec": 6920,
+                "bpm": 117.5,
+                "key": "7A",
+                "intro_ms": 23,
+                "pace": 0.056,
+                "sections": 3,
+                "play_count": 20,
+                "last_played_days_ago": 7,
+                "artist_play_count": 128,
+                "artist_last_played_days_ago": 4
+              },
+              {
+                "id": "YiT6CowmfCOlvj9lGlI958",
+                "title": "Mellifluous (LoQuai Remix)",
+                "artist": "Li-Polymer",
+                "album": "Mellifluous",
+                "year": 2017,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 490,
+                "bpm": 123,
+                "key": "5B",
+                "intro_ms": 15557,
+                "pace": 0.07,
+                "sections": 3,
+                "play_count": 5,
+                "last_played_days_ago": 7,
+                "artist_play_count": 126,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "o2SGVWRb8I3WOYFgvtTbkZ",
+                "title": "Retrolution (Li-Polymer Remix)",
+                "artist": "J. Khobb",
+                "album": "Retrolution",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "festival"
+                ],
+                "energy": "high",
+                "duration_sec": 425,
+                "bpm": 123,
+                "key": "3A",
+                "intro_ms": 1950,
+                "pace": 0.073,
+                "sections": 3,
+                "play_count": 11,
+                "last_played_days_ago": 2,
+                "artist_play_count": 11,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "rkJzpzC2DeFTjqyNqyUnTc",
+                "title": "Platafroms (Original Mix)",
+                "artist": "Li-Polymer",
+                "album": "Plataforms",
+                "year": 2012,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 552,
+                "bpm": 129.2,
+                "key": "6A",
+                "intro_ms": 116,
+                "pace": 0.151,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 12,
+                "artist_play_count": 126,
+                "artist_last_played_days_ago": 2
+              }
+            ]
+          },
+          {
+            "name": "tracksLikeThis",
+            "args": {
+              "songId": "OVPNuVFhn7dKrtMNrsQn7d"
+            },
+            "result": [
+              {
+                "id": "ma4QTJxkq0f4N9ryuoIgh3",
+                "title": "Held Over (Rise and Fall Remix)",
+                "artist": "Andre Sobota",
+                "album": "Held Over (Particles Edition)",
+                "year": 2019,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 503,
+                "bpm": 123,
+                "key": "3B",
+                "intro_ms": 0,
+                "pace": 0.096,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 12,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 12
+              },
+              {
+                "id": "FOZ8RDn0RdBJTkxQtBUm8T",
+                "title": "Love is Coming Back (BRVNOV Remix)",
+                "artist": "Hernan Cattaneo, Husa & Zeyada, BRVNOV",
+                "album": "Love is Coming Back (BRVNOV Remix)",
+                "year": 2025,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 392,
+                "bpm": 123,
+                "key": "8B",
+                "intro_ms": 0,
+                "pace": 0.157,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "xouJ7MyLsp9ld0obvwO0r9",
+                "title": "Traffic Mind (Samotarev Remix)",
+                "artist": "Adnan Jakubovic",
+                "album": "Traffic Mind",
+                "year": 2017,
+                "genre": "Progressive House",
+                "moods": [
+                  "driving",
+                  "focus"
+                ],
+                "energy": "high",
+                "duration_sec": 436,
+                "unaired": true
+              },
+              {
+                "id": "rulDwrysjwdFQ9GhW8H6fl",
+                "title": "18th Hour (Milos Ilic & Oliver Petkovski Remix)",
+                "artist": "Andre Sobota",
+                "album": "FG Top 10: April 2019",
+                "year": 2019,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 420,
+                "bpm": 123,
+                "key": "7B",
+                "intro_ms": 626,
+                "pace": 0.097,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 57,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 12
+              },
+              {
+                "id": "nV5LpM6VjJJu02guS5nC0Y",
+                "title": "Progressive Insight 2013 Volume 1",
+                "artist": "DJ Equinox",
+                "album": "Progressive Insight 2013",
+                "year": null,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "morning"
+                ],
+                "energy": "medium",
+                "duration_sec": 4844,
+                "bpm": 123,
+                "key": "4B",
+                "intro_ms": 6037,
+                "pace": 0.058,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 31,
+                "artist_play_count": 128,
+                "artist_last_played_days_ago": 4
+              },
+              {
+                "id": "L5CFBvQkOyW1fAY6g3nile",
+                "title": "I Tried  (Original Mix)",
+                "artist": "Agustin Pietrocola",
+                "album": "Collection Of House Styles 34",
+                "year": 2026,
+                "genre": "Progressive House",
+                "moods": [
+                  "driving",
+                  "workout",
+                  "energetic"
+                ],
+                "energy": "high",
+                "duration_sec": 448,
+                "bpm": 123,
+                "key": "4A",
+                "intro_ms": 69,
+                "pace": 0.114,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "q57ghabpZLfTfdhKWHdJjf",
+                "title": "Outliers (Petar Dundov Remix)",
+                "artist": "Darin Epsilon, Cid Inc",
+                "album": "Outliers",
+                "year": 2015,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 494,
+                "bpm": 161.5,
+                "key": "10B",
+                "intro_ms": 27701,
+                "pace": 0.134,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "OEKhZvJVbpbBM6F9IARA8B",
+                "title": "Heat (Stage Van H & Rogier Remix)",
+                "artist": "Stergios",
+                "album": "Heat",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 482,
+                "bpm": 123,
+                "key": "11A",
+                "intro_ms": 0,
+                "pace": 0.1,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 3,
+                "artist_last_played_days_ago": 14
+              }
+            ]
+          }
+        ],
+        "say": "That was Held Over (Rise and Fall Remix) by Andre Sobota, from the 2019 album Held Over (Particles Edition). Still with you on The Equinox Proggy Sessions just after 10pm on a Saturday."
+      }
+    },
+    {
+      "t": "2026-10-03T11:53:40.135Z",
+      "role": "track",
+      "kind": "play",
+      "text": "▶ \"Another World (Petar Dundov Remix)\" by Andrologic",
+      "meta": {
+        "source": "ai",
+        "requestedBy": null
+      }
+    },
+    {
+      "t": "2026-10-03T12:00:42.980Z",
+      "role": "segment",
+      "kind": "hourly-check",
+      "text": "Just gone ten at night.",
+      "meta": {
+        "personaId": "p_66377e",
+        "personaName": "Tom",
+        "airedAt": "2026-10-03T12:00:42.840Z"
+      }
+    },
+    {
+      "t": "2026-10-03T12:01:04.244Z",
+      "role": "event",
+      "kind": "pick",
+      "text": "Pick-cycle anchor: \"Held Over (Rise and Fall Remix)\" by Andre Sobota [id: ma4QTJxkq0f4N9ryuoIgh3] (after \"Another World (Petar Dundov Remix)\" by Andrologic). This queued track is the intended predecessor for this selection. Pick the track intended to follow that anchor.",
+      "meta": {
+        "promptSuffix": " Listener favourites — the most-liked tracks on this station recently: \"Dhurandhar The Revenge - Aari Aari\" by Shashwat Sachdev, Bombay Rockers, Irshad Kamil, Khan Saab, Reble, Token, Jasmine Sandlas, Sudhir Yaduvanshi & Navtej Singh Rehal (1); \"Satisfy\" by Calvin Harris & Jazzy (1); \"Mysticism (Jamie Stevens Remix)\" by Li-Polymer (1); \"Rubberz\" by Fenix Flexin & Purps On The Beat (1); \"Ascension 2026\" by DJ Equinox (1). Treat these as a strong preference signal when they fit the moment — but keep variety, never loop the same favourites back-to-back. Set \"transition\" by what THIS moment needs, per the TRANSITION EFFECTS guidance — \"washout\"/\"loop\" end your pick, \"sweep\"/\"dissolve\"/\"chop\" resolve a clash, \"blend\" only for an exceptionally locked pair, \"normal\" otherwise. Vary your craft: never the same transition three picks running, and if your last pick used an effect, lean \"normal\" now unless the moment clearly calls again. Your recent transition choices, oldest first: normal, normal, normal, normal — the station strips a third repeat, so vary deliberately."
+      }
+    },
+    {
+      "t": "2026-10-03T12:01:10.243Z",
+      "role": "dj",
+      "kind": "pick",
+      "text": "harmonic and tempo match, keeps medium energy, unaired adds variety",
+      "meta": {
+        "trackId": "dTyTOHcoWUFwxsjuiqEooi",
+        "title": "Space Between (Original Mix)",
+        "artist": "GMJ, Matter",
+        "steps": 3,
+        "toolCalls": [
+          {
+            "name": "tracksLikeThis",
+            "args": {
+              "songId": "ma4QTJxkq0f4N9ryuoIgh3"
+            },
+            "result": [
+              {
+                "id": "nV5LpM6VjJJu02guS5nC0Y",
+                "title": "Progressive Insight 2013 Volume 1",
+                "artist": "DJ Equinox",
+                "album": "Progressive Insight 2013",
+                "year": null,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "morning"
+                ],
+                "energy": "medium",
+                "duration_sec": 4844,
+                "bpm": 123,
+                "key": "4B",
+                "intro_ms": 6037,
+                "pace": 0.058,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 31,
+                "artist_play_count": 128,
+                "artist_last_played_days_ago": 4
+              },
+              {
+                "id": "judqkbJmbiLSEufYZio9Bs",
+                "title": "Convergence",
+                "artist": "DJ Equinox",
+                "album": "Convergence",
+                "year": null,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "calm"
+                ],
+                "energy": "medium",
+                "duration_sec": 4452,
+                "bpm": 161.5,
+                "key": "12A",
+                "intro_ms": 4435,
+                "pace": 0.05,
+                "sections": 3,
+                "play_count": 11,
+                "last_played_days_ago": 38,
+                "artist_play_count": 128,
+                "artist_last_played_days_ago": 4
+              },
+              {
+                "id": "OEKhZvJVbpbBM6F9IARA8B",
+                "title": "Heat (Stage Van H & Rogier Remix)",
+                "artist": "Stergios",
+                "album": "Heat",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 482,
+                "bpm": 123,
+                "key": "11A",
+                "intro_ms": 0,
+                "pace": 0.1,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 3,
+                "artist_last_played_days_ago": 14
+              },
+              {
+                "id": "TjSxxCMc4GOx7t9oh0GLfs",
+                "title": "Hold The Line (Original Mix)",
+                "artist": "Chrisstrat",
+                "album": "Collection Of House Styles 34",
+                "year": 2026,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 242,
+                "bpm": 123,
+                "key": "7A",
+                "intro_ms": 1648,
+                "pace": 0.062,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 6
+              },
+              {
+                "id": "qFyS9egNtTYBqyJCuuAjzG",
+                "title": "Reflective Ambitions",
+                "artist": "DJ Equinox",
+                "album": "Reflective Ambitions",
+                "year": null,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "focus"
+                ],
+                "energy": "high",
+                "duration_sec": 4343,
+                "bpm": 123,
+                "key": "1A",
+                "intro_ms": 116,
+                "pace": 0.096,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 49,
+                "artist_play_count": 128,
+                "artist_last_played_days_ago": 4
+              },
+              {
+                "id": "BnDJI7pQylHisjQQXzN76g",
+                "title": "Pushing (Agustin Sasson Remix)",
+                "artist": "Ewan Rill",
+                "album": "Pushing",
+                "year": 2020,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 478,
+                "bpm": 123,
+                "key": "10A",
+                "intro_ms": 487,
+                "pace": 0.15,
+                "sections": 3,
+                "play_count": 16,
+                "last_played_days_ago": 7,
+                "artist_play_count": 260,
+                "artist_last_played_days_ago": 0
+              },
+              {
+                "id": "W8U220cwUu11iNwFPhIAgF",
+                "title": "Clobbering Time (Andrez 4AM Remix)",
+                "artist": "Nicholas Van Orton",
+                "album": "Clobbering Time Remixes - Part 1",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 485,
+                "bpm": 123,
+                "key": "2A",
+                "intro_ms": 2043,
+                "pace": 0.098,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "EALcoF2X8gjj3zkHjx82pE",
+                "title": "Panorama (Original Mix)",
+                "artist": "Marcelo Vasami",
+                "album": "Sudbeats 3",
+                "year": 2015,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "sunny"
+                ],
+                "energy": "medium",
+                "duration_sec": 494,
+                "bpm": 117.5,
+                "key": "6A",
+                "intro_ms": 10634,
+                "pace": 0.137,
+                "sections": 3,
+                "play_count": 3,
+                "last_played_days_ago": 14,
+                "artist_play_count": 5,
+                "artist_last_played_days_ago": 12
+              }
+            ]
+          },
+          {
+            "name": "tracksByEnergy",
+            "args": {
+              "energy": "medium"
+            },
+            "result": [
+              {
+                "id": "bkyZbTlJqUb1t8NgATE17V",
+                "title": "Cc16",
+                "artist": "Interstate",
+                "album": "Bedrock [Disc 2]",
+                "year": 1999,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 250,
+                "bpm": 107.7,
+                "key": "4B",
+                "intro_ms": 162,
+                "pace": 0.138,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "dTyTOHcoWUFwxsjuiqEooi",
+                "title": "Space Between (Original Mix)",
+                "artist": "GMJ, Matter",
+                "album": "Superposition",
+                "year": 2016,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "reflective"
+                ],
+                "energy": "medium",
+                "duration_sec": 531,
+                "bpm": 123,
+                "key": "6A",
+                "intro_ms": 348,
+                "pace": 0.11,
+                "sections": 3,
+                "play_count": 9,
+                "last_played_days_ago": 14,
+                "artist_play_count": 12,
+                "artist_last_played_days_ago": 3
+              },
+              {
+                "id": "esj6dpV7yLCcR3TUU0ASRb",
+                "title": "Sundown",
+                "artist": "Max Payne",
+                "album": "Sundown",
+                "year": null,
+                "genre": "Progressive House",
+                "moods": [
+                  "evening",
+                  "reflective"
+                ],
+                "energy": "medium",
+                "duration_sec": 7340,
+                "bpm": 123,
+                "key": "6B",
+                "intro_ms": 0,
+                "pace": 0.14,
+                "sections": 3,
+                "play_count": 3,
+                "last_played_days_ago": 15,
+                "artist_play_count": 3,
+                "artist_last_played_days_ago": 15
+              },
+              {
+                "id": "LYhu1eJiH3PfEg004LWxB0",
+                "title": "Run From the Shadow (Original Mix)",
+                "artist": "Simos Tagias",
+                "album": "Tefra",
+                "year": 2017,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 491,
+                "bpm": 123,
+                "key": "4A",
+                "intro_ms": 0,
+                "pace": 0.165,
+                "sections": 3,
+                "play_count": 4,
+                "last_played_days_ago": 16,
+                "artist_play_count": 4,
+                "artist_last_played_days_ago": 16
+              },
+              {
+                "id": "MjF7NOdlGAmhfhkfZnjzNS",
+                "title": "These are the beats (third movement mix)",
+                "artist": "Little Green Men",
+                "album": "Forensicscience",
+                "year": 2004,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 322,
+                "bpm": 129.2,
+                "key": "11A",
+                "intro_ms": 23,
+                "pace": 0.157,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 45
+              },
+              {
+                "id": "XTw7SYB25HME7Ojbx8CQgY",
+                "title": "Flying",
+                "artist": "Slacker",
+                "album": "Bedrock [Disc 2]",
+                "year": 1999,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 386,
+                "bpm": 136,
+                "key": "5B",
+                "intro_ms": 0,
+                "pace": 0.162,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "0GJjN5unmie91pdleHY3t4",
+                "title": "To Be In Love",
+                "artist": "Masters At Work Feat. India",
+                "album": "Cream Classics [Disc 1]",
+                "year": 1997,
+                "genre": "Progressive House",
+                "moods": [
+                  "romantic",
+                  "reflective",
+                  "calm"
+                ],
+                "energy": "medium",
+                "duration_sec": 326,
+                "bpm": 123,
+                "key": "3A",
+                "intro_ms": 23,
+                "pace": 0.076,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 43,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 43
+              },
+              {
+                "id": "jS6lJSJYC4J9e50MnIcLQh",
+                "title": "Green_Interval_035",
+                "artist": "Erich_Von_Kollar",
+                "album": "Green_Interval_035",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "calm"
+                ],
+                "energy": "medium",
+                "duration_sec": 3402,
+                "bpm": 63,
+                "key": "7A",
+                "intro_ms": 603,
+                "pace": 0.14,
+                "sections": 3,
+                "unaired": true
+              }
+            ]
+          }
+        ],
+        "say": null
+      }
+    },
+    {
+      "t": "2026-10-03T12:03:01.266Z",
+      "role": "track",
+      "kind": "play",
+      "text": "▶ \"Held Over (Rise and Fall Remix)\" by Andre Sobota",
+      "meta": {
+        "source": "ai",
+        "requestedBy": null
+      }
+    },
+    {
+      "t": "2026-10-03T12:03:02.680Z",
+      "role": "segment",
+      "kind": "link",
+      "text": "That was Held Over (Rise and Fall Remix) by Andre Sobota, from the 2019 album Held Over (Particles Edition). Still with you on The Equinox Proggy Sessions just after 10pm on a Saturday.",
+      "meta": {
+        "personaId": "p_66377e",
+        "personaName": "Tom",
+        "airedAt": "2026-10-03T12:03:02.430Z"
+      }
+    },
+    {
+      "t": "2026-10-03T12:09:25.353Z",
+      "role": "event",
+      "kind": "pick",
+      "text": "Pick-cycle anchor: \"Space Between (Original Mix)\" by GMJ, Matter [id: dTyTOHcoWUFwxsjuiqEooi] (after \"Held Over (Rise and Fall Remix)\" by Andre Sobota). This queued track is the intended predecessor for this selection. Pick the track intended to follow that anchor.",
+      "meta": {
+        "promptSuffix": " Listener favourites — the most-liked tracks on this station recently: \"Dhurandhar The Revenge - Aari Aari\" by Shashwat Sachdev, Bombay Rockers, Irshad Kamil, Khan Saab, Reble, Token, Jasmine Sandlas, Sudhir Yaduvanshi & Navtej Singh Rehal (1); \"Satisfy\" by Calvin Harris & Jazzy (1); \"Mysticism (Jamie Stevens Remix)\" by Li-Polymer (1); \"Rubberz\" by Fenix Flexin & Purps On The Beat (1); \"Ascension 2026\" by DJ Equinox (1). Treat these as a strong preference signal when they fit the moment — but keep variety, never loop the same favourites back-to-back. Set \"transition\" by what THIS moment needs, per the TRANSITION EFFECTS guidance — \"washout\"/\"loop\" end your pick, \"sweep\"/\"dissolve\"/\"chop\" resolve a clash, \"blend\" only for an exceptionally locked pair, \"normal\" otherwise. Vary your craft: never the same transition three picks running, and if your last pick used an effect, lean \"normal\" now unless the moment clearly calls again. Your recent transition choices, oldest first: normal, normal, normal, normal — the station strips a third repeat, so vary deliberately."
+      }
+    },
+    {
+      "t": "2026-10-03T12:09:44.480Z",
+      "role": "dj",
+      "kind": "pick",
+      "text": "steps energy up with recent Matter remix unaired, fresh texture vs anchor",
+      "meta": {
+        "trackId": "998HMrvN41kqDzzSEHSFNu",
+        "title": "Substance (Matter Remix)",
+        "artist": "Napalm, d-phrag",
+        "steps": 4,
+        "toolCalls": [
+          {
+            "name": "tracksByEnergy",
+            "args": {
+              "energy": "medium"
+            },
+            "result": [
+              {
+                "id": "nRMAU5bG2XTwZPmPAYb2QW",
+                "title": "Life Isn't Easy",
+                "artist": "Plastic Boy",
+                "album": "GU Prototype 1 Seb Fontaine [Disc 2]",
+                "year": 1999,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 264,
+                "bpm": 92.3,
+                "key": "8A",
+                "intro_ms": 0,
+                "pace": 0.153,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "XTw7SYB25HME7Ojbx8CQgY",
+                "title": "Flying",
+                "artist": "Slacker",
+                "album": "Bedrock [Disc 2]",
+                "year": 1999,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 386,
+                "bpm": 136,
+                "key": "5B",
+                "intro_ms": 0,
+                "pace": 0.162,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "Tc6ctpwI0FV3aoJqVoWNTZ",
+                "title": "Pure Frictions Groove",
+                "artist": "Pure",
+                "album": "Northern Exposure: Expeditions [Disc 2]",
+                "year": 1999,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "focus"
+                ],
+                "energy": "medium",
+                "duration_sec": 264,
+                "bpm": 129.2,
+                "key": "1A",
+                "intro_ms": 0,
+                "pace": 0.179,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 58,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 58
+              },
+              {
+                "id": "gsGMvRWT2M6ySmP0GMnhqm",
+                "title": "Real Time",
+                "artist": "Dominica",
+                "album": "Global Underground 013: Ibiza [Disc 1]",
+                "year": 2000,
+                "genre": "Progressive House",
+                "moods": [
+                  "driving",
+                  "focus"
+                ],
+                "energy": "medium",
+                "duration_sec": 265,
+                "bpm": 129.2,
+                "key": "4A",
+                "intro_ms": 0,
+                "pace": 0.179,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 43,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 43
+              },
+              {
+                "id": "FzwRuTDpl5Ql1eapAPP8A5",
+                "title": "Global Underground.Nubreed 06",
+                "artist": "Satoshi Tomiie",
+                "album": "Global Underground. Nubreed 06",
+                "year": null,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 3964,
+                "bpm": 129.2,
+                "key": "3A",
+                "intro_ms": 46,
+                "pace": 0.104,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "jT80nH2wUWNTOb7jetxTqU",
+                "title": "Days Go By (Full vocal Mix)",
+                "artist": "Dirty Vegas",
+                "album": "Cream Anthems 2002 [Disc 2]",
+                "year": 2001,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "romantic"
+                ],
+                "energy": "medium",
+                "duration_sec": 269,
+                "bpm": 129.2,
+                "key": "8A",
+                "intro_ms": 0,
+                "pace": 0.166,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "rw8zVfZvm8Cp3fmR3kf5FN",
+                "title": "Tatouage Bleu (Avec Chet)",
+                "artist": "Ben Onono",
+                "album": "Café Del Mar, Vol. 8",
+                "year": 2001,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "romantic"
+                ],
+                "energy": "medium",
+                "duration_sec": 240,
+                "bpm": 92.3,
+                "key": "4A",
+                "intro_ms": 696,
+                "pace": 0.099,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "2PxvjI83tREBlPHDDHBUqh",
+                "title": "Hide U (John Creamer & Stephane K radio edit)",
+                "artist": "Pete Tong",
+                "album": "Cream Anthems 2002 [Disc 2]",
+                "year": 2001,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "calm"
+                ],
+                "energy": "medium",
+                "duration_sec": 244,
+                "bpm": 136,
+                "key": "12A",
+                "intro_ms": 0,
+                "pace": 0.161,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 34,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 34
+              }
+            ]
+          },
+          {
+            "name": "searchLibrary",
+            "args": {
+              "query": "Li-Polymer Mysticism Jamie Stevens Remix"
+            },
+            "result": [
+              {
+                "id": "rkJzpzC2DeFTjqyNqyUnTc",
+                "title": "Platafroms (Original Mix)",
+                "artist": "Li-Polymer",
+                "album": "Plataforms",
+                "year": 2012,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 552,
+                "bpm": 129.2,
+                "key": "6A",
+                "intro_ms": 116,
+                "pace": 0.151,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 12,
+                "artist_play_count": 126,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "dVgaEgh7kkxh6b4nHZrJcD",
+                "title": "Sense of Imperfect Beings (Original Mix)",
+                "artist": "Li-Polymer",
+                "album": "Sense of Imperfect Beings",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "reflective"
+                ],
+                "energy": "medium",
+                "duration_sec": 476,
+                "bpm": 123,
+                "key": "1A",
+                "intro_ms": 232,
+                "pace": 0.07,
+                "sections": 3,
+                "play_count": 24,
+                "last_played_days_ago": 2,
+                "artist_play_count": 126,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "ed1RtNmRzeRnSVFgnT4CM2",
+                "title": "Mellifluous (Tatsama Remix)",
+                "artist": "Li-Polymer",
+                "album": "Visceral 050",
+                "year": 2017,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "reflective"
+                ],
+                "energy": "medium",
+                "duration_sec": 491,
+                "bpm": 123,
+                "key": "12A",
+                "intro_ms": 0,
+                "pace": 0.068,
+                "sections": 3,
+                "play_count": 32,
+                "last_played_days_ago": 3,
+                "artist_play_count": 126,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "dSqqf5CqCV4CuwjdkWvqvi",
+                "title": "Escape (Li-Polymer remix)",
+                "artist": "Beat Factory",
+                "album": "Escape",
+                "year": 2012,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout",
+                  "festival"
+                ],
+                "energy": "high",
+                "duration_sec": 449,
+                "bpm": 123,
+                "key": "11A",
+                "intro_ms": 0,
+                "pace": 0.158,
+                "sections": 3,
+                "play_count": 7,
+                "last_played_days_ago": 4,
+                "artist_play_count": 7,
+                "artist_last_played_days_ago": 4
+              }
+            ]
+          },
+          {
+            "name": "tracksLikeThis",
+            "args": {
+              "songId": "dTyTOHcoWUFwxsjuiqEooi"
+            },
+            "result": [
+              {
+                "id": "nV5LpM6VjJJu02guS5nC0Y",
+                "title": "Progressive Insight 2013 Volume 1",
+                "artist": "DJ Equinox",
+                "album": "Progressive Insight 2013",
+                "year": null,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "morning"
+                ],
+                "energy": "medium",
+                "duration_sec": 4844,
+                "bpm": 123,
+                "key": "4B",
+                "intro_ms": 6037,
+                "pace": 0.058,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 31,
+                "artist_play_count": 128,
+                "artist_last_played_days_ago": 4
+              },
+              {
+                "id": "n7OnGsPUEsKNCyERArQz4n",
+                "title": "Common Place (David Granha Remix)",
+                "artist": "Andre Sobota",
+                "album": "Common Place",
+                "year": 2014,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "energetic"
+                ],
+                "energy": "high",
+                "duration_sec": 439,
+                "bpm": 123,
+                "key": "12A",
+                "intro_ms": 0,
+                "pace": 0.101,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 3,
+                "artist_last_played_days_ago": 0
+              },
+              {
+                "id": "998HMrvN41kqDzzSEHSFNu",
+                "title": "Substance (Matter Remix)",
+                "artist": "Napalm, d-phrag",
+                "album": "Substance",
+                "year": 2014,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 517,
+                "bpm": 123,
+                "key": "1A",
+                "intro_ms": 92,
+                "pace": 0.099,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 3,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "nERHJLmydI97Hc9l6OhtuJ",
+                "title": "Mercury - Original Mix",
+                "artist": "Matteo Marini",
+                "album": "Mercury",
+                "year": 2009,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 508,
+                "bpm": 129.2,
+                "key": "4A",
+                "intro_ms": 650,
+                "pace": 0.071,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 5,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 5
+              },
+              {
+                "id": "b8Z5BTuzBbo7yhOvmatxIx",
+                "title": "Lamur (AM Mix)",
+                "artist": "Guy J",
+                "album": "John Digweed Structures Two",
+                "year": 2011,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "focus"
+                ],
+                "energy": "medium",
+                "duration_sec": 413,
+                "bpm": 83.4,
+                "key": "7A",
+                "intro_ms": 1184,
+                "pace": 0.059,
+                "sections": 3,
+                "play_count": 3,
+                "last_played_days_ago": 46,
+                "artist_play_count": 15,
+                "artist_last_played_days_ago": 1
+              },
+              {
+                "id": "JuJjqknuK7aVrub4jKO8G5",
+                "title": "Progressive Insight 2016",
+                "artist": "DJ Equinox",
+                "album": "Progressive Insight ",
+                "year": 2016,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "calm"
+                ],
+                "energy": "medium",
+                "duration_sec": 6024,
+                "bpm": 123,
+                "key": "6A",
+                "intro_ms": 1369,
+                "pace": 0.038,
+                "sections": 3,
+                "play_count": 8,
+                "last_played_days_ago": 4,
+                "artist_play_count": 128,
+                "artist_last_played_days_ago": 4
+              },
+              {
+                "id": "unJgGb5Nq0TUXRKHTHqNhk",
+                "title": "Progressive Insight 2013 Volume 2",
+                "artist": "DJ Equinox",
+                "album": "Progressive Insight 2013",
+                "year": null,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "morning"
+                ],
+                "energy": "medium",
+                "duration_sec": 6758,
+                "play_count": 5,
+                "last_played_days_ago": 8,
+                "artist_play_count": 128,
+                "artist_last_played_days_ago": 4
+              },
+              {
+                "id": "AZOK3si6Xqes8E3oxV1ZOV",
+                "title": "Samsara (Original Mix)",
+                "artist": "Stas Drive",
+                "album": "Stereo Paradise",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "spiritual",
+                  "reflective"
+                ],
+                "energy": "medium",
+                "duration_sec": 513,
+                "bpm": 123,
+                "key": "1A",
+                "intro_ms": 0,
+                "pace": 0.115,
+                "sections": 3,
+                "play_count": 4,
+                "last_played_days_ago": 4,
+                "artist_play_count": 8,
+                "artist_last_played_days_ago": 4
+              }
+            ]
+          }
+        ],
+        "say": "Now playing Substance (Matter Remix) by Napalm and d-phrag, from the 2014 album Substance. Sitting in The Equinox Proggy Sessions just after 10pm on a Saturday — I’m Tom."
+      }
+    },
+    {
+      "t": "2026-10-03T12:11:17.990Z",
+      "role": "track",
+      "kind": "play",
+      "text": "▶ \"Space Between (Original Mix)\" by GMJ, Matter",
+      "meta": {
+        "source": "ai",
+        "requestedBy": null
+      }
+    },
+    {
+      "t": "2026-10-03T12:18:09.077Z",
+      "role": "event",
+      "kind": "pick",
+      "text": "Pick-cycle anchor: \"Substance (Matter Remix)\" by Napalm, d-phrag [id: 998HMrvN41kqDzzSEHSFNu] (after \"Space Between (Original Mix)\" by GMJ, Matter). This queued track is the intended predecessor for this selection. Pick the track intended to follow that anchor.",
+      "meta": {
+        "promptSuffix": " Listener favourites — the most-liked tracks on this station recently: \"Dhurandhar The Revenge - Aari Aari\" by Shashwat Sachdev, Bombay Rockers, Irshad Kamil, Khan Saab, Reble, Token, Jasmine Sandlas, Sudhir Yaduvanshi & Navtej Singh Rehal (1); \"Satisfy\" by Calvin Harris & Jazzy (1); \"Mysticism (Jamie Stevens Remix)\" by Li-Polymer (1); \"Rubberz\" by Fenix Flexin & Purps On The Beat (1); \"Ascension 2026\" by DJ Equinox (1). Treat these as a strong preference signal when they fit the moment — but keep variety, never loop the same favourites back-to-back. Set \"transition\" by what THIS moment needs, per the TRANSITION EFFECTS guidance — \"washout\"/\"loop\" end your pick, \"sweep\"/\"dissolve\"/\"chop\" resolve a clash, \"blend\" only for an exceptionally locked pair, \"normal\" otherwise. Vary your craft: never the same transition three picks running, and if your last pick used an effect, lean \"normal\" now unless the moment clearly calls again. Your recent transition choices, oldest first: normal, normal, normal, normal — the station strips a third repeat, so vary deliberately."
+      }
+    },
+    {
+      "t": "2026-10-03T12:18:27.758Z",
+      "role": "dj",
+      "kind": "pick",
+      "text": "slightly lower energy, Li-Polymer is every fourth pick and fresh texture vs anchor",
+      "meta": {
+        "trackId": "ibSy34K6Cwxkf9LtG6GGSE",
+        "title": "Mysticism (Jamie Stevens Remix)",
+        "artist": "Li-Polymer",
+        "steps": 4,
+        "toolCalls": [
+          {
+            "name": "tracksLikeThis",
+            "args": {
+              "songId": "998HMrvN41kqDzzSEHSFNu"
+            },
+            "result": [
+              {
+                "id": "mabh2d9RmFIFU4QM4MvEEB",
+                "title": "Magic Dust",
+                "artist": "Natious",
+                "album": "Global Underground 022: Melbourne [Disc 2]",
+                "year": 2002,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "festival"
+                ],
+                "energy": "high",
+                "duration_sec": 332,
+                "bpm": 129.2,
+                "key": "10B",
+                "intro_ms": 0,
+                "pace": 0.131,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "mH1MUk8q7nM8jJ5IQjDo0f",
+                "title": "Qwerty Inbox (Napalm & D-Phrag Remix)",
+                "artist": "Platunoff",
+                "album": "Qwerty Inbox",
+                "year": 2014,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "focus"
+                ],
+                "energy": "high",
+                "duration_sec": 363,
+                "bpm": 123,
+                "key": "7A",
+                "intro_ms": 185,
+                "pace": 0.07,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "cT5sNGE9VJdEZ8BVPNZzWq",
+                "title": "Everytime (Funkagenda remix)",
+                "artist": "Lustral",
+                "album": "Progressive Session: July 2008",
+                "year": 2008,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 293,
+                "bpm": 129.2,
+                "key": "12B",
+                "intro_ms": 0,
+                "pace": 0.156,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 42,
+                "artist_play_count": 3,
+                "artist_last_played_days_ago": 42
+              },
+              {
+                "id": "QviTvR9NFLFouXaww4Ybni",
+                "title": "Colorshock (Paul Hazendonk's Manual Remix)",
+                "artist": "Mitrinique, Madloch",
+                "album": "A 40 Track Compilation : Edinburgh",
+                "year": 2016,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 480,
+                "bpm": 123,
+                "key": "4A",
+                "intro_ms": 0,
+                "pace": 0.142,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 67,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 67
+              },
+              {
+                "id": "vUmdPTGG025rAKY4dwyNkh",
+                "title": "Zama Zamas (Dmitry Molosh Remix)",
+                "artist": "Martin Kremser",
+                "album": "KDB's HotSpot",
+                "year": 2017,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 507,
+                "unaired": true
+              },
+              {
+                "id": "DYfGg6Tuctt94Vh7QK3x58",
+                "title": "Aflon - Original Mix",
+                "artist": "Pryda",
+                "album": "Waves",
+                "year": 2009,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 491,
+                "bpm": 123,
+                "key": "6A",
+                "intro_ms": 46,
+                "pace": 0.094,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "coDJwL0AvXJ403gyvdV2wq",
+                "title": "Osmosis (Luke Porter Remix)",
+                "artist": "Funkstate",
+                "album": "Osmosis",
+                "year": 2014,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 448,
+                "bpm": 123,
+                "key": "1A",
+                "intro_ms": 0,
+                "pace": 0.119,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "tkP9n295TYdpPwjpR2EYQs",
+                "title": "Morning Sub (Dyo Atoma Remix)",
+                "artist": "Stergios",
+                "album": "Morning Sub",
+                "year": 2017,
+                "genre": "Progressive House",
+                "moods": [
+                  "sunny",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 528,
+                "bpm": 117.5,
+                "key": "6A",
+                "intro_ms": 0,
+                "pace": 0.135,
+                "sections": 3,
+                "play_count": 3,
+                "last_played_days_ago": 14,
+                "artist_play_count": 3,
+                "artist_last_played_days_ago": 14
+              }
+            ]
+          },
+          {
+            "name": "tracksByEnergy",
+            "args": {
+              "energy": "high"
+            },
+            "result": [
+              {
+                "id": "xB34MMSNf4fFySPQ4bWUk5",
+                "title": "CoulombMuzik_Pt2_Mar07",
+                "artist": "DJ Sasha Le Monnier ",
+                "album": "di.fm radio Mar07",
+                "year": 2007,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 3505,
+                "unaired": true,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 4
+              },
+              {
+                "id": "jgKaC3ZZcqgjozUL7pA8xQ",
+                "title": "When Love Takes Over (feat. Kelly Rowland)",
+                "artist": "David Guetta",
+                "album": "When Love Takes Over (feat. Kelly Rowland)",
+                "year": 2009,
+                "genre": "Progressive House",
+                "moods": [
+                  "romantic",
+                  "celebratory",
+                  "energetic"
+                ],
+                "energy": "high",
+                "duration_sec": 189,
+                "bpm": 129.2,
+                "key": "2B",
+                "intro_ms": 69,
+                "pace": 0.085,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "MHknBVbBSOvzXJYdvETfnq",
+                "title": "Come Back To Mar Del Plata - Schodt Remix",
+                "artist": "Cassino & Laben",
+                "album": "Santos Dumont",
+                "year": 2009,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 294,
+                "bpm": 129.2,
+                "key": "4B",
+                "intro_ms": 0,
+                "pace": 0.074,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "9ohrP1RZx0VqcOip1lD6XJ",
+                "title": "Always",
+                "artist": "Cream Sound",
+                "album": "Progressive Session: July 2008",
+                "year": 2008,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 489,
+                "bpm": 129.2,
+                "key": "6A",
+                "intro_ms": 5247,
+                "pace": 0.096,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 57,
+                "artist_play_count": 10,
+                "artist_last_played_days_ago": 10
+              },
+              {
+                "id": "V2SOVfBKOH3s4CmnBsnE2w",
+                "title": "10 Targets (Original Mix)",
+                "artist": "Ewan Rill",
+                "album": "10 Targets",
+                "year": 2016,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 388,
+                "bpm": 123,
+                "key": "2B",
+                "intro_ms": 0,
+                "pace": 0.101,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 46,
+                "artist_play_count": 260,
+                "artist_last_played_days_ago": 0
+              },
+              {
+                "id": "c8JkUcksAxPBaoht0t7ICf",
+                "title": "In Your Face - Original Mix",
+                "artist": "Thomas Gold",
+                "album": "In Your Face",
+                "year": 2009,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 439,
+                "bpm": 63,
+                "key": "9B",
+                "intro_ms": 696,
+                "pace": 0.081,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "yNOXgIU3q05MlVBkpMKBea",
+                "title": "Hydrology - Original Mix",
+                "artist": "Glenn Morrison",
+                "album": "Hydrology",
+                "year": null,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 645,
+                "unaired": true,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 43
+              },
+              {
+                "id": "KjW1nDdHG5ng3OsMMqW1kP",
+                "title": "SMPG (Original Mix)",
+                "artist": "Dmitry Molosh",
+                "album": "Moonlit Night EP",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 507,
+                "bpm": 123,
+                "key": "11A",
+                "intro_ms": 0,
+                "pace": 0.132,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 25,
+                "artist_last_played_days_ago": 1
+              }
+            ]
+          },
+          {
+            "name": "tracksByMood",
+            "args": {
+              "mood": "driving",
+              "energy": "high"
+            },
+            "result": [
+              {
+                "id": "XPE2KlnFEOOCwqkP4jCvVe",
+                "title": "Harmful (John Cosani Remix)",
+                "artist": "Darkployers, Tioan",
+                "album": "Testament (Remixed)",
+                "year": 2015,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 546,
+                "bpm": 123,
+                "key": "5B",
+                "intro_ms": 557,
+                "pace": 0.053,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "ZPhOv7jmzJ7ieYqYgN68WY",
+                "title": "Smile When You Kill Me - Original Mix",
+                "artist": "Jerome Isma-Ae",
+                "album": "Smile When You Kill Me",
+                "year": 2009,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 558,
+                "bpm": 129.2,
+                "key": "11A",
+                "intro_ms": 23,
+                "pace": 0.129,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "yLh0XwmRPU3MvfLKuudTaN",
+                "title": "Underworld (Original Mix)",
+                "artist": "Gabo Martin, Ignacio Berardi",
+                "album": "Underworld",
+                "year": 2026,
+                "genre": "Progressive House",
+                "moods": [
+                  "driving",
+                  "energetic"
+                ],
+                "energy": "high",
+                "duration_sec": 394,
+                "unaired": true,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 14
+              },
+              {
+                "id": "qhkEOQ82WET3wseErffJv7",
+                "title": "A Final Hit",
+                "artist": "Leftfield",
+                "album": "The Best Ever Chillout Mix [Disc 2]",
+                "year": 1996,
+                "genre": "Progressive House",
+                "moods": [
+                  "driving",
+                  "energetic"
+                ],
+                "energy": "high",
+                "duration_sec": 195,
+                "bpm": 129.2,
+                "key": "7A",
+                "intro_ms": 27329,
+                "pace": 0.179,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 29,
+                "artist_last_played_days_ago": 34
+              },
+              {
+                "id": "m1wqHFmfHunzJSVl3dU9RV",
+                "title": "Pob - Waah! (Seismix)",
+                "artist": "Sasha and John Digweed",
+                "album": "Communicate [Disc 2]",
+                "year": 2000,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 435,
+                "bpm": 129.2,
+                "key": "8A",
+                "intro_ms": 23,
+                "pace": 0.123,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 43,
+                "artist_play_count": 7,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "HEPwbl8aWfEGIbdc7Y1mgI",
+                "title": "The Other Side (Original Mix)",
+                "artist": "Lucho Bragagnolo",
+                "album": "Fragmentation",
+                "year": 2025,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 424,
+                "bpm": 123,
+                "key": "1A",
+                "intro_ms": 0,
+                "pace": 0.144,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "HCFSfeZPVxwnALpRkootnh",
+                "title": "Cause You're Mine (Extended Mix)",
+                "artist": "BLR & Amber Revival",
+                "album": "Collection Of House Styles 34",
+                "year": 2026,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 319,
+                "bpm": 129.2,
+                "key": "6A",
+                "intro_ms": 0,
+                "pace": 0.089,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "HeLrxiGyc7AVjJ4s25Dw2w",
+                "title": "37 Shapes (Original Mix)",
+                "artist": "Daniel Testas",
+                "album": "Radiance EP",
+                "year": 2018,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 460,
+                "bpm": 123,
+                "key": "7B",
+                "intro_ms": 301,
+                "pace": 0.078,
+                "sections": 3,
+                "unaired": true
+              }
+            ]
+          },
+          {
+            "name": "searchLibrary",
+            "args": {
+              "query": "Mysticism (Jamie Stevens Remix) Li-Polymer"
+            },
+            "result": [
+              {
+                "id": "OIMAKpLYgIuAwwwNDBwE6K",
+                "title": "Loverground (Reflection Soul Remix)",
+                "artist": "Li-Polymer",
+                "album": "The Best of Green House 2013",
+                "year": 2015,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "festival"
+                ],
+                "energy": "high",
+                "duration_sec": 448,
+                "bpm": 123,
+                "key": "6A",
+                "intro_ms": 0,
+                "pace": 0.129,
+                "sections": 3,
+                "play_count": 8,
+                "last_played_days_ago": 2,
+                "artist_play_count": 126,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "o2SGVWRb8I3WOYFgvtTbkZ",
+                "title": "Retrolution (Li-Polymer Remix)",
+                "artist": "J. Khobb",
+                "album": "Retrolution",
+                "year": 2013,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "festival"
+                ],
+                "energy": "high",
+                "duration_sec": 425,
+                "bpm": 123,
+                "key": "3A",
+                "intro_ms": 1950,
+                "pace": 0.073,
+                "sections": 3,
+                "play_count": 11,
+                "last_played_days_ago": 2,
+                "artist_play_count": 11,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "dSqqf5CqCV4CuwjdkWvqvi",
+                "title": "Escape (Li-Polymer remix)",
+                "artist": "Beat Factory",
+                "album": "Escape",
+                "year": 2012,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout",
+                  "festival"
+                ],
+                "energy": "high",
+                "duration_sec": 449,
+                "bpm": 123,
+                "key": "11A",
+                "intro_ms": 0,
+                "pace": 0.158,
+                "sections": 3,
+                "play_count": 7,
+                "last_played_days_ago": 4,
+                "artist_play_count": 7,
+                "artist_last_played_days_ago": 4
+              },
+              {
+                "id": "ibSy34K6Cwxkf9LtG6GGSE",
+                "title": "Mysticism (Jamie Stevens Remix)",
+                "artist": "Li-Polymer",
+                "album": "Mysticism",
+                "year": 2017,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "focus"
+                ],
+                "energy": "medium",
+                "duration_sec": 442,
+                "bpm": 123,
+                "key": "9A",
+                "intro_ms": 0,
+                "pace": 0.108,
+                "sections": 3,
+                "play_count": 27,
+                "last_played_days_ago": 2,
+                "artist_play_count": 126,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "PhkHM7NeDSq4dXYEew5XMi",
+                "title": "Full Moon (Original Mix)",
+                "artist": "Li-Polymer",
+                "album": "Full Moon",
+                "year": 2026,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 397,
+                "bpm": 123,
+                "key": "3A",
+                "intro_ms": 0,
+                "pace": 0.126,
+                "sections": 3,
+                "play_count": 28,
+                "last_played_days_ago": 6,
+                "artist_play_count": 126,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "A1qsM1dPnwPfA93v8TQsov",
+                "title": "After The Love Processes (Li-Polymer Remix) (Li-Polymer Remix)",
+                "artist": "Magnetic Brothers",
+                "album": "After The Love Processes",
+                "year": 2012,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "workout"
+                ],
+                "energy": "high",
+                "duration_sec": 481,
+                "bpm": 123,
+                "key": "11B",
+                "intro_ms": 0,
+                "pace": 0.11,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 4,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 4
+              }
+            ]
+          }
+        ],
+        "say": null
+      }
+    },
+    {
+      "t": "2026-10-03T12:20:03.823Z",
+      "role": "track",
+      "kind": "play",
+      "text": "▶ \"Substance (Matter Remix)\" by Napalm, d-phrag",
+      "meta": {
+        "source": "ai",
+        "requestedBy": null
+      }
+    },
+    {
+      "t": "2026-10-03T12:20:05.260Z",
+      "role": "segment",
+      "kind": "link",
+      "text": "Now playing Substance (Matter Remix) by Napalm and d-phrag, from the 2014 album Substance. Sitting in The Equinox Proggy Sessions just after 10pm on a Saturday — I’m Tom.",
+      "meta": {
+        "personaId": "p_66377e",
+        "personaName": "Tom",
+        "airedAt": "2026-10-03T12:20:04.980Z"
+      }
+    },
+    {
+      "t": "2026-10-03T12:26:41.770Z",
+      "role": "event",
+      "kind": "pick",
+      "text": "Pick-cycle anchor: \"Mysticism (Jamie Stevens Remix)\" by Li-Polymer [id: ibSy34K6Cwxkf9LtG6GGSE] (after \"Substance (Matter Remix)\" by Napalm, d-phrag). This queued track is the intended predecessor for this selection. Pick the track intended to follow that anchor.",
+      "meta": {
+        "promptSuffix": " Listener favourites — the most-liked tracks on this station recently: \"Dhurandhar The Revenge - Aari Aari\" by Shashwat Sachdev, Bombay Rockers, Irshad Kamil, Khan Saab, Reble, Token, Jasmine Sandlas, Sudhir Yaduvanshi & Navtej Singh Rehal (1); \"Satisfy\" by Calvin Harris & Jazzy (1); \"Mysticism (Jamie Stevens Remix)\" by Li-Polymer (1); \"Rubberz\" by Fenix Flexin & Purps On The Beat (1); \"Ascension 2026\" by DJ Equinox (1). Treat these as a strong preference signal when they fit the moment — but keep variety, never loop the same favourites back-to-back. Set \"transition\" by what THIS moment needs, per the TRANSITION EFFECTS guidance — \"washout\"/\"loop\" end your pick, \"sweep\"/\"dissolve\"/\"chop\" resolve a clash, \"blend\" only for an exceptionally locked pair, \"normal\" otherwise. Vary your craft: never the same transition three picks running, and if your last pick used an effect, lean \"normal\" now unless the moment clearly calls again. Your recent transition choices, oldest first: normal, normal, normal, sweep — the station strips a third repeat, so vary deliberately. You're mid-run — keep the energy moving in the same direction (a touch mellower)."
+      }
+    },
+    {
+      "t": "2026-10-03T12:26:46.236Z",
+      "role": "dj",
+      "kind": "pick",
+      "text": "unaired medium-energy progression, mellow texture after Li-Polymer",
+      "meta": {
+        "trackId": "wqp0GSgMChmdpZhvIml26I",
+        "title": "Seaside Atmosphere",
+        "artist": "Stef, Pako and Frederick",
+        "steps": 2,
+        "toolCalls": [
+          {
+            "name": "tracksByEnergy",
+            "args": {
+              "energy": "medium"
+            },
+            "result": [
+              {
+                "id": "2PxvjI83tREBlPHDDHBUqh",
+                "title": "Hide U (John Creamer & Stephane K radio edit)",
+                "artist": "Pete Tong",
+                "album": "Cream Anthems 2002 [Disc 2]",
+                "year": 2001,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "calm"
+                ],
+                "energy": "medium",
+                "duration_sec": 244,
+                "bpm": 136,
+                "key": "12A",
+                "intro_ms": 0,
+                "pace": 0.161,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 34,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 34
+              },
+              {
+                "id": "c6A7nyDg0Lo1pTzuUsvWEz",
+                "title": "Summer Night",
+                "artist": "John Jonhson Meets Saints and Sinners",
+                "album": "GU Prototype 1 Seb Fontaine [Disc 1]",
+                "year": 1999,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "evening",
+                  "romantic"
+                ],
+                "energy": "medium",
+                "duration_sec": 359,
+                "bpm": 136,
+                "key": "8A",
+                "intro_ms": 766,
+                "pace": 0.182,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 57,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 57
+              },
+              {
+                "id": "pPN65U0pxsRdzsyKsbLNbw",
+                "title": "Seashells (John Johnson's Social Club Remix)",
+                "artist": "East Cafe",
+                "album": "Stellar Fountain 100 - Greyloop's Favourites",
+                "year": 2014,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "sunny"
+                ],
+                "energy": "medium",
+                "duration_sec": 540,
+                "bpm": 117.5,
+                "key": "12B",
+                "intro_ms": 0,
+                "pace": 0.108,
+                "sections": 3,
+                "play_count": 3,
+                "last_played_days_ago": 64,
+                "artist_play_count": 8,
+                "artist_last_played_days_ago": 37
+              },
+              {
+                "id": "wqp0GSgMChmdpZhvIml26I",
+                "title": "Seaside Atmosphere",
+                "artist": "Stef, Pako and Frederick",
+                "album": "Northern Exposure: Expeditions [Disc 2]",
+                "year": 1999,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "sunny"
+                ],
+                "energy": "medium",
+                "duration_sec": 315,
+                "unaired": true
+              },
+              {
+                "id": "8Kj8AwcHfZLFdkD5i3wd5H",
+                "title": "Seven Days And One Week (Radio Edit)",
+                "artist": "B.B.E.",
+                "album": "The Best Trance Anthems…Ever! [Disc 1]",
+                "year": 1996,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "sunny"
+                ],
+                "energy": "medium",
+                "duration_sec": 220,
+                "bpm": 136,
+                "key": "6B",
+                "intro_ms": 0,
+                "pace": 0.116,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "BGfXkwcpp3AaqDEgnFbmp8",
+                "title": "Fusion",
+                "artist": "Sasha and John Digweed",
+                "album": "Communicate [Disc 1]",
+                "year": 2000,
+                "genre": "Progressive House",
+                "moods": [
+                  "focus",
+                  "driving"
+                ],
+                "energy": "medium",
+                "duration_sec": 356,
+                "bpm": 129.2,
+                "key": "8B",
+                "intro_ms": 255,
+                "pace": 0.08,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 57,
+                "artist_play_count": 7,
+                "artist_last_played_days_ago": 2
+              },
+              {
+                "id": "HkeGTjZnx1dLnuhQGN379X",
+                "title": "Corporate Entertainment",
+                "artist": "Pin Drop",
+                "album": "Global Underground 022: Melbourne [Disc 2]",
+                "year": 2002,
+                "genre": "Progressive House",
+                "moods": [
+                  "driving",
+                  "night"
+                ],
+                "energy": "medium",
+                "duration_sec": 647,
+                "bpm": 129.2,
+                "key": "9B",
+                "intro_ms": 0,
+                "pace": 0.122,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 30,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 30
+              },
+              {
+                "id": "gJ2MO8zmBeb8EV9T38xsEy",
+                "title": "Angel (Symphony Of Sorrow)",
+                "artist": "Ad Finem",
+                "album": "The Chillout Session: Summer 2004 [Disc 2]",
+                "year": 2004,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "spiritual"
+                ],
+                "energy": "medium",
+                "duration_sec": 245,
+                "bpm": 198.8,
+                "key": "5A",
+                "intro_ms": 23,
+                "pace": 0.149,
+                "sections": 3,
+                "unaired": true
+              }
+            ]
+          }
+        ],
+        "say": null
+      }
+    },
+    {
+      "t": "2026-10-03T12:28:35.481Z",
+      "role": "track",
+      "kind": "play",
+      "text": "▶ \"Mysticism (Jamie Stevens Remix)\" by Li-Polymer",
+      "meta": {
+        "source": "ai",
+        "requestedBy": null
+      }
+    },
+    {
+      "t": "2026-10-03T12:28:37.031Z",
+      "role": "segment",
+      "kind": "station-id",
+      "text": "Equinox Radio with Tom, easing into the late-spring night on The Equinox Proggy Sessions.",
+      "meta": {
+        "personaId": "p_66377e",
+        "personaName": "Tom",
+        "airedAt": "2026-10-03T12:28:36.730Z"
+      }
+    },
+    {
+      "t": "2026-10-03T12:33:58.047Z",
+      "role": "event",
+      "kind": "pick",
+      "text": "Pick-cycle anchor: \"Seaside Atmosphere\" by Stef, Pako and Frederick [id: wqp0GSgMChmdpZhvIml26I] (after \"Mysticism (Jamie Stevens Remix)\" by Li-Polymer). This queued track is the intended predecessor for this selection. Pick the track intended to follow that anchor.",
+      "meta": {
+        "promptSuffix": " Listener favourites — the most-liked tracks on this station recently: \"Dhurandhar The Revenge - Aari Aari\" by Shashwat Sachdev, Bombay Rockers, Irshad Kamil, Khan Saab, Reble, Token, Jasmine Sandlas, Sudhir Yaduvanshi & Navtej Singh Rehal (1); \"Satisfy\" by Calvin Harris & Jazzy (1); \"Mysticism (Jamie Stevens Remix)\" by Li-Polymer (1); \"Rubberz\" by Fenix Flexin & Purps On The Beat (1); \"Ascension 2026\" by DJ Equinox (1). Treat these as a strong preference signal when they fit the moment — but keep variety, never loop the same favourites back-to-back. Set \"transition\" by what THIS moment needs, per the TRANSITION EFFECTS guidance — \"washout\"/\"loop\" end your pick, \"sweep\"/\"dissolve\"/\"chop\" resolve a clash, \"blend\" only for an exceptionally locked pair, \"normal\" otherwise. Vary your craft: never the same transition three picks running, and if your last pick used an effect, lean \"normal\" now unless the moment clearly calls again. Your recent transition choices, oldest first: normal, normal, sweep, normal — the station strips a third repeat, so vary deliberately."
+      }
+    },
+    {
+      "t": "2026-10-03T12:34:03.527Z",
+      "role": "dj",
+      "kind": "pick",
+      "text": "medium energy, harmonically close, smooth progression",
+      "meta": {
+        "trackId": "slZwItK1NKuAo9oLJO17kW",
+        "title": "Heaven Scent",
+        "artist": "Bedrock",
+        "steps": 2,
+        "toolCalls": [
+          {
+            "name": "tracksLikeThis",
+            "args": {
+              "songId": "wqp0GSgMChmdpZhvIml26I"
+            },
+            "result": [
+              {
+                "id": "BVCUn5xUTI160ClqMUbE7A",
+                "title": "Galea",
+                "artist": "CL McSpadden",
+                "album": "GU Prototype 1 Seb Fontaine [Disc 2]",
+                "year": 1999,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving"
+                ],
+                "energy": "high",
+                "duration_sec": 417,
+                "bpm": 92.3,
+                "key": "10A",
+                "intro_ms": 0,
+                "pace": 0.13,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 44,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 44
+              },
+              {
+                "id": "slZwItK1NKuAo9oLJO17kW",
+                "title": "Heaven Scent",
+                "artist": "Bedrock",
+                "album": "Bedrock [Disc 2]",
+                "year": 1999,
+                "genre": "Progressive House",
+                "moods": [
+                  "reflective",
+                  "calm"
+                ],
+                "energy": "medium",
+                "duration_sec": 437,
+                "bpm": 136,
+                "key": "6A",
+                "intro_ms": 0,
+                "pace": 0.153,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 42,
+                "artist_play_count": 3,
+                "artist_last_played_days_ago": 42
+              },
+              {
+                "id": "sIZH3P51ey9QVl9RPUjop7",
+                "title": "Sisters in Heaven",
+                "artist": "Dj Randy",
+                "album": "GU Prototype 1 Seb Fontaine [Disc 1]",
+                "year": 1999,
+                "genre": "Progressive House",
+                "moods": [
+                  "spiritual",
+                  "reflective"
+                ],
+                "energy": "low",
+                "duration_sec": 337,
+                "bpm": 136,
+                "key": "7A",
+                "intro_ms": 46,
+                "pace": 0.116,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 44,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 44
+              },
+              {
+                "id": "WIMeCAv5GdxOaSftLIgvm3",
+                "title": "He Chilled Out '99",
+                "artist": "L'iasons D",
+                "album": "GU Prototype 1 Seb Fontaine [Disc 1]",
+                "year": 1999,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "reflective"
+                ],
+                "energy": "medium",
+                "duration_sec": 251,
+                "bpm": 136,
+                "key": "10A",
+                "intro_ms": 0,
+                "pace": 0.119,
+                "sections": 3,
+                "unaired": true
+              },
+              {
+                "id": "8lB4YPtGjLxhH1iS3Ie5gm",
+                "title": "Exhale (Sander Klienenberg Mix)",
+                "artist": "System F",
+                "album": "Nite:Life, Vol. 12",
+                "year": 2002,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "focus"
+                ],
+                "energy": "high",
+                "duration_sec": 462,
+                "bpm": 86.1,
+                "key": "12A",
+                "intro_ms": 0,
+                "pace": 0.073,
+                "sections": 3,
+                "unaired": true,
+                "artist_play_count": 29,
+                "artist_last_played_days_ago": 39
+              },
+              {
+                "id": "mFJ2ZusSBqW0BzfxUmr6Aw",
+                "title": "Sanctuary",
+                "artist": "Dejure",
+                "album": "GU Prototype 1 Seb Fontaine [Disc 2]",
+                "year": 1999,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "reflective"
+                ],
+                "energy": "low",
+                "duration_sec": 438,
+                "bpm": 136,
+                "key": "4A",
+                "intro_ms": 0,
+                "pace": 0.147,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 44,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 44
+              },
+              {
+                "id": "Tc6ctpwI0FV3aoJqVoWNTZ",
+                "title": "Pure Frictions Groove",
+                "artist": "Pure",
+                "album": "Northern Exposure: Expeditions [Disc 2]",
+                "year": 1999,
+                "genre": "Progressive House",
+                "moods": [
+                  "calm",
+                  "focus"
+                ],
+                "energy": "medium",
+                "duration_sec": 264,
+                "bpm": 129.2,
+                "key": "1A",
+                "intro_ms": 0,
+                "pace": 0.179,
+                "sections": 3,
+                "play_count": 2,
+                "last_played_days_ago": 58,
+                "artist_play_count": 2,
+                "artist_last_played_days_ago": 58
+              },
+              {
+                "id": "Bo77lSUvh1BAWMC4sBSDm9",
+                "title": "Sexual (Afterlife Mix)",
+                "artist": "Amber",
+                "album": "The Chillout Session [Disc 2]",
+                "year": 2001,
+                "genre": "Progressive House",
+                "moods": [
+                  "energetic",
+                  "driving",
+                  "night"
+                ],
+                "energy": "high",
+                "duration_sec": 266,
+                "bpm": 129.2,
+                "key": "8A",
+                "intro_ms": 0,
+                "pace": 0.124,
+                "sections": 3,
+                "play_count": 1,
+                "last_played_days_ago": 56,
+                "artist_play_count": 1,
+                "artist_last_played_days_ago": 56
+              }
+            ]
+          }
+        ],
+        "say": null
+      }
+    },
+    {
+      "t": "2026-10-03T12:35:11.354Z",
+      "role": "segment",
+      "kind": "library-deep-cut",
+      "text": "A quick library-deep-cut for the late hours — Li-Polymer's been sitting in the crate with a few cold cuts, so expect one of those tonight as we ease into a warmer, bass-forward stretch.",
+      "meta": {
+        "personaId": "p_66377e",
+        "personaName": "Tom",
+        "airedAt": "2026-10-03T12:35:11.050Z"
+      }
+    }
+  ]
+}

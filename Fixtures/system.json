@@ -1,0 +1,73 @@
+{
+  "t": "2026-10-03T12:35:54.154Z",
+  "host": {
+    "cpus": 8,
+    "loadavg": [
+      0.41,
+      0.55,
+      0.6
+    ],
+    "memTotal": 16155811840,
+    "memUsed": 5899763712,
+    "uptime": 1326083.32
+  },
+  "containers": [
+    {
+      "name": "sub-wave-broadcast",
+      "service": "broadcast",
+      "cpuPct": 26.2,
+      "memUsed": 166580224,
+      "memLimit": 16155811840,
+      "memPct": 1
+    },
+    {
+      "name": "sub-wave-controller",
+      "service": "controller",
+      "cpuPct": 0.3,
+      "memUsed": 330891264,
+      "memLimit": 16155811840,
+      "memPct": 2
+    },
+    {
+      "name": "sub-wave-analyzer",
+      "service": "analyzer",
+      "cpuPct": 0.1,
+      "memUsed": 17092608,
+      "memLimit": 6442450944,
+      "memPct": 0.3
+    },
+    {
+      "name": "sub-wave-docker-proxy",
+      "service": "docker-socket-proxy",
+      "cpuPct": 0.1,
+      "memUsed": 6377472,
+      "memLimit": 16155811840,
+      "memPct": 0
+    },
+    {
+      "name": "sub-wave-web",
+      "service": "web",
+      "cpuPct": 0,
+      "memUsed": 132894720,
+      "memLimit": 16155811840,
+      "memPct": 0.8
+    },
+    {
+      "name": "subwave-tts-adapter",
+      "service": "tts-adapter",
+      "cpuPct": 0,
+      "memUsed": 30416896,
+      "memLimit": 134217728,
+      "memPct": 22.7
+    },
+    {
+      "name": "sub-wave-caddy",
+      "service": "caddy",
+      "cpuPct": 0,
+      "memUsed": 29900800,
+      "memLimit": 16155811840,
+      "memPct": 0.2
+    }
+  ],
+  "dockerAvailable": true
+}
