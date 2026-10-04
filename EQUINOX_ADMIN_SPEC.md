@@ -193,6 +193,13 @@ A mini-player pinned above the tab bar on every tab.
 
 ### 5.4 Debug
 
+*Built in Phase 4 (Tiers 1–3).*
+
+- **Polling:** only while the tab is visible. `/debug` at most every 10 s, and paused on cellular unless allowed in Settings; `/state` 10 s; `/system` 15 s; `/doctor/summary` and `/doctor/navidrome` 30 s; `/doctor/last` once.
+- **Health card:** Doctor overall plus ok/warn/fail/skip counts, Navidrome reachability, and **Run Doctor**. Run Doctor is confirmed first (it overwrites the last report and runs a paid web search) and streams sections live from `/doctor/stream`.
+- **Panels** (collapsible): stream and mounts (mixer title, Icecast, configured vs live per mount); LLM (model, toggles, handover, today's tokens, recent calls); voice routing (persona, requested vs speaking engine, a red **falling back** warning when `spoken.fellBack`, an amber warning when `fallback.enabled` is false); jingle rotate; library and Navidrome endpoints; context and weather; session and handover; containers (`/system`, running only); the last Doctor report; the Liquidsoap log tail (full view is monospace, searchable, selectable, with Copy); and the **action log** (this phone only, last 100, timestamped).
+- **Ladder rules as built:** every step goes through one `StationControl` protocol. Tests and fixture-driven simulator runs use `DryRunStation`, which never touches the network. After each action the app polls `/health` + `/now-playing` every 2 s, up to 60 s for steps expected to recover (restart mixer, start broadcast), or for a few seconds otherwise. 503 `starting` shows as "Coming back…".
+
 **Read-only panels** mirroring the web Debug page: stream and mounts, Icecast, LLM, TTS routing (with a clear "falling back" warning, and a warning when `tts.fallback.enabled` is false), library and Subsonic, context and weather, session and handover, jingle rotate, container CPU/memory (`/system`), Doctor summary with **Run Doctor** (confirmed: it runs a paid web search), Liquidsoap log tail (monospace, searchable, copyable).
 
 **Restart ladder:** colour-coded from least to most disruptive. Every step needs a confirmation that says exactly what listeners will hear. Tier 3+ also needs Face ID plus press-and-hold. After each action, poll `/health` and `/now-playing` and show recovery status. Treat 503 `starting` as "coming back", not a failure. Log every action locally with a timestamp.

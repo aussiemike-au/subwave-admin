@@ -12,38 +12,6 @@ nonisolated struct NextChangeResponse: Codable, Sendable {
     var source: String?
 }
 
-// MARK: - GET /debug (only the parts the why-panel reads)
-
-nonisolated struct DebugResponse: Codable, Sendable {
-    var queue: DebugQueue?
-    var timezone: String?
-}
-
-nonisolated struct DebugQueue: Codable, Sendable {
-    var current: Current?
-    /// No ids here: match to `/state.upcoming` by position.
-    var upcoming: [Upcoming]?
-    var autoPick: Bool?
-    var pickerBusy: Bool?
-
-    nonisolated struct Current: Codable, Sendable {
-        var title: String?
-        var artist: String?
-        var album: String?
-        var requestedBy: String?
-        var source: TrackSource?
-        var intent: String?
-        var introScript: String?
-    }
-
-    nonisolated struct Upcoming: Codable, Sendable {
-        var title: String?
-        var artist: String?
-        var requestedBy: String?
-        var aiPicked: Bool?
-    }
-}
-
 // MARK: - GET /requests
 
 nonisolated struct RequestsResponse: Codable, Sendable {

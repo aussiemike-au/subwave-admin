@@ -37,8 +37,7 @@ struct RootView: View {
                 .monitorBar()
                 .tabItem { Label("Stats", systemImage: "chart.xyaxis.line") }
                 .tag(Tab.stats)
-            ComingSoonView(title: "Debug", phase: 4, systemImage: "stethoscope",
-                           summary: "The web debug portal and the restart ladder.")
+            DebugView(model: services.debug) { tab = .settings }
                 .monitorBar()
                 .tabItem { Label("Debug", systemImage: "stethoscope") }
                 .tag(Tab.debug)
@@ -130,34 +129,5 @@ private struct PrivacyCover: View {
             Circle().strokeBorder(Brand.ring, lineWidth: 14).frame(width: 120, height: 120)
         }
         .accessibilityHidden(true)
-    }
-}
-
-/// Placeholder for tabs that arrive in later phases.
-struct ComingSoonView: View {
-    var title: String
-    var phase: Int
-    var systemImage: String
-    var summary: String
-
-    var body: some View {
-        NavigationStack {
-            VStack(spacing: 16) {
-                Image(systemName: systemImage)
-                    .font(.system(size: 48))
-                    .foregroundStyle(Brand.pink)
-                    .accessibilityHidden(true)
-                Text("Coming in Phase \(phase)")
-                    .font(.title2.weight(.bold))
-                    .foregroundStyle(Brand.ink)
-                Text(summary)
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(Brand.inkSoft)
-                    .padding(.horizontal, 32)
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .brandScreen()
-            .navigationTitle(title)
-        }
     }
 }

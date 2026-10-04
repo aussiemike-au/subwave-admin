@@ -111,6 +111,76 @@ actor SubWaveClient {
 
     func stats() async throws -> StatsResponse { try await get("stats", admin: true) }
 
+    // MARK: Debug reads (admin; safe to poll)
+
+    /// Running containers' CPU and memory.
+    func system() async throws -> SystemResponse { try await get("system", admin: true) }
+    func doctorSummary() async throws -> DoctorSummary { try await get("doctor/summary", admin: true) }
+    func doctorLast() async throws -> DoctorLast { try await get("doctor/last", admin: true) }
+    /// Cached ~20 s server-side.
+    func navidromePing() async throws -> NavidromePing { try await get("doctor/navidrome", admin: true) }
+
+    // MARK: Debug actions (admin). Only ever called from a confirmed ladder step.
+
+    func refreshPlaylist() async throws { _ = try await post("dj/refresh-playlist") as OKResponse }
+    func resetSubsonicTracker() async throws { _ = try await post("debug/subsonic/reset") as OKResponse }
+
+    /// In memory only: reverts to on when the controller restarts.
+    func setAutoPick(_ on: Bool) async throws -> Bool? {
+        (try await post("auto-pick", body: ["on": .bool(on)]) as ToggleResponse).autoPick
+    }
+
+    /// In memory only: reverts to on when the controller restarts.
+    func setAutoLink(_ on: Bool) async throws -> Bool? {
+        (try await post("dj/auto-link", body: ["on": .bool(on)]) as ToggleResponse).autoLink
+    }
+
+    func restartMixer() async throws { _ = try await post("restart-mixer") as OKResponse }
+    func stopStream() async throws { _ = try await post("stream-stop") as OKResponse }
+    func startStream() async throws { _ = try await post("stream-start") as OKResponse }
+
+    /// `GET /doctor/stream`: an action despite being a GET. It runs every check,
+    /// overwrites the last report, discards the last review, and runs a paid
+    /// web search. Sections arrive as server-sent events, then the report.
+    func runDoctor(onSection: @escaping @Sendable (DoctorSection) async -> Void) async throws -> DoctorReport {
+        let request = try await makeRequest("doctor/stream", method: "GET", query: [], admin: true,
+                                            validation: false, timeout: 180, body: nil)
+        let bytes: URLSession.AsyncBytes
+        let response: URLResponse
+        do {
+            (bytes, response) = try await urlSession.bytes(for: request)
+        } catch {
+            throw Self.transportError(error)
+        }
+        if (response as? HTTPURLResponse)?.statusCode != 200 {
+            var data = Data()
+            for try await byte in bytes { data.append(byte) }
+            try await check(response, data: data, admin: true)
+        }
+        await access.recordSuccess()
+
+        var event = ""
+        for try await line in bytes.lines {
+            if line.hasPrefix("event:") {
+                event = line.dropFirst(6).trimmingCharacters(in: .whitespaces)
+            } else if line.hasPrefix("data:") {
+                let json = Data(line.dropFirst(5).trimmingCharacters(in: .whitespaces).utf8)
+                switch event {
+                case "section":
+                    if let section = try? JSONDecoder().decode(DoctorSection.self, from: json) { await onSection(section) }
+                case "done":
+                    return try JSONDecoder().decode(DoctorReport.self, from: json)
+                case "error":
+                    let body = try? JSONDecoder().decode(ErrorBody.self, from: json)
+                    throw SubWaveError.transport(body?.error ?? "The doctor run failed.")
+                default:
+                    break
+                }
+            }
+        }
+        throw SubWaveError.transport("The doctor run ended without a report.")
+    }
+
     // MARK: Producer (admin, except similar-tracks)
 
     func skip() async throws -> SkipResponse { try await post("dj/skip") }
@@ -208,6 +278,28 @@ actor SubWaveClient {
         timeout: TimeInterval? = nil,
         body: Data? = nil
     ) async throws -> Data {
+        let request = try await makeRequest(path, method: method, query: query, admin: admin,
+                                            validation: validation, timeout: timeout, body: body)
+        let data: Data
+        let response: URLResponse
+        do {
+            (data, response) = try await urlSession.data(for: request)
+        } catch {
+            throw Self.transportError(error)
+        }
+        try await check(response, data: data, admin: admin)
+        return data
+    }
+
+    private func makeRequest(
+        _ path: String,
+        method: String,
+        query: [URLQueryItem],
+        admin: Bool,
+        validation: Bool,
+        timeout: TimeInterval?,
+        body: Data?
+    ) async throws -> URLRequest {
         var url = await settings.apiBaseURL.appending(path: path)
         if !query.isEmpty { url.append(queryItems: query) }
 
@@ -224,22 +316,20 @@ actor SubWaveClient {
             let credentials = try await access.permit(validation: validation)
             request.setValue(credentials.authorizationHeader, forHTTPHeaderField: "Authorization")
         }
+        return request
+    }
 
-        let data: Data
-        let response: URLResponse
-        do {
-            (data, response) = try await urlSession.data(for: request)
-        } catch let error as URLError where error.code == .cancelled {
-            throw CancellationError()
-        } catch {
-            throw SubWaveError.transport(error.localizedDescription)
-        }
+    private static func transportError(_ error: Error) -> Error {
+        if let url = error as? URLError, url.code == .cancelled { return CancellationError() }
+        return SubWaveError.transport(error.localizedDescription)
+    }
 
+    /// Maps the status code, recording admin successes, rejections and lockouts.
+    private func check(_ response: URLResponse, data: Data, admin: Bool) async throws {
         guard let http = response as? HTTPURLResponse else { throw SubWaveError.transport("No HTTP response.") }
         switch http.statusCode {
         case 200..<300:
             if admin { await access.recordSuccess() }
-            return data
         case 401 where admin:
             await access.recordRejected()
             throw SubWaveError.credentialsRejected

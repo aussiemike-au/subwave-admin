@@ -28,6 +28,7 @@ final class AppServices {
     let live: LiveModel
     let producer: ProducerModel
     let stats: StatsModel
+    let debug: DebugModel
     let monitor: StreamMonitor
 
     init() {
@@ -35,6 +36,7 @@ final class AppServices {
         live = LiveModel(client: client, settings: settings, access: access)
         producer = ProducerModel(client: client)
         stats = StatsModel(client: client)
+        debug = DebugModel(client: client, settings: settings, access: access)
         monitor = StreamMonitor(client: client, settings: settings)
     }
 }

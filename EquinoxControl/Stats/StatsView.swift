@@ -56,9 +56,9 @@ struct StatsView: View {
             .brandScreen()
             .navigationTitle("Stats")
             #if DEBUG
-            // `-statsScrollTo audience` etc., for simulator checks.
+            // `-scrollTo audience` etc., for simulator checks.
             .task {
-                guard let target = UserDefaults.standard.string(forKey: "statsScrollTo") else { return }
+                guard let target = UserDefaults.standard.string(forKey: "scrollTo") else { return }
                 try? await Task.sleep(for: .seconds(1))
                 proxy.scrollTo(target, anchor: .top)
             }

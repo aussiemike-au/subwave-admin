@@ -183,6 +183,13 @@ if (!sessionStorage.sw_beacon) { sessionStorage.sw_beacon = 1;
 | `POST /stream-stop`, `/stream-start` | A | Liquidsoap `stream_off` / `stream_on`. **Off air** |
 | `POST /debug/subsonic/reset` | A | `{ok:true}` |
 
+### Debug details used by the app
+
+- `GET /doctor/stream` (A): `text/event-stream`, one `event: section` per check (`data: {name, findings[{label, status, detail}]}`), then `event: done` with the full report (`{t, sections, counts}`), or `event: error` with `{error}` (`C/routes/doctor.ts:20-42`). Read it with `URLSession.bytes`; EventSource can't send Basic auth.
+- `GET /doctor/navidrome` (A): `{ok, reason?, url}`, cached ~20 s.
+- Action responses: `POST /restart-mixer`, `/stream-stop`, `/stream-start`, `/dj/refresh-playlist` and `/debug/subsonic/reset` return `{ok: true}`, or 500 `{error}`. `POST /auto-pick` and `/dj/auto-link` return the resulting `{autoPick}` / `{autoLink}`.
+- `/debug.liquidsoapLog` is one newline-separated string (the last 100 lines). `/debug.mounts.list[]` has `{path, codec, configured, live, bitrate, listeners, sampleRate, channels}`. `/debug.tts.spoken.fellBack` is the live "falling back" signal.
+
 ### Containers (live `/system`)
 
 `sub-wave-caddy`, `sub-wave-broadcast`, `sub-wave-controller`, `sub-wave-web`, `sub-wave-docker-proxy`, `sub-wave-analyzer` (on by default, lean image), **`subwave-tts-adapter`** (note: no hyphen after "sub"; it comes from Michael's override). `sub-wave-tts-heavy` is not running.
