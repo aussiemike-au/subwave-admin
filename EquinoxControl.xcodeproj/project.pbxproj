@@ -330,6 +330,8 @@
 		000000000000000111000000 /* Debug configuration for PBXNativeTarget "EquinoxControl" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = TTU8ANZ72W;
@@ -338,7 +340,7 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = EquinoxControl/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Equinox Control";
+				INFOPLIST_KEY_CFBundleDisplayName = "SUB/WAVE Admin";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlocks Equinox Control and confirms station restarts.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connects to Equinox Radio on your home network.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -374,6 +376,8 @@
 		000000000000000112000000 /* Release configuration for PBXNativeTarget "EquinoxControl" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = TTU8ANZ72W;
@@ -382,7 +386,7 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = EquinoxControl/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Equinox Control";
+				INFOPLIST_KEY_CFBundleDisplayName = "SUB/WAVE Admin";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlocks Equinox Control and confirms station restarts.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connects to Equinox Radio on your home network.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
