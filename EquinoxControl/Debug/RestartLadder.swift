@@ -17,8 +17,8 @@ nonisolated protocol StationControl: Sendable {
 
 extension SubWaveClient: StationControl {}
 
-/// The restart ladder, least to most disruptive (spec §5.4). Tiers 4–5 need the
-/// ops bridge (Phase 5).
+/// The restart ladder, least to most disruptive (spec §5.4). Tiers 1–3 are
+/// Sub Wave's own routes; Tiers 4–5 restart containers through the ops bridge.
 enum LadderStep: Hashable, Identifiable {
     case refreshPlaylist
     case resetSubsonic
@@ -27,14 +27,33 @@ enum LadderStep: Hashable, Identifiable {
     case restartMixer
     case stopStream
     case startStream
+    case restartTTSAdapter
+    case restartController
+    case restartBroadcastContainer
+    case restartStack
 
     var id: String { title }
+
+    /// Restarts that go through the ops bridge.
+    var needsBridge: Bool { tier >= 4 }
+
+    /// The container a bridge step restarts.
+    var container: String? {
+        switch self {
+        case .restartTTSAdapter: "subwave-tts-adapter"
+        case .restartController: "sub-wave-controller"
+        case .restartBroadcastContainer: "sub-wave-broadcast"
+        default: nil
+        }
+    }
 
     var tier: Int {
         switch self {
         case .refreshPlaylist, .resetSubsonic, .autoPick, .autoLink: 1
         case .restartMixer: 2
         case .stopStream, .startStream: 3
+        case .restartTTSAdapter, .restartController: 4
+        case .restartBroadcastContainer, .restartStack: 5
         }
     }
 
@@ -47,6 +66,10 @@ enum LadderStep: Hashable, Identifiable {
         case .restartMixer: "Restart mixer"
         case .stopStream: "Stop broadcast"
         case .startStream: "Start broadcast"
+        case .restartTTSAdapter: "Restart TTS adapter"
+        case .restartController: "Restart controller"
+        case .restartBroadcastContainer: "Restart broadcast container"
+        case .restartStack: "Restart the whole stack"
         }
     }
 
@@ -59,6 +82,10 @@ enum LadderStep: Hashable, Identifiable {
         case .restartMixer: "slider.vertical.3"
         case .stopStream: "stop.circle"
         case .startStream: "play.circle"
+        case .restartTTSAdapter: "waveform.badge.exclamationmark"
+        case .restartController: "cpu"
+        case .restartBroadcastContainer: "antenna.radiowaves.left.and.right.slash"
+        case .restartStack: "square.stack.3d.up.slash"
         }
     }
 
@@ -71,6 +98,9 @@ enum LadderStep: Hashable, Identifiable {
         case .restartMixer: "POST /restart-mixer"
         case .stopStream: "POST /stream-stop"
         case .startStream: "POST /stream-start"
+        case .restartTTSAdapter, .restartController, .restartBroadcastContainer:
+            "bridge: POST /containers/\(container ?? "")/restart"
+        case .restartStack: "bridge: POST /stack/restart"
         }
     }
 
@@ -93,6 +123,14 @@ enum LadderStep: Hashable, Identifiable {
             "Off air. Listeners hear nothing until you start the broadcast again. The mixer keeps running."
         case .startStream:
             "The broadcast comes back on air from whatever the mixer is playing now."
+        case .restartTTSAdapter:
+            "Music keeps playing. The DJ's voice is unavailable for a few seconds; anything due to be spoken then is skipped or falls back."
+        case .restartController:
+            "Music keeps playing, but the DJ brain and the API are down for about 10–30 seconds: no picks, links or requests."
+        case .restartBroadcastContainer:
+            "Every listener is disconnected. The stream is gone until the container is back, and players must reconnect."
+        case .restartStack:
+            "A full outage: controller, broadcast, Caddy and web restart in turn. Every listener is disconnected until it's all back."
         }
     }
 
@@ -105,6 +143,12 @@ enum LadderStep: Hashable, Identifiable {
             "Use this when the mixer is stuck or silent. Liquidsoap restarts by itself."
         case .stopStream:
             "Nothing restarts it automatically. Start it again from this ladder."
+        case .restartController, .restartStack:
+            "LLM and voice stats are wiped, and AI picking and DJ links revert to on."
+        case .restartBroadcastContainer:
+            "Try Restart mixer (Tier 2) first: it fixes most stuck-audio problems without disconnecting anyone."
+        case .restartTTSAdapter:
+            "Use this when RunPod calls hang. The fallback is off at Equinox, so a stuck adapter means a silent DJ."
         default:
             nil
         }
@@ -116,12 +160,16 @@ enum LadderStep: Hashable, Identifiable {
     /// Whether the station should come back by itself, so the watcher waits for it.
     var expectsRecovery: Bool {
         switch self {
-        case .restartMixer, .startStream: true
+        case .restartMixer, .startStream, .restartController, .restartBroadcastContainer, .restartStack: true
         default: false
         }
     }
 
-    func perform(on station: any StationControl) async throws -> String {
+    func perform(on station: any StationControl, bridge: (any BridgeControl)? = nil) async throws -> String {
+        if needsBridge {
+            guard let bridge else { throw BridgeError.notConfigured }
+            return try await performOnBridge(bridge)
+        }
         switch self {
         case .refreshPlaylist:
             try await station.refreshPlaylist()
@@ -144,7 +192,28 @@ enum LadderStep: Hashable, Identifiable {
         case .startStream:
             try await station.startStream()
             return "Broadcast start requested."
+        case .restartTTSAdapter, .restartController, .restartBroadcastContainer, .restartStack:
+            throw BridgeError.notConfigured
         }
+    }
+
+    private func performOnBridge(_ bridge: any BridgeControl) async throws -> String {
+        if self == .restartStack {
+            let result = try await bridge.restartStack()
+            let steps = result.steps ?? []
+            guard result.ok == true else {
+                let failed = steps.first { $0.ok != true }
+                throw BridgeError.http(500, "Stack restart stopped at \(failed?.name ?? "a step"): \(failed?.error ?? "not healthy before the timeout").")
+            }
+            let seconds = Int(steps.reduce(0) { $0 + ($1.waitedMs ?? 0) } / 1000)
+            return "All \(steps.count) containers restarted and healthy (\(seconds) s)."
+        }
+        guard let container else { throw BridgeError.notConfigured }
+        let result = try await bridge.restart(container)
+        guard result.ok == true else {
+            throw BridgeError.http(500, result.error ?? "\(container) wasn't healthy before the timeout (state: \(result.container?.state ?? "unknown")).")
+        }
+        return "\(container) restarted and healthy after \(Int((result.waitedMs ?? 0) / 1000)) s."
     }
 }
 
@@ -268,6 +337,31 @@ actor DryRunStation: StationControl {
 
     func nowPlaying() async throws -> NowPlayingResponse {
         NowPlayingResponse(streamOnline: streamOnline)
+    }
+}
+
+/// Never touches the network. For tests and fixture-driven simulator checks.
+actor DryRunBridge: BridgeControl {
+    private(set) var calls: [String] = []
+    var failing: Set<String> = []
+
+    init(failing: Set<String> = []) { self.failing = failing }
+
+    func restart(_ container: String) async throws -> BridgeRestartResult {
+        calls.append("restart \(container)")
+        let ok = !failing.contains(container)
+        return BridgeRestartResult(name: container, ok: ok, waitedMs: 4000, container: BridgeContainer(name: container, state: "running", running: true), station: "on-air", error: ok ? nil : "not healthy before timeout")
+    }
+
+    func restartStack() async throws -> BridgeStackResult {
+        calls.append("stack")
+        var steps: [BridgeRestartResult] = []
+        for name in ["sub-wave-controller", "sub-wave-broadcast", "sub-wave-caddy", "sub-wave-web"] {
+            let ok = !failing.contains(name)
+            steps.append(BridgeRestartResult(name: name, ok: ok, waitedMs: 5000, error: ok ? nil : "not healthy before timeout"))
+            if !ok { return BridgeStackResult(ok: false, steps: steps) }
+        }
+        return BridgeStackResult(ok: true, steps: steps)
     }
 }
 #endif

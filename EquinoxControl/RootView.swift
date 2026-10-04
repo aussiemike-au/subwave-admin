@@ -41,7 +41,7 @@ struct RootView: View {
                 .monitorBar()
                 .tabItem { Label("Debug", systemImage: "stethoscope") }
                 .tag(Tab.debug)
-            SettingsView(client: services.client)
+            SettingsView(client: services.client, bridge: services.bridge)
                 .monitorBar()
                 .tabItem { Label("Settings", systemImage: "gearshape") }
                 .tag(Tab.settings)

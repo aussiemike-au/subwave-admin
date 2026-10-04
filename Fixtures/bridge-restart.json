@@ -1,0 +1,16 @@
+{
+ "name": "subwave-tts-adapter",
+ "ok": true,
+ "waitedMs": 2007,
+ "container": {
+  "name": "subwave-tts-adapter",
+  "state": "running",
+  "running": true,
+  "health": null,
+  "startedAt": "2026-10-01T10:00:00.000Z",
+  "uptimeSeconds": 235905,
+  "restartCount": 1,
+  "image": "ghcr.io/example/subwave-tts-adapter:latest"
+ },
+ "station": null
+}

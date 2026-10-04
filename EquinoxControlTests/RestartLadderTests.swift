@@ -71,6 +71,68 @@ struct RestartLadderTests {
         }
     }
 
+    @Test func bridgeTiersNeedTheBridge() async {
+        #expect(LadderStep.restartTTSAdapter.tier == 4)
+        #expect(LadderStep.restartController.tier == 4)
+        #expect(LadderStep.restartBroadcastContainer.tier == 5)
+        #expect(LadderStep.restartStack.tier == 5)
+        #expect(LadderStep.restartStack.needsStrongConfirmation)
+        #expect(LadderStep.restartController.container == "sub-wave-controller")
+        await #expect(throws: BridgeError.notConfigured) {
+            try await LadderStep.restartController.perform(on: DryRunStation(), bridge: nil)
+        }
+    }
+
+    @Test func bridgeRestartGoesToTheBridgeNotTheStation() async throws {
+        let station = DryRunStation()
+        let bridge = DryRunBridge()
+        let detail = try await LadderStep.restartTTSAdapter.perform(on: station, bridge: bridge)
+        #expect(detail.contains("subwave-tts-adapter restarted and healthy"))
+        #expect(await bridge.calls == ["restart subwave-tts-adapter"])
+        #expect(await station.calls.isEmpty)
+    }
+
+    @Test func unhealthyBridgeRestartIsAFailure() async {
+        let bridge = DryRunBridge(failing: ["sub-wave-broadcast"])
+        await #expect(throws: BridgeError.self) {
+            try await LadderStep.restartBroadcastContainer.perform(on: DryRunStation(), bridge: bridge)
+        }
+    }
+
+    @Test func stackRestartReportsWhereItStopped() async {
+        let bridge = DryRunBridge(failing: ["sub-wave-caddy"])
+        do {
+            _ = try await LadderStep.restartStack.perform(on: DryRunStation(), bridge: bridge)
+            Issue.record("expected a failure")
+        } catch let error as BridgeError {
+            #expect(error.message.contains("sub-wave-caddy"))
+        } catch {
+            Issue.record("unexpected \(error)")
+        }
+    }
+
+    @Test func bridgeContractFixturesDecode() throws {
+        func fixture<T: Decodable>(_ type: T.Type, _ name: String) throws -> T {
+            let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+                .appending(path: "Fixtures").appending(path: name)
+            return try JSONDecoder().decode(T.self, from: Data(contentsOf: url))
+        }
+        let containers = try fixture(BridgeContainersResponse.self, "bridge-containers.json")
+        #expect(containers.containers?.count == 7)
+        #expect(containers.containers?.first { $0.name == "sub-wave-analyzer" }?.state == "missing")
+        #expect(containers.containers?.first { $0.name == "sub-wave-controller" }?.health == "healthy")
+        #expect(containers.station == "on-air")
+        #expect(try fixture(BridgeRestartResult.self, "bridge-restart.json").ok == true)
+        let stack = try fixture(BridgeStackResult.self, "bridge-stack.json")
+        #expect(stack.steps?.map(\.name) == ["sub-wave-controller", "sub-wave-broadcast", "sub-wave-caddy", "sub-wave-web"])
+        #expect(try fixture(RunPodHealth.self, "bridge-runpod-unconfigured.json").ok == false)
+        let geo = try fixture(GeoIPResponse.self, "bridge-geoip.json")
+        #expect(geo.countries?["1.1.1.1"] == "AU")
+        #expect(geo.countries?["172.21.0.1"] == .some(nil))
+        let audit = try fixture(BridgeAuditResponse.self, "bridge-audit.json")
+        #expect(audit.entries?.isEmpty == false)
+    }
+
     @Test func debugFixturesDecode() throws {
         func fixture<T: Decodable>(_ type: T.Type, _ name: String) throws -> T {
             let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()

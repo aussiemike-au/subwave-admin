@@ -12,6 +12,7 @@ struct EquinoxControlApp: App {
                 .environment(services.lock)
                 .environment(services.network)
                 .environment(services.monitor)
+                .environment(services.countries)
                 .preferredColorScheme(.dark)
                 .tint(Brand.pink)
         }
@@ -25,18 +26,22 @@ final class AppServices {
     let lock = AppLock()
     let network = NetworkMonitor()
     let client: SubWaveClient
+    let bridge: OpsBridgeClient
     let live: LiveModel
     let producer: ProducerModel
     let stats: StatsModel
     let debug: DebugModel
+    let countries: CountryLookup
     let monitor: StreamMonitor
 
     init() {
         client = SubWaveClient(settings: settings, access: access)
+        bridge = OpsBridgeClient(settings: settings)
         live = LiveModel(client: client, settings: settings, access: access)
         producer = ProducerModel(client: client)
         stats = StatsModel(client: client)
-        debug = DebugModel(client: client, settings: settings, access: access)
+        debug = DebugModel(client: client, bridge: bridge, settings: settings, access: access)
+        countries = CountryLookup(bridge: bridge, settings: settings)
         monitor = StreamMonitor(client: client, settings: settings)
     }
 }

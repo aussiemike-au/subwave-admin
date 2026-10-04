@@ -222,32 +222,59 @@ struct DebugPanels: View {
             kv("Boundary handoff", d?.boundaryHandoff == nil || d?.boundaryHandoff == .null ? "None pending" : "Pending")
         }
 
-        Panel(title: "Containers", icon: "shippingbox") {
-            if let sys = model.system {
-                if sys.dockerAvailable == false {
-                    warning("Docker stats unavailable.", Brand.warn)
-                }
-                if let h = sys.host {
-                    kv("Host", "\(h.cpus ?? 0) CPUs · load \(h.loadavg?.first.map { String(format: "%.2f", $0) } ?? "—") · \(bytes(h.memUsed)) of \(bytes(h.memTotal))")
-                    kv("Host up", h.uptime.map { Durations.short($0) })
-                }
-                ForEach(sys.containers ?? [], id: \.self) { c in
-                    VStack(alignment: .leading, spacing: 3) {
-                        HStack {
-                            Text(c.name ?? "").font(.footnote.monospaced()).foregroundStyle(Brand.ink)
-                            Spacer()
-                            Text("\(String(format: "%.1f", c.cpuPct ?? 0))% CPU · \(bytes(c.memUsed))")
-                                .font(.caption.monospacedDigit())
-                                .foregroundStyle(Brand.inkSoft)
+        Panel(title: "Containers", icon: "shippingbox", startOpen: model.bridgeContainers != nil) {
+            if let h = model.system?.host {
+                kv("Host", "\(h.cpus ?? 0) CPUs · load \(h.loadavg?.first.map { String(format: "%.2f", $0) } ?? "—") · \(bytes(h.memUsed)) of \(bytes(h.memTotal))")
+                kv("Host up", h.uptime.map { Durations.short($0) })
+            }
+            if let station = model.bridgeContainers?.station {
+                kv("Station, as the bridge sees it", station)
+            }
+            ForEach(containerRows, id: \.name) { row in
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack {
+                        Text(row.name).font(.footnote.monospaced()).foregroundStyle(Brand.ink)
+                        Spacer()
+                        if row.bridge?.state != nil {
+                            Badge(text: stateLabel(row.bridge), systemImage: stateIcon(row.bridge), tint: stateTint(row.bridge))
                         }
                     }
-                    .accessibilityElement(children: .combine)
+                    Text(rowDetail(row))
+                        .font(.caption.monospacedDigit())
+                        .foregroundStyle(Brand.inkSoft)
                 }
-                Text("Running containers only. A stopped container isn't listed; the ops bridge (Phase 5) will show state and uptime.")
-                    .font(.caption)
-                    .foregroundStyle(Brand.muted)
-            } else {
-                QuietText("Loading…")
+                .accessibilityElement(children: .combine)
+            }
+            if model.system?.dockerAvailable == false {
+                warning("Sub Wave's Docker stats are unavailable.", Brand.warn)
+            }
+            Text(model.bridgeContainers == nil
+                 ? "CPU and memory from Sub Wave, running containers only. Set up the ops bridge to see stopped containers, health and uptime."
+                 : "State, health and uptime from the ops bridge; CPU and memory from Sub Wave.")
+                .font(.caption)
+                .foregroundStyle(Brand.muted)
+        }
+
+        if let runpod = model.runpod {
+            Panel(title: "RunPod voice endpoint", icon: "bolt.horizontal.circle", startOpen: runpod.ok != true || (runpod.workers?.unhealthy ?? 0) > 0) {
+                if runpod.ok != true {
+                    warning(runpod.error ?? "RunPod health check failed.", Brand.bad)
+                }
+                if let w = runpod.workers {
+                    kv("Workers", "\(w.running ?? 0) running · \(w.idle ?? 0) idle · \(w.ready ?? 0) ready")
+                    if (w.initializing ?? 0) > 0 { kv("Starting", "\(w.initializing ?? 0)") }
+                    if (w.throttled ?? 0) > 0 { warning("\(w.throttled ?? 0) worker(s) throttled: no GPU capacity right now.", Brand.warn) }
+                    if (w.unhealthy ?? 0) > 0 { warning("\(w.unhealthy ?? 0) worker(s) unhealthy.", Brand.bad) }
+                    if (w.running ?? 0) + (w.idle ?? 0) + (w.ready ?? 0) == 0 {
+                        Text("No warm workers: the next line will wait for a cold start.").font(.caption).foregroundStyle(Brand.inkSoft)
+                    }
+                }
+                if let j = runpod.jobs {
+                    kv("Jobs", "\(j.inQueue ?? 0) queued · \(j.inProgress ?? 0) running")
+                    kv("Completed / failed", "\(j.completed ?? 0) / \(j.failed ?? 0)\((j.retried ?? 0) > 0 ? " · \(j.retried!) retried" : "")")
+                }
+                kv("Endpoint", runpod.endpointId)
+                kv("Checked", model.clock.time(runpod.checkedAt?.date))
             }
         }
 
@@ -278,6 +305,75 @@ struct DebugPanels: View {
         }
 
         ActionLogCard(log: model.log, clock: model.clock)
+
+        if !model.bridgeAudit.isEmpty {
+            Panel(title: "Bridge audit log", icon: "list.bullet.rectangle") {
+                ForEach(model.bridgeAudit, id: \.self) { e in
+                    VStack(alignment: .leading, spacing: 1) {
+                        HStack {
+                            Image(systemName: e.ok == nil ? "arrow.right.circle" : e.ok == true ? "checkmark.circle.fill" : "xmark.octagon.fill")
+                                .foregroundStyle(e.ok == nil ? Brand.muted : e.ok == true ? Brand.good : Brand.bad)
+                            Text("\(e.action ?? "") \(e.target ?? "")").font(.caption.weight(.semibold)).foregroundStyle(Brand.ink).lineLimit(1)
+                            Spacer()
+                            Text(model.clock.dayAndTime(e.t?.date)).font(.caption2).foregroundStyle(Brand.muted)
+                        }
+                        if let detail = e.detail { Text(detail).font(.caption2).foregroundStyle(Brand.inkSoft) }
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+                Text("Every bridge action from any client, kept on Docker1.").font(.caption).foregroundStyle(Brand.muted)
+            }
+        }
+    }
+
+    // MARK: Containers
+
+    private struct ContainerRow {
+        var name: String
+        var bridge: BridgeContainer?
+        var stats: SystemResponse.Container?
+    }
+
+    /// The bridge's seven (including stopped ones), plus anything else /system reports.
+    private var containerRows: [ContainerRow] {
+        let stats = model.system?.containers ?? []
+        var rows = (model.bridgeContainers?.containers ?? []).map { b in
+            ContainerRow(name: b.name, bridge: b, stats: stats.first { $0.name == b.name })
+        }
+        for s in stats where !rows.contains(where: { $0.name == s.name }) {
+            rows.append(ContainerRow(name: s.name ?? "?", bridge: nil, stats: s))
+        }
+        return rows
+    }
+
+    private func rowDetail(_ row: ContainerRow) -> String {
+        var parts: [String] = []
+        if let up = row.bridge?.uptimeSeconds { parts.append("up \(Durations.short(up))") }
+        if let s = row.stats { parts.append("\(String(format: "%.1f", s.cpuPct ?? 0))% CPU · \(bytes(s.memUsed))") }
+        if let restarts = row.bridge?.restartCount, restarts > 0 { parts.append("\(restarts) restarts") }
+        if let error = row.bridge?.error { parts.append(error) }
+        return parts.isEmpty ? "—" : parts.joined(separator: " · ")
+    }
+
+    private func stateLabel(_ b: BridgeContainer?) -> String {
+        guard let b else { return "" }
+        if b.state == "missing" { return "Not found" }
+        if let health = b.health, b.running == true { return health.capitalized }
+        return (b.state ?? "unknown").capitalized
+    }
+
+    private func stateIcon(_ b: BridgeContainer?) -> String {
+        guard let b, b.running == true else { return "xmark.octagon" }
+        return b.health == "unhealthy" ? "exclamationmark.triangle" : "checkmark.circle"
+    }
+
+    private func stateTint(_ b: BridgeContainer?) -> Color {
+        guard let b, b.running == true else { return Brand.bad }
+        switch b.health {
+        case "unhealthy": return Brand.bad
+        case "starting": return Brand.warn
+        default: return Brand.good
+        }
     }
 
     // MARK: Pieces

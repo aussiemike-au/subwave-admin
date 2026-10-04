@@ -211,9 +211,17 @@ The bundled `docker-socket-proxy` is `tecnativa/docker-socket-proxy:0.3.0` with 
   - `GET /webhooks` (for phase 6 push alerts)
   - `GET /debug/llm-calls/export?format=ndjson`
 
-## 6. Ops bridge (planned; not built yet)
+## 6. Ops bridge (`ops-bridge/`, LAN-only at `http://192.168.2.11:7720`)
 
-See spec §6. Allowlist: the seven containers listed in §4. **Stack restart must expect 503 `starting`** from the controller between steps.
+Bearer auth on everything except `GET /health`. Shapes (contract fixtures: `Fixtures/bridge-*.json`, generated from the real bridge):
+
+- `GET /containers` → `{containers[{name, state, running, health, startedAt, uptimeSeconds, restartCount, image}], station}`. `state` is `missing` for a container that doesn't exist; `health` is null without a healthcheck; `station` is `on-air | starting | down`.
+- `POST /containers/:name/restart` → `{name, ok, waitedMs, container, station}`. 403 off the allowlist, 409 while a stack restart runs, 502 if Docker refused.
+- `POST /stack/restart` → `{ok, steps[{name, ok, waitedMs, container, station, error?}]}`; it stops at the first failed step.
+- `GET /runpod/health` → `{ok, endpointId, jobs{completed, failed, inProgress, inQueue, retried}, workers{idle, initializing, ready, running, throttled, unhealthy}, checkedAt}` or `{ok: false, error}`.
+- `POST /geoip {ips}` → `{countries{ip: CC | null}, source, loadedAt}`; 503 without a database.
+- `GET /audit?limit=` → `{entries[{t, ip, action, target, ok, detail}]}`, newest first; `ok` is null on "requested" lines.
+- Errors: 401 bad token; 429 + `Retry-After` when rate-limited or locked out.
 
 ## Discrepancies found in Phase 0 (spec → reality)
 

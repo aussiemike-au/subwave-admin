@@ -12,6 +12,12 @@ final class DebugModel {
     private(set) var navidrome: NavidromePing?
     private(set) var debugError: String?
 
+    // Ops bridge (LAN-only; nil until configured or reachable)
+    private(set) var bridgeContainers: BridgeContainersResponse?
+    private(set) var runpod: RunPodHealth?
+    private(set) var bridgeAudit: [BridgeAuditEntry] = []
+    private(set) var bridgeError: String?
+
     // Ladder
     private(set) var running: LadderStep?
     private(set) var outcome: (step: LadderStep, ok: Bool, detail: String)?
@@ -29,16 +35,30 @@ final class DebugModel {
     @ObservationIgnored private let settings: AppSettings
     @ObservationIgnored private let access: AdminAccess
     @ObservationIgnored private var station: any StationControl
+    @ObservationIgnored private let bridgeClient: OpsBridgeClient
+    @ObservationIgnored private var bridge: any BridgeControl
 
-    init(client: SubWaveClient, settings: AppSettings, access: AdminAccess, log: ActionLog = ActionLog()) {
+    init(client: SubWaveClient, bridge: OpsBridgeClient, settings: AppSettings, access: AdminAccess, log: ActionLog = ActionLog()) {
         self.client = client
+        self.bridgeClient = bridge
         self.settings = settings
         self.access = access
         self.log = log
         station = client
+        self.bridge = bridge
         #if DEBUG
-        if Self.fixtureDir != nil { station = DryRunStation() }
+        if Self.fixtureDir != nil {
+            station = DryRunStation()
+            self.bridge = DryRunBridge()
+        }
         #endif
+    }
+
+    var bridgeConfigured: Bool {
+        #if DEBUG
+        if Self.fixtureDir != nil { return true }
+        #endif
+        return OpsBridgeClient.isConfigured(settings)
     }
 
     var clock: StationClock { StationClock(identifier: debug?.timezone ?? state?.timezone) }
@@ -53,6 +73,7 @@ final class DebugModel {
         #if DEBUG
         if let dir = Self.fixtureDir { return loadFixtures(dir) }
         #endif
+        bridgeStopped = false
         if lastReport == nil, let last = try? await client.doctorLast() { lastReport = last.report }
         await withDiscardingTaskGroup { group in
             if debugAllowed {
@@ -68,8 +89,32 @@ final class DebugModel {
                     self.navidrome = (try? await self.client.navidromePing()) ?? self.navidrome
                 }
             }
+            if self.bridgeConfigured {
+                group.addTask { @MainActor in await self.every(15) { await self.refreshBridge() } }
+                group.addTask { @MainActor in
+                    await self.every(30) { self.runpod = (try? await self.bridgeClient.runpodHealth()) ?? self.runpod }
+                }
+            }
         }
     }
+
+    /// Container state and the bridge's audit log. A rejected token stops this
+    /// until the next visit, so failures never pile toward the bridge's lockout.
+    private func refreshBridge() async {
+        guard !bridgeStopped else { return }
+        do {
+            bridgeContainers = try await bridgeClient.containers()
+            bridgeAudit = (try await bridgeClient.audit(limit: 10)).entries ?? []
+            bridgeError = nil
+        } catch let error as BridgeError {
+            bridgeError = error.message
+            if case .tokenRejected = error { bridgeStopped = true }
+            if case .lockedOut = error { bridgeStopped = true }
+        } catch {}
+    }
+
+    /// Set after a 401 or 429 from the bridge; cleared when the tab reopens.
+    @ObservationIgnored private var bridgeStopped = false
 
     private func every(_ seconds: Double, _ work: () async -> Void) async {
         while !Task.isCancelled {
@@ -98,7 +143,7 @@ final class DebugModel {
         defer { running = nil }
 
         do {
-            let detail = try await step.perform(on: station)
+            let detail = try await step.perform(on: station, bridge: bridge)
             outcome = (step, true, detail)
             log.record(step, ok: true, detail: detail)
         } catch {
@@ -117,6 +162,7 @@ final class DebugModel {
             log.record(step, ok: false, detail: "Not healthy after 60 s: \(describe(final))")
         }
         state = (try? await client.state()) ?? state
+        if step.needsBridge { await refreshBridge() }
     }
 
     func describe(_ s: RecoverySnapshot) -> String {

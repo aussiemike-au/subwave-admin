@@ -4,6 +4,7 @@ struct SettingsView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(AdminAccess.self) private var access
     let client: SubWaveClient
+    let bridge: OpsBridgeClient
 
     @State private var username = ""
     @State private var password = ""
@@ -12,6 +13,7 @@ struct SettingsView: View {
     @State private var isWorking = false
     @State private var adminResult: Result?
     @State private var testResults: [Result] = []
+    @State private var bridgeResults: [Result] = []
     @State private var keychainError: String?
 
     struct Result: Identifiable {
@@ -86,7 +88,7 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    urlField("Bridge URL", text: $settings.bridgeURL, prompt: "http://192.168.2.11:…")
+                    urlField("Bridge URL", text: $settings.bridgeURL, prompt: "http://192.168.2.11:7720")
                     SecureField(hasBridgeToken ? "Token saved (enter to replace)" : "Bearer token", text: $bridgeToken)
                     Button("Save token") { saveBridgeToken() }
                         .disabled(bridgeToken.isEmpty)
@@ -96,10 +98,17 @@ struct SettingsView: View {
                             hasBridgeToken = false
                         }
                     }
+                    Button {
+                        Task { await testBridge() }
+                    } label: {
+                        Label("Test bridge", systemImage: "bolt.horizontal.circle")
+                    }
+                    .disabled(isWorking || settings.bridgeURL.isEmpty)
+                    ForEach(bridgeResults) { resultRow($0) }
                 } header: {
                     Text("Ops bridge")
                 } footer: {
-                    Text("LAN only. Used for container restarts, GeoIP and RunPod health once the bridge is built (Phase 5).")
+                    Text("LAN only (home Wi-Fi or VPN). Container restarts (Tiers 4–5), container state, RunPod health and listener countries. Ten wrong tokens lock this phone out of the bridge for 15 minutes.")
                 }
 
                 Section {
@@ -226,6 +235,28 @@ struct SettingsView: View {
             }
         }
         testResults = results
+    }
+
+    private func testBridge() async {
+        isWorking = true
+        defer { isWorking = false }
+        var results: [Result] = []
+        do {
+            try await bridge.ping()
+            results.append(Result(ok: true, text: "Bridge reachable."))
+            if hasBridgeToken {
+                let r = try await bridge.containers()
+                let running = (r.containers ?? []).filter { $0.running == true }.count
+                results.append(Result(ok: true, text: "Token accepted. \(running) of \(r.containers?.count ?? 0) containers running; station \(r.station ?? "unknown")."))
+            } else {
+                results.append(Result(ok: false, text: "Save a token to use it."))
+            }
+        } catch let error as BridgeError {
+            results.append(Result(ok: false, text: error.message))
+        } catch {
+            results.append(Result(ok: false, text: error.localizedDescription))
+        }
+        bridgeResults = results
     }
 
     private func saveBridgeToken() {

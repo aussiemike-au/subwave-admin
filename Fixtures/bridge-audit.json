@@ -1,0 +1,44 @@
+{
+ "entries": [
+  {
+   "t": "2026-10-04T03:31:53.041Z",
+   "ip": "127.0.0.1",
+   "action": "stack-restart",
+   "target": "stack",
+   "ok": true,
+   "detail": "4 of 4 steps"
+  },
+  {
+   "t": "2026-10-04T03:31:53.039Z",
+   "ip": "127.0.0.1",
+   "action": "stack-step",
+   "target": "sub-wave-web",
+   "ok": true,
+   "detail": "2 s"
+  },
+  {
+   "t": "2026-10-04T03:31:51.031Z",
+   "ip": "127.0.0.1",
+   "action": "stack-step",
+   "target": "sub-wave-caddy",
+   "ok": true,
+   "detail": "2 s"
+  },
+  {
+   "t": "2026-10-04T03:31:49.022Z",
+   "ip": "127.0.0.1",
+   "action": "stack-step",
+   "target": "sub-wave-broadcast",
+   "ok": true,
+   "detail": "2 s"
+  },
+  {
+   "t": "2026-10-04T03:31:47.010Z",
+   "ip": "127.0.0.1",
+   "action": "stack-step",
+   "target": "sub-wave-controller",
+   "ok": true,
+   "detail": "2 s"
+  }
+ ]
+}

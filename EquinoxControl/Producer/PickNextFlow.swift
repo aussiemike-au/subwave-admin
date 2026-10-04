@@ -99,6 +99,6 @@ struct PickNextFlow {
     }
 
     static func describe(_ error: Error) -> String {
-        (error as? SubWaveError)?.message ?? error.localizedDescription
+        (error as? SubWaveError)?.message ?? (error as? BridgeError)?.message ?? error.localizedDescription
     }
 }

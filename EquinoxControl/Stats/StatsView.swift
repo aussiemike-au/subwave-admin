@@ -217,8 +217,15 @@ private struct AudienceSection: View {
 
 private struct ConnectionsSection: View {
     let model: StatsModel
+    @Environment(CountryLookup.self) private var countries
 
     var body: some View {
+        card.task(id: model.connections?.connections?.compactMap(\.ip)) {
+            await countries.resolve(model.connections?.connections?.map(\.ip) ?? [])
+        }
+    }
+
+    private var card: some View {
         Card(title: "Live connections", systemImage: "dot.radiowaves.left.and.right") {
             if let rows = model.connections?.connections {
                 if rows.isEmpty { QuietText("No open stream connections.") }
@@ -233,7 +240,8 @@ private struct ConnectionsSection: View {
                                     Badge(text: "You", systemImage: "person.fill", tint: Brand.pink)
                                 }
                             }
-                            Text([row.mount, ListenerDisplay.address(row.ip)].compactMap { $0 }.joined(separator: " · "))
+                            Text([row.mount, ListenerDisplay.address(row.ip), countries.country(for: row.ip).map(CountryLookup.label)]
+                                .compactMap { $0 }.joined(separator: " · "))
                                 .font(.caption)
                                 .foregroundStyle(Brand.inkSoft)
                         }
@@ -244,7 +252,9 @@ private struct ConnectionsSection: View {
                     }
                     .accessibilityElement(children: .combine)
                 }
-                Text("Country per connection needs the ops bridge's GeoIP lookup (Phase 5), and real addresses need the parked proxy changes.")
+                Text(rows.contains { countries.country(for: $0.ip) != nil }
+                     ? CountryLookup.attribution + "."
+                     : "Countries come from the ops bridge once real addresses arrive (proxy Changes 2–3 are parked, so every address is the proxy today).")
                     .font(.caption)
                     .foregroundStyle(Brand.muted)
             } else {

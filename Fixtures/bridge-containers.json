@@ -1,0 +1,73 @@
+{
+ "containers": [
+  {
+   "name": "sub-wave-caddy",
+   "state": "running",
+   "running": true,
+   "health": null,
+   "startedAt": "2026-10-01T10:00:00.000Z",
+   "uptimeSeconds": 235903,
+   "restartCount": 1,
+   "image": "ghcr.io/example/sub-wave-caddy:latest"
+  },
+  {
+   "name": "sub-wave-broadcast",
+   "state": "running",
+   "running": true,
+   "health": null,
+   "startedAt": "2026-10-01T10:00:00.000Z",
+   "uptimeSeconds": 235903,
+   "restartCount": 1,
+   "image": "ghcr.io/example/sub-wave-broadcast:latest"
+  },
+  {
+   "name": "sub-wave-controller",
+   "state": "running",
+   "running": true,
+   "health": "healthy",
+   "startedAt": "2026-10-01T10:00:00.000Z",
+   "uptimeSeconds": 235903,
+   "restartCount": 1,
+   "image": "ghcr.io/example/sub-wave-controller:latest"
+  },
+  {
+   "name": "sub-wave-web",
+   "state": "running",
+   "running": true,
+   "health": null,
+   "startedAt": "2026-10-01T10:00:00.000Z",
+   "uptimeSeconds": 235903,
+   "restartCount": 1,
+   "image": "ghcr.io/example/sub-wave-web:latest"
+  },
+  {
+   "name": "sub-wave-analyzer",
+   "state": "missing",
+   "running": false,
+   "health": null,
+   "startedAt": null,
+   "uptimeSeconds": null
+  },
+  {
+   "name": "sub-wave-docker-proxy",
+   "state": "running",
+   "running": true,
+   "health": null,
+   "startedAt": "2026-10-01T10:00:00.000Z",
+   "uptimeSeconds": 235903,
+   "restartCount": 1,
+   "image": "ghcr.io/example/sub-wave-docker-proxy:latest"
+  },
+  {
+   "name": "subwave-tts-adapter",
+   "state": "running",
+   "running": true,
+   "health": null,
+   "startedAt": "2026-10-01T10:00:00.000Z",
+   "uptimeSeconds": 235903,
+   "restartCount": 1,
+   "image": "ghcr.io/example/subwave-tts-adapter:latest"
+  }
+ ],
+ "station": "on-air"
+}

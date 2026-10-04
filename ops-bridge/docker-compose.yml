@@ -1,0 +1,64 @@
+# ~/equinox-ops-bridge/docker-compose.yml
+#
+# Equinox ops bridge, for the Equinox Control app's Tier 4-5 restarts, GeoIP
+# and RunPod health (spec §6). Two services:
+#   - bridge: one mounted bridge.mjs on node:22-alpine, no npm dependencies.
+#     LAN-only: published on 192.168.2.11 only (decided 3 Oct 2026). Every
+#     route except /health needs the bearer token from .env.
+#   - docker-proxy: its OWN tecnativa socket proxy on an internal network
+#     with no ports. haproxy.cfg.template replaces the image's rules so it
+#     allows only listing/inspecting containers and restarting the seven
+#     allowlisted ones. Sub Wave's GET-only proxy is untouched.
+#
+# Before first run:
+#   1. cp .env.example .env, then fill in BRIDGE_TOKEN and RUNPOD_API_KEY
+#   2. ./update-geoip.sh   (downloads this month's DB-IP country file)
+#   3. docker compose up -d
+
+services:
+  bridge:
+    image: node:22-alpine
+    container_name: equinox-ops-bridge
+    restart: unless-stopped
+    # The image's unprivileged user (uid 1000), not root. ./data must be
+    # writable by uid 1000 (see README: chown).
+    user: "node"
+    mem_limit: 192m
+    command: ["node", "/srv/bridge.mjs"]
+    volumes:
+      - ./bridge.mjs:/srv/bridge.mjs:ro
+      # audit.jsonl and the GeoIP CSV
+      - ./data:/data
+    env_file:
+      - ./.env
+    environment:
+      DOCKER_URL: "http://docker-proxy:2375"
+    ports:
+      - "192.168.2.11:7720:8080"
+    networks: [default, docker]
+    depends_on: [docker-proxy]
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  docker-proxy:
+    image: ghcr.io/tecnativa/docker-socket-proxy:0.3.0
+    container_name: equinox-ops-bridge-docker-proxy
+    restart: unless-stopped
+    mem_limit: 64m
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./haproxy.cfg.template:/usr/local/etc/haproxy/haproxy.cfg.template:ro
+    networks: [docker]
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  # Bridge <-> proxy only. internal: no route out, nothing else attached.
+  docker:
+    internal: true

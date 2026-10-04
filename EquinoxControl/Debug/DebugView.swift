@@ -124,39 +124,49 @@ private struct LadderCard: View {
                 .font(.caption)
                 .foregroundStyle(Brand.muted)
             ForEach(steps) { step in
-                Button {
-                    choose(step)
-                } label: {
-                    HStack(spacing: 12) {
-                        Image(systemName: step.systemImage)
-                            .font(.title3)
-                            .foregroundStyle(TierChip.tint(step.tier))
-                            .frame(width: 30)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(step.title).font(.headline).foregroundStyle(Brand.ink)
-                            Text(step.listenerImpact).font(.caption).foregroundStyle(Brand.inkSoft).lineLimit(2)
-                        }
-                        Spacer(minLength: 8)
-                        TierChip(tier: step.tier)
-                    }
-                    .padding(.vertical, 6)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .disabled(model.running != nil)
+                row(step).disabled(model.running != nil)
             }
             Divider().overlay(Brand.indigoRaised)
-            ForEach(["Restart TTS adapter", "Restart controller", "Restart broadcast container", "Restart the whole stack"], id: \.self) { title in
-                HStack(spacing: 12) {
-                    Image(systemName: "server.rack").foregroundStyle(Brand.muted).frame(width: 30)
-                    Text(title).font(.subheadline).foregroundStyle(Brand.muted)
-                    Spacer()
-                    Text("Phase 5").font(.caption).foregroundStyle(Brand.muted)
-                }
-                .accessibilityElement(children: .combine)
-                .accessibilityHint("Needs the ops bridge, which arrives in Phase 5")
+            Text("Container restarts (ops bridge, LAN only)")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(Brand.muted)
+            if !model.bridgeConfigured {
+                Label("Set the bridge URL and token in Settings to use these.", systemImage: "info.circle")
+                    .font(.caption)
+                    .foregroundStyle(Brand.inkSoft)
+            } else if let error = model.bridgeError {
+                Label(error, systemImage: "exclamationmark.triangle")
+                    .font(.caption)
+                    .foregroundStyle(Brand.amber)
+            }
+            ForEach([LadderStep.restartTTSAdapter, .restartController, .restartBroadcastContainer, .restartStack]) { step in
+                row(step)
+                    .disabled(!model.bridgeConfigured || model.running != nil)
+                    .opacity(model.bridgeConfigured ? 1 : 0.45)
             }
         }
+    }
+
+    private func row(_ step: LadderStep) -> some View {
+        Button {
+            choose(step)
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: step.systemImage)
+                    .font(.title3)
+                    .foregroundStyle(TierChip.tint(step.tier))
+                    .frame(width: 30)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(step.title).font(.headline).foregroundStyle(Brand.ink)
+                    Text(step.listenerImpact).font(.caption).foregroundStyle(Brand.inkSoft).lineLimit(2)
+                }
+                Spacer(minLength: 8)
+                TierChip(tier: step.tier)
+            }
+            .padding(.vertical, 6)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }
 

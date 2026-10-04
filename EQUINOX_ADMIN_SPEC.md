@@ -220,24 +220,17 @@ A mini-player pinned above the tab bar on every tab.
 
 ## 6. Ops bridge (Tier 4–5, GeoIP, RunPod)
 
+*Built in Phase 5: source and deploy steps in `ops-bridge/` (README there). Deployed by Michael to `~/equinox-ops-bridge/` on Docker1.*
+
 A small purpose-built service on Docker1, because Sub Wave can't restart containers and the phone must not hold a Docker socket or the RunPod key.
 
-- **Location:** `~/equinox-ops-bridge/` (Michael runs `mkdir` and `docker compose up -d`). Node 20 + TypeScript to match Sub Wave, or whatever is leanest.
-- **Docker access:** its **own** `tecnativa/docker-socket-proxy` with `CONTAINERS=1`, `POST=1`, on a private network. The bridge enforces a **hard allowlist** of container names: `sub-wave-caddy`, `sub-wave-broadcast`, `sub-wave-controller`, `sub-wave-web`, `sub-wave-analyzer`, `sub-wave-docker-proxy`, `subwave-tts-adapter`. Restart only: no create, exec, or delete.
-- **Endpoints:**
-  - `GET /health`
-  - `GET /containers` (allowlisted status, uptime, health)
-  - `POST /containers/:name/restart`
-  - `POST /stack/restart` (ordered: controller → broadcast → caddy → web, waiting for health between steps; the controller returns 503 `starting` until it's ready)
-  - `GET /runpod/health` (calls RunPod's `/v2/ot8rqceudp6niq/health` with a server-side key)
-  - `POST /geoip` (batch IP → country, offline DB, no third-party calls)
-  - `GET /audit` (append-only log of every action, who, and result)
-- **Auth:** long random bearer token stored in the app's Keychain, constant-time compare, rate-limited.
-- **Exposure: LAN-only (decided 3 Oct 2026).** Tiers 4–5 work only at home or over a VPN. If remote access is wanted later, use a separate hostname (e.g. `ops.equinoxradio.app`) behind **Cloudflare Access** with a service token, *in addition to* the bearer token. Never expose it unauthenticated.
-- **Development access:** Claude reaches Docker1 over SSH from Michael's Mac (alias `docker1`, key-based) for reading files. Michael still runs `mkdir` and `docker compose up` himself.
-- Michael already runs a Claude Ops MCP server and `~/claude-ops-agent` on Docker1 that restart containers. Look at them for conventions, but the app gets this narrow, separate service.
-
----
+- **Form (Docker1 convention):** one mounted `bridge.mjs` on `node:22-alpine`, with **zero npm dependencies**, `env_file`, `mem_limit` and log rotation, like `subwave-tts-adapter`.
+- **Docker access:** its **own** `tecnativa/docker-socket-proxy:0.3.0` on an internal network with no ports. Its haproxy template is replaced to allow only listing containers, inspecting the allowlisted ones, and restarting them. The stock `POST=1` would open create and delete too, so the spec's original `POST=1` was tightened. The bridge's own code enforces the same **hard allowlist**: `sub-wave-caddy`, `sub-wave-broadcast`, `sub-wave-controller`, `sub-wave-web`, `sub-wave-analyzer`, `sub-wave-docker-proxy`, `subwave-tts-adapter`. Restart only.
+- **Endpoints:** `GET /health` (public, says nothing), `GET /containers` (status, health, uptime, restart count, including stopped and missing containers, plus the station's `/health`), `POST /containers/:name/restart` (waits for healthy; the controller and Caddy also wait for the station's `/health` = on-air), `POST /stack/restart` (controller → broadcast → caddy → web, health between steps, stops at the first failure, one at a time), `GET /runpod/health`, `POST /geoip`, `GET /audit`.
+- **GeoIP:** DB-IP "IP to Country Lite" CSV (free, monthly, CC BY 4.0, so the app shows "IP geolocation by DB-IP"), streamed into typed arrays (IPv6 keyed by its top 64 bits); about 124 MB peak while loading. Private addresses and DB-IP's `ZZ` come back as null. The app asks only about real public addresses, so it sends nothing until PROXY_PROPOSAL Changes 2–3 land.
+- **Auth:** long random bearer token in the app's Keychain, constant-time compare. Ten failures per IP → 15-minute lockout (429 even with the right token); 60 requests a minute per IP. The app never retries a 401, and stops bridge polling on 401 or 429 until the Debug tab is reopened.
+- **Exposure: LAN-only (decided 3 Oct 2026).** Published on `192.168.2.11:7720` only. Tiers 4–5 work only at home or over a VPN. If remote access is wanted later, use a separate hostname behind **Cloudflare Access** with a service token, *in addition to* the bearer token. Never expose it unauthenticated.
+- **In the app:** Debug ladder Tiers 4–5 (restart TTS adapter or controller = Tier 4; restart broadcast container or the whole stack = Tier 5), each with Face ID + press-and-hold. The containers panel merges the bridge's state, health and uptime with `/system`'s CPU and memory. There's a RunPod endpoint panel (workers, queue, throttled and unhealthy warnings), the bridge's audit log, countries on listener connections, and **Test bridge** in Settings.
 
 ## 7. Engineering requirements
 
@@ -258,5 +251,5 @@ A small purpose-built service on Docker1, because Sub Wave can't restart contain
 2. **Producer** tab + **Monitor** mini-player (§5.5).
 3. **Stats** tab.
 4. **Debug** tab, Tiers 1–3.
-5. **Ops bridge** + Tiers 4–5 + GeoIP + RunPod health.
+5. **Ops bridge** + Tiers 4–5 + GeoIP + RunPod health (built; see §6 and `ops-bridge/README.md`).
 6. *Later:* push alerts (stream down, emergency loop, TTS fallback) via Sub Wave webhooks → bridge → APNs; Home Screen widget / Live Activity; Android.

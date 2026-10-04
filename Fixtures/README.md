@@ -12,3 +12,7 @@ How they were redacted:
 `GET /doctor` was deliberately **not** captured, because it runs the checks and has side effects. `doctor-last.json` holds the same report shape.
 
 At capture time, `listeners-connections.json` had zero connections. Its row shape is documented in `docs/API_MAP.md`.
+
+## Ops bridge fixtures (`bridge-*.json`)
+
+These come from the real `ops-bridge/bridge.mjs`, run on a Mac on 4 Oct 2026 against a **fake** Docker proxy and station. So the container names and response shapes are real, but the images, start times and restart counts are made up. `bridge-geoip.json` uses the real DB-IP country file. RunPod wasn't configured, so `bridge-runpod-unconfigured.json` shows that error shape. They're a contract test: the app's models must decode what the bridge actually sends.

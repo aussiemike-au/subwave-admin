@@ -156,6 +156,7 @@ private struct BoothMessageRow: View {
 struct ListenersCard: View {
     @Environment(AdminAccess.self) private var access
     @Environment(StreamMonitor.self) private var monitor
+    @Environment(CountryLookup.self) private var countries
     var model: LiveModel
 
     var body: some View {
@@ -191,7 +192,13 @@ struct ListenersCard: View {
         .accessibilityElement(children: .combine)
     }
 
-    @ViewBuilder private var connections: some View {
+    private var connections: some View {
+        connectionRows.task(id: model.connections?.connections?.compactMap(\.ip)) {
+            await countries.resolve(model.connections?.connections?.map(\.ip) ?? [])
+        }
+    }
+
+    @ViewBuilder private var connectionRows: some View {
         if let error = model.connectionsError {
             Label(error, systemImage: "exclamationmark.triangle")
                 .font(.footnote)
@@ -212,7 +219,8 @@ struct ListenersCard: View {
                                 Badge(text: "You · this iPhone", systemImage: "person.fill", tint: Brand.pink)
                             }
                         }
-                        Text([row.mount, ListenerDisplay.address(row.ip)].compactMap { $0 }.joined(separator: " · "))
+                        Text([row.mount, ListenerDisplay.address(row.ip), countries.country(for: row.ip).map(CountryLookup.label)]
+                            .compactMap { $0 }.joined(separator: " · "))
                             .font(.caption)
                             .foregroundStyle(Brand.inkSoft)
                     }
@@ -222,6 +230,9 @@ struct ListenersCard: View {
                         .foregroundStyle(Brand.muted)
                 }
                 .accessibilityElement(children: .combine)
+            }
+            if rows.contains(where: { countries.country(for: $0.ip) != nil }) {
+                Text(CountryLookup.attribution).font(.caption2).foregroundStyle(Brand.muted)
             }
             if rows.contains(where: { $0.ip.map(ListenerDisplay.isProxyHop) ?? false }) {
                 Text("Addresses show as “via proxy” until the nginx and Caddy changes in the proxy proposal land.")

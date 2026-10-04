@@ -1,0 +1,69 @@
+{
+ "ok": true,
+ "steps": [
+  {
+   "name": "sub-wave-controller",
+   "ok": true,
+   "waitedMs": 2004,
+   "container": {
+    "name": "sub-wave-controller",
+    "state": "running",
+    "running": true,
+    "health": "healthy",
+    "startedAt": "2026-10-01T10:00:00.000Z",
+    "uptimeSeconds": 235907,
+    "restartCount": 1,
+    "image": "ghcr.io/example/sub-wave-controller:latest"
+   },
+   "station": "on-air"
+  },
+  {
+   "name": "sub-wave-broadcast",
+   "ok": true,
+   "waitedMs": 2006,
+   "container": {
+    "name": "sub-wave-broadcast",
+    "state": "running",
+    "running": true,
+    "health": null,
+    "startedAt": "2026-10-01T10:00:00.000Z",
+    "uptimeSeconds": 235909,
+    "restartCount": 1,
+    "image": "ghcr.io/example/sub-wave-broadcast:latest"
+   },
+   "station": null
+  },
+  {
+   "name": "sub-wave-caddy",
+   "ok": true,
+   "waitedMs": 2007,
+   "container": {
+    "name": "sub-wave-caddy",
+    "state": "running",
+    "running": true,
+    "health": null,
+    "startedAt": "2026-10-01T10:00:00.000Z",
+    "uptimeSeconds": 235911,
+    "restartCount": 1,
+    "image": "ghcr.io/example/sub-wave-caddy:latest"
+   },
+   "station": "on-air"
+  },
+  {
+   "name": "sub-wave-web",
+   "ok": true,
+   "waitedMs": 2006,
+   "container": {
+    "name": "sub-wave-web",
+    "state": "running",
+    "running": true,
+    "health": null,
+    "startedAt": "2026-10-01T10:00:00.000Z",
+    "uptimeSeconds": 235913,
+    "restartCount": 1,
+    "image": "ghcr.io/example/sub-wave-web:latest"
+   },
+   "station": null
+  }
+ ]
+}
