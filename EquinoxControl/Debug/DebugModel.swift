@@ -73,7 +73,6 @@ final class DebugModel {
         #if DEBUG
         if let dir = Self.fixtureDir { return loadFixtures(dir) }
         #endif
-        bridgeStopped = false
         if lastReport == nil, let last = try? await client.doctorLast() { lastReport = last.report }
         await withDiscardingTaskGroup { group in
             if debugAllowed {
@@ -91,30 +90,57 @@ final class DebugModel {
             }
             if self.bridgeConfigured {
                 group.addTask { @MainActor in await self.every(15) { await self.refreshBridge() } }
-                group.addTask { @MainActor in
-                    await self.every(30) { self.runpod = (try? await self.bridgeClient.runpodHealth()) ?? self.runpod }
-                }
+                group.addTask { @MainActor in await self.every(30) { await self.refreshRunPod() } }
             }
         }
     }
 
-    /// Container state and the bridge's audit log. A rejected token stops this
-    /// until the next visit, so failures never pile toward the bridge's lockout.
+    /// Container state and the bridge's audit log.
     private func refreshBridge() async {
-        guard !bridgeStopped else { return }
+        guard !bridgeHalted else { return }
         do {
             bridgeContainers = try await bridgeClient.containers()
             bridgeAudit = (try await bridgeClient.audit(limit: 10)).entries ?? []
             bridgeError = nil
-        } catch let error as BridgeError {
-            bridgeError = error.message
-            if case .tokenRejected = error { bridgeStopped = true }
-            if case .lockedOut = error { bridgeStopped = true }
-        } catch {}
+        } catch {
+            noteBridgeFailure(error)
+        }
     }
 
-    /// Set after a 401 or 429 from the bridge; cleared when the tab reopens.
-    @ObservationIgnored private var bridgeStopped = false
+    private func refreshRunPod() async {
+        guard !bridgeHalted else { return }
+        do {
+            runpod = try await bridgeClient.runpodHealth()
+        } catch {
+            noteBridgeFailure(error)
+        }
+    }
+
+    // Every rejected token counts toward the bridge's 10-strike lockout, so
+    // after a 401 nothing more is sent until a DIFFERENT token is saved, and
+    // after a 429 nothing until Retry-After has passed. Reopening the tab
+    // doesn't lift either.
+
+    /// The saved token the bridge rejected.
+    @ObservationIgnored private var rejectedToken: Data?
+    /// When the bridge's lockout of this phone ends.
+    @ObservationIgnored private var lockedUntil: Date?
+
+    private var bridgeHalted: Bool {
+        if let until = lockedUntil, until > .now { return true }
+        if let rejected = rejectedToken, rejected == Keychain.read(.bridgeToken) { return true }
+        return false
+    }
+
+    private func noteBridgeFailure(_ error: Error) {
+        guard let error = error as? BridgeError else { return }
+        bridgeError = error.message
+        switch error {
+        case .tokenRejected: rejectedToken = Keychain.read(.bridgeToken)
+        case .lockedOut(let seconds): lockedUntil = Date.now.addingTimeInterval(TimeInterval(seconds))
+        default: break
+        }
+    }
 
     private func every(_ seconds: Double, _ work: () async -> Void) async {
         while !Task.isCancelled {

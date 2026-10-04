@@ -128,6 +128,20 @@ actor OpsBridgeClient: BridgeControl {
         session = URLSession(configuration: config)
     }
 
+    /// A pasted token, cleaned up: surrounding spaces and line breaks removed.
+    /// nil when empty or when whitespace remains inside.
+    nonisolated static func normalizeToken(_ raw: String) -> String? {
+        let token = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !token.isEmpty, !token.contains(where: \.isWhitespace) else { return nil }
+        return token
+    }
+
+    /// "1fd4… (64 characters)": enough to compare with the server's copy.
+    nonisolated static func savedTokenSummary() -> String? {
+        guard let data = Keychain.read(.bridgeToken), let token = String(data: data, encoding: .utf8) else { return nil }
+        return "\(token.prefix(4))… (\(token.count) characters)"
+    }
+
     /// True when a URL and token are stored. Nothing is sent otherwise.
     @MainActor static func isConfigured(_ settings: AppSettings) -> Bool {
         !settings.bridgeURL.trimmingCharacters(in: .whitespaces).isEmpty && Keychain.read(.bridgeToken) != nil

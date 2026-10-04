@@ -111,6 +111,16 @@ struct RestartLadderTests {
         }
     }
 
+    @Test func pastedTokensAreCleanedUp() {
+        let token = String(repeating: "a", count: 64)
+        #expect(OpsBridgeClient.normalizeToken(token) == token)
+        #expect(OpsBridgeClient.normalizeToken(" \(token)\n") == token)
+        #expect(OpsBridgeClient.normalizeToken("\t\(token) \r\n") == token)
+        #expect(OpsBridgeClient.normalizeToken("abc def") == nil)
+        #expect(OpsBridgeClient.normalizeToken("  \n ") == nil)
+        #expect(OpsBridgeClient.normalizeToken("") == nil)
+    }
+
     @Test func bridgeContractFixturesDecode() throws {
         func fixture<T: Decodable>(_ type: T.Type, _ name: String) throws -> T {
             let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()

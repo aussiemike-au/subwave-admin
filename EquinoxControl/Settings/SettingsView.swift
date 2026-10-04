@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct SettingsView: View {
     @Environment(AppSettings.self) private var settings
@@ -10,6 +11,7 @@ struct SettingsView: View {
     @State private var password = ""
     @State private var bridgeToken = ""
     @State private var hasBridgeToken = Keychain.read(.bridgeToken) != nil
+    @State private var tokenSummary = OpsBridgeClient.savedTokenSummary()
     @State private var isWorking = false
     @State private var adminResult: Result?
     @State private var testResults: [Result] = []
@@ -89,13 +91,23 @@ struct SettingsView: View {
 
                 Section {
                     urlField("Bridge URL", text: $settings.bridgeURL, prompt: "http://192.168.2.11:7720")
+                    if let tokenSummary {
+                        LabeledContent("Saved token", value: tokenSummary)
+                            .font(.footnote.monospaced())
+                    }
                     SecureField(hasBridgeToken ? "Token saved (enter to replace)" : "Bearer token", text: $bridgeToken)
-                    Button("Save token") { saveBridgeToken() }
+                    Button("Save token") { saveBridgeToken(bridgeToken) }
                         .disabled(bridgeToken.isEmpty)
+                    Button {
+                        saveBridgeToken(UIPasteboard.general.string ?? "")
+                    } label: {
+                        Label("Paste token from clipboard", systemImage: "doc.on.clipboard")
+                    }
                     if hasBridgeToken {
                         Button("Remove token", role: .destructive) {
                             try? Keychain.write(nil, for: .bridgeToken)
                             hasBridgeToken = false
+                            tokenSummary = nil
                         }
                     }
                     Button {
@@ -259,11 +271,17 @@ struct SettingsView: View {
         bridgeResults = results
     }
 
-    private func saveBridgeToken() {
+    private func saveBridgeToken(_ raw: String) {
+        guard let token = OpsBridgeClient.normalizeToken(raw) else {
+            bridgeResults = [Result(ok: false, text: raw.isEmpty ? "The clipboard is empty." : "That isn't a token: it contains spaces or line breaks in the middle.")]
+            return
+        }
         do {
-            try Keychain.write(Data(bridgeToken.utf8), for: .bridgeToken)
+            try Keychain.write(Data(token.utf8), for: .bridgeToken)
             bridgeToken = ""
             hasBridgeToken = true
+            tokenSummary = OpsBridgeClient.savedTokenSummary()
+            bridgeResults = [Result(ok: true, text: "Token saved. Tap Test bridge to check it.")]
         } catch {
             keychainError = "Couldn't save the token to the Keychain."
         }
