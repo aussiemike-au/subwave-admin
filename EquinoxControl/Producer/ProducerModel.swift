@@ -192,6 +192,14 @@ final class ProducerModel {
         }
     }
 
+    /// What plays after a skip, for confirmations.
+    var afterSkipLine: String {
+        if let next = state?.upcoming?.first {
+            return "Next up: \(next.title ?? "—")\(next.artist.map { " · \($0)" } ?? "")."
+        }
+        return "Nothing is queued, so the DJ or the auto playlist fills the slot."
+    }
+
     func pickNext(_ track: LibraryTrack, playNow: Bool) async -> PickNextResult {
         // Fresh queue, so nothing added since the last poll is missed.
         if let fresh = try? await client.state() { state = fresh }
@@ -203,9 +211,15 @@ final class ProducerModel {
     // MARK: Skip and takeover
 
     func skip() async -> Result<SkipResponse, SubWaveError> {
+        let skipped = state?.current?.subsonicID
         do {
             let r = try await client.skip()
-            await refresh()
+            // /state can lag the skip by a moment; wait for the current track to change.
+            for _ in 0..<3 {
+                await refresh()
+                if state?.current?.subsonicID != skipped { break }
+                try? await Task.sleep(for: .seconds(1.5))
+            }
             return .success(r)
         } catch let error as SubWaveError {
             return .failure(error)

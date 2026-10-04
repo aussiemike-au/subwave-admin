@@ -197,7 +197,7 @@ private struct SkipSheet: View {
                 }
             }
         }
-        Text(nextLine).font(.subheadline).foregroundStyle(Brand.inkSoft)
+        Text(model.afterSkipLine).font(.subheadline).foregroundStyle(Brand.inkSoft)
         Button {
             working = true
             Task {
@@ -212,13 +212,6 @@ private struct SkipSheet: View {
         .buttonStyle(.borderedProminent)
         .tint(Brand.pink)
         .disabled(working)
-    }
-
-    private var nextLine: String {
-        if let next = model.state?.upcoming?.first {
-            return "Next up: \(next.title ?? "—")\(next.artist.map { " · \($0)" } ?? "")."
-        }
-        return "Nothing is queued, so the DJ or the auto playlist fills the slot."
     }
 
     @ViewBuilder private func result(_ outcome: Result<SkipResponse, SubWaveError>) -> some View {
@@ -319,6 +312,9 @@ private struct TakeoverDurationView: View {
     @State private var customMinutes = 90
     @State private var working = false
     @State private var outcome: Result<ScheduleOverride?, SubWaveError>?
+    @State private var confirmSkip = false
+    @State private var skipping = false
+    @State private var skipOutcome: Result<SkipResponse, SubWaveError>?
 
     private var minutes: Int? {
         switch length {
@@ -345,7 +341,48 @@ private struct TakeoverDurationView: View {
                 warning("\(title) plays until \(model.clock.time(startsAt)), so the takeover starts then and gets about \(Durations.short(airtime)) on air, not the full window. The clock starts now.")
             case .neverAirs(let trackEndsAt):
                 warning("\(title) plays until \(model.clock.time(trackEndsAt)), after this takeover would end at \(model.clock.time(expiry)). It would never go on air. Choose a longer takeover, or skip the track first.")
+                Button {
+                    confirmSkip = true
+                } label: {
+                    Label(skipping ? "Skipping…" : "Skip this track first", systemImage: "forward.end.fill")
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.bordered)
+                .tint(Brand.pink)
+                .disabled(skipping)
+                .confirmationDialog("Skip \(title)?", isPresented: $confirmSkip, titleVisibility: .visible) {
+                    Button("Skip now", role: .destructive) { skipCurrent() }
+                } message: {
+                    Text("\(model.afterSkipLine) The timing is checked again before you start the takeover.")
+                }
             }
+        }
+        skipReport
+    }
+
+    @ViewBuilder private var skipReport: some View {
+        switch skipOutcome {
+        case .success(let r)?:
+            Label("Skipped. Now playing: \(model.state?.current?.title ?? "—").", systemImage: "checkmark.circle.fill")
+                .font(.footnote)
+                .foregroundStyle(Brand.good)
+            if r.autoPlaylistMayFill {
+                warning("The DJ's pick wasn't ready, so the auto playlist may fill this slot.")
+            }
+        case .failure(let error)?:
+            Label("Skip failed: \(error.message)", systemImage: "xmark.octagon.fill")
+                .font(.footnote)
+                .foregroundStyle(Brand.bad)
+        case nil:
+            EmptyView()
+        }
+    }
+
+    private func skipCurrent() {
+        skipping = true
+        Task {
+            skipOutcome = await model.skip()
+            skipping = false
         }
     }
 
@@ -408,6 +445,9 @@ private struct TakeoverDurationView: View {
         .brandScreen()
         .navigationTitle("How long?")
         .sensoryFeedback(trigger: outcome.map { if case .success = $0 { true } else { false } }) { _, ok in
+            ok.map { $0 ? SensoryFeedback.success : SensoryFeedback.error }
+        }
+        .sensoryFeedback(trigger: skipOutcome.map { if case .success = $0 { true } else { false } }) { _, ok in
             ok.map { $0 ? SensoryFeedback.success : SensoryFeedback.error }
         }
     }
