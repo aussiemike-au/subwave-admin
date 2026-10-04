@@ -8,7 +8,20 @@ struct RootView: View {
     let services: AppServices
     @Environment(AppLock.self) private var lock
     @Environment(\.scenePhase) private var scenePhase
-    @State private var tab: Tab = .live
+    @State private var tab: Tab = {
+        #if DEBUG
+        // `-startTab stats` etc., for simulator checks.
+        switch UserDefaults.standard.string(forKey: "startTab") {
+        case "producer": return .producer
+        case "stats": return .stats
+        case "debug": return .debug
+        case "settings": return .settings
+        default: return .live
+        }
+        #else
+        return .live
+        #endif
+    }()
 
     var body: some View {
         TabView(selection: $tab) {
@@ -20,8 +33,7 @@ struct RootView: View {
                 .monitorBar()
                 .tabItem { Label("Producer", systemImage: "slider.horizontal.3") }
                 .tag(Tab.producer)
-            ComingSoonView(title: "Stats", phase: 3, systemImage: "chart.xyaxis.line",
-                           summary: "Listeners over time, audience, interactions and the station brain.")
+            StatsView(model: services.stats) { tab = .settings }
                 .monitorBar()
                 .tabItem { Label("Stats", systemImage: "chart.xyaxis.line") }
                 .tag(Tab.stats)

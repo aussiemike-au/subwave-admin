@@ -137,6 +137,9 @@ Top-level fields: `current`, `upcoming[]`, `history[]` (≤50), `nextTransition`
 
 ## 3. Stats
 
+- `GET /listeners?sinceMinutes=` returns **one sample per minute**, clamped server-side to 7 days (`C/routes/listeners.ts:19-21`), so 7 d is about 10,000 rows. Bucket client-side, keeping each bucket's peak.
+- `GET /audience` `days[].date` is a UTC `YYYY-MM-DD`; `countries[].country` is ISO 3166-1 alpha-2; `referrers[].source` includes `direct`, `app-ios`, `app-android`, `desktop`, hostnames, and LAN addresses.
+
 | Route | Auth | Notes |
 |---|---|---|
 | `GET /stats` | A | `{t, llm, tts, djLog{count, byKind}, requests}`. **`llm` and `tts` are rolling windows of the last 120 calls since boot.** `requests` survive restarts, and `llm.budget` is a durable per-UTC-day tally. `tts` has `{window, count, ok, failed, fellBack, fallbackRate, latency{avg, p50, p95, max}, chars, byEngine[], byKind[]}`. `llm` has `{provider, activeModel, agent, agentTimeoutMs, budget, byKind, byModel, cost, count, ok, failed, successRate, latency, tokens, window}` |

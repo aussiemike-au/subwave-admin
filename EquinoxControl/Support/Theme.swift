@@ -7,6 +7,8 @@ enum Brand {
     static let indigoRaised = Color(hex: 0x2A1F5C)
     static let violet = Color(hex: 0x6B3FD4)
     static let pink = Color(hex: 0xEC4AA6)
+    /// The pink one step lighter, for a selected or hovered mark.
+    static let pinkLifted = Color(hex: 0xF27DBF)
     static let amber = Color(hex: 0xFF8A3D)
     static let ink = Color(hex: 0xFFF3E8)
     static let inkSoft = Color(hex: 0xC9BFE6)

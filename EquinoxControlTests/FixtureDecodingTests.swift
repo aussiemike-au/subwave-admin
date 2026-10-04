@@ -75,6 +75,27 @@ struct FixtureDecodingTests {
         #expect(probe.values?.stream?.idleWhenEmpty == false)
     }
 
+    @Test func statsFeeds() throws {
+        let listeners = try decode(ListenerHistory.self, "listeners-1440.json")
+        #expect(listeners.samples?.count == 1441)
+        let audience = try decode(AudienceResponse.self, "audience-43200.json")
+        #expect(audience.sessions == 178)
+        #expect(audience.countries?.first?.country == "US")
+        #expect(audience.days?.count == 31)
+        let stats = try decode(StatsResponse.self, "stats.json")
+        #expect(stats.llm?.agentTimeoutMs == 45000)
+        #expect(stats.tts?.byEngine?.map(\.engine) == ["remote", "cloud"])
+        #expect(stats.requests?.byPath?.first?.path == "agent")
+    }
+
+    @Test func listenerBucketsKeepThePeak() throws {
+        let listeners = try decode(ListenerHistory.self, "listeners-1440.json")
+        let points = StatsModel.bucketPeaks(listeners.samples ?? [], seconds: 300)
+        #expect(points.count <= 290)
+        #expect(points.map(\.count).max() == listeners.samples?.compactMap(\.count).max())
+        #expect(points == points.sorted { $0.date < $1.date })
+    }
+
     @Test func unknownSourceIsKept() throws {
         let json = #"{"subsonic_id":"x","source":"brand-new-kind"}"#
         let item = try JSONDecoder().decode(QueueItem.self, from: Data(json.utf8))

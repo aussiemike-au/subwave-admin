@@ -27,12 +27,14 @@ final class AppServices {
     let client: SubWaveClient
     let live: LiveModel
     let producer: ProducerModel
+    let stats: StatsModel
     let monitor: StreamMonitor
 
     init() {
         client = SubWaveClient(settings: settings, access: access)
         live = LiveModel(client: client, settings: settings, access: access)
         producer = ProducerModel(client: client)
+        stats = StatsModel(client: client)
         monitor = StreamMonitor(client: client, settings: settings)
     }
 }

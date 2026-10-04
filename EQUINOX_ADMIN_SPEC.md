@@ -183,11 +183,13 @@ A mini-player pinned above the tab bar on every tab.
 
 ### 5.3 Stats
 
-- **Listeners:** Swift Charts line for 1 h / 24 h / 7 d (`/listeners`); current and peak.
-- **Audience:** sessions over time, top countries (flags), referrers, paths for 24 h / 7 d / 30 d / 60 d (`/audience` keeps only 60 days). Caption it "Sub Wave player and apps only" until the landing page sends the beacon.
-- **Live connections:** table with duration, device, and country (from the bridge).
-- **Interactions:** requests (count, outcomes), likes (top and recent).
-- **Station brain:** LLM calls, latency vs timeout, token use and budget; TTS calls by engine, latency (p50/p95) and **fallback rate** (RunPod health at a glance). Label the LLM and TTS figures "last 120 calls since the controller restarted". Budget is today's tally (UTC).
+- **One range row** at the top scopes the whole tab: **1 h · 24 h · 7 d · 30 d · 60 d**. `/listeners` keeps only 7 days, so at 30 d and 60 d the listener chart shows the last 7 and says so. `/audience` keeps 60 days. The tab refreshes every 60 s up to 24 h and every 5 min beyond (7 days of listener samples is about 10,000 rows). A refetch dims the previous render instead of blanking it.
+- **Listeners:** now and peak, plus a Swift Charts step line (2 px, 10% wash) of the **highest count per bucket** (1 min / 5 min / 1 h). The peak is labelled, drag to read any time, and a "Show as table" twin lists hourly or daily peaks.
+- **Audience:** sessions, a sessions-per-UTC-day column chart (busiest day labelled), and ranked bars for countries (flag + name), referrers ("Direct", "iOS app", "Home network", …) and pages. The tail beyond 8 folds into "Other". Caption: "Sub Wave player and apps only" until the landing page sends the beacon; at 60 d, "only 60 days are kept".
+- **Live connections:** device, mount, address ("via proxy" until Changes 2–3), time connected, and "You" on the Monitor's own row. Country waits for the bridge's GeoIP (Phase 5).
+- **Interactions:** requests (count, picked %, typical wait, by path) from `/stats.requests`, and likes (total, top 5) from `/likes`.
+- **Station brain:** LLM calls, latency p50/p95, a p95-vs-`agentTimeoutMs` meter, tokens, today's budget (a meter when capped, otherwise "no cap"), and calls by kind. TTS calls, latency, fallback rate (status colour + icon when RunPod fell back), and calls by engine. Caption: "last 120 calls since the controller last restarted; budget is today's tally (UTC)".
+- **Chart rules** (dataviz method): one data hue (brand pink, validated against the indigo surface), hairline grids, text in ink tokens, status colours only for meaning, every value reachable without hover. Ranked bars carry their values at the tip; when every value is equal, they become a plain list.
 
 ### 5.4 Debug
 

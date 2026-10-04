@@ -87,7 +87,7 @@ struct MiniPlayer: View {
     private var secondary: String? {
         switch monitor.phase {
         case .stopped:
-            return "Counts as a listener, so the DJ wakes up"
+            return "Also wakes a paused DJ"
         case .playing:
             guard let live = monitor.liveEdge?.title, live != monitor.heard?.title else { return nil }
             return "On air at the live edge: \(live)"

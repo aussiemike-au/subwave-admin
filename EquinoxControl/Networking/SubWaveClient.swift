@@ -98,6 +98,19 @@ actor SubWaveClient {
         try await get("listeners/connections", admin: true, timeout: 20)
     }
 
+    // MARK: Stats (admin)
+
+    /// One sample a minute; 7 days is about 10,000 samples.
+    func listenerHistory(sinceMinutes: Int) async throws -> ListenerHistory {
+        try await get("listeners", query: [URLQueryItem(name: "sinceMinutes", value: String(sinceMinutes))], admin: true)
+    }
+
+    func audience(sinceMinutes: Int) async throws -> AudienceResponse {
+        try await get("audience", query: [URLQueryItem(name: "sinceMinutes", value: String(sinceMinutes))], admin: true)
+    }
+
+    func stats() async throws -> StatsResponse { try await get("stats", admin: true) }
+
     // MARK: Producer (admin, except similar-tracks)
 
     func skip() async throws -> SkipResponse { try await post("dj/skip") }
