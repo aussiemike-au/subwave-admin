@@ -16,6 +16,7 @@ Four tabs, plus Settings:
 |---|---|---|
 | **Live** | What is happening on air, in detail | Read-only |
 | **Producer** | Big, thumb-friendly controls | On-air actions, each confirmed |
+| *(every tab)* | **Monitor** mini-player above the tab bar | Play/stop the live stream (§5.5) |
 | **Stats** | Listening and station stats | Read-only |
 | **Debug** | The web debug portal, plus a restart ladder | Confirmed controls, least to most disruptive |
 
@@ -25,6 +26,7 @@ Four tabs, plus Settings:
 
 - Public URL: `https://equinoxradio.app` (Cloudflare tunnel → `equinox-web` nginx on `192.168.2.11:7710` → Sub Wave Caddy on `:7700`).
 - LAN URL: `http://192.168.2.11:7700` (needs `NSAllowsLocalNetworking` in ATS).
+- Stream: `<site root>/stream.mp3` (Caddy → Icecast). It is **not** under `/api`; `/api/stream.mp3` would reach the controller. Take the mount from `/now-playing.stream.mount`.
 - Caddy strips `/api`: every controller route below is reached as `/api/<route>`.
 - Containers (from upstream compose): `sub-wave-caddy`, `sub-wave-broadcast` (Liquidsoap + Icecast), `sub-wave-controller` (API + DJ brain), `sub-wave-web` (Next.js UI), `sub-wave-docker-proxy`, `sub-wave-analyzer` (**on by default**, lean image; CLAP sounds-alike needs `ANALYZER_HEAVY=1`, which is off at Equinox), and optional `sub-wave-tts-heavy` (not running). Michael's `~/subwave/docker-compose.override.yml` adds the TTS adapter as **`subwave-tts-adapter`** (note: no hyphen after "sub"). It's on the stack's default network, at `http://tts-adapter:8080/speak` internally and `127.0.0.1:8095` on the host only.
 - Front door: `~/equinox-web/` runs container `equinox-web` (nginx, `:7710`). It serves the landing page and proxies everything else to `192.168.2.11:7700`. cloudflared runs as a container on Docker1 and reaches nginx through the host port.
@@ -163,8 +165,21 @@ Large, square, high-contrast tiles. Every on-air action gets a confirmation shee
 1. **Skip.** Confirm → `POST /dj/skip`. Show what's next, and warn when `pending && !committed`.
 2. **Pick next (choose from 5).** Source picker (Show playlist · Sounds like this · New · Search), five big cards with cover art, **Shuffle again**, Play next / Play now. Use the flow in §4.2. Hide "Sounds like this" while `/similar-tracks` reports anything other than `ok`.
 3. **Takeover.** Grid of all shows (from `/schedule`: name, host avatar, topic) plus **Default programming**. Tap a show, then a duration sheet: **1 h · 2 h · 3 h · 4 h · Until the schedule changes · Custom** (15–720 min, 15-min steps). Confirm → `POST /schedule/override`. While a takeover is live, show a banner with time left and **End takeover** (`DELETE`). Mention that it lands at the next track boundary.
+   - **Track-length warnings.** The takeover's clock starts when it's requested, but it only goes on air, and only gives way, at a track boundary. Equinox has `fadeAtShowEnd` off, and that fade never applies to the track already playing anyway. So, with a 60 s tolerance (the server's `BOUNDARY_TOLERANCE_SEC`):
+     - **Before starting**, from the current track's end (`/state.current.startedAt` + `/now-playing.duration`): warn when the takeover would start late and get less air ("starts at 10:42 and gets about 25 min"), or would **never air** because the track outlasts the whole window.
+     - **While live** (Producer banner and Live show card): warn when the current track ends after `expiresAt`, so the show overruns ("runs until 11:58, about 1 h 6 min past its end").
 
 *Later, not v1:* DJ say, run skill, air jingle/SFX, auto-pick toggle.
+
+### 5.5 Monitor (on every tab)
+
+A mini-player pinned above the tab bar on every tab.
+
+- **Playback:** AVPlayer on `<site root>/stream.mp3`, with audio session `.playback`. Background audio needs **Background Modes → Audio** (`UIBackgroundModes` = `audio`). Stop tears the player down, and Play starts a fresh item, so it always rejoins the live edge (a live stream can't resume where it paused).
+- **Lock screen and Control Centre:** `MPNowPlayingInfoCenter` with title, artist, album, cover art from `/cover/<id>`, and `IsLiveStream`. `MPRemoteCommandCenter` play, pause (= stop), stop and toggle; skip and seek are disabled. Stop on an audio interruption and resume if the system says so. Stop when headphones are unplugged.
+- **"You're hearing" vs live edge:** every listener sits `stream.bufferSeconds` (22 s) behind `/now-playing`. The bar shows the `/state` track that was on air that long ago ("You're hearing · ~22 s behind live"), and the live-edge title underneath when it has moved on. The stream does carry ICY titles, but AVPlayer doesn't deliver them to `AVPlayerItemMetadataOutput` for this mount, so they aren't used (API map Discrepancies 18). While playing, the bar polls `/now-playing` + `/state` every 10 s (public routes only), in the background too.
+- **Own connection:** the Monitor sends `User-Agent: EquinoxControl/<version> (monitor; <install id>)`, with a random 8-character id per install. The Live tab labels the matching `/listeners/connections` row "You · this iPhone", and the listener count reads "now, including you" while playing. IPs can't do this until PROXY_PROPOSAL Changes 2–3 land.
+- **Side effect:** with `llm.pauseWhenEmpty` on, the Monitor counts as a listener, so starting it wakes the DJ (LLM picks resume). The bar says so while stopped.
 
 ### 5.3 Stats
 
@@ -231,7 +246,7 @@ A small purpose-built service on Docker1, because Sub Wave can't restart contain
 
 0. ~~**Discovery:** clone Sub Wave at `v1.16.0`, confirm this map against the source and the live station, capture fixtures, list any discrepancies. **No code yet.**~~ Done 3 Oct 2026: see `docs/API_MAP.md`, `docs/PROXY_PROPOSAL.md`, `Fixtures/`.
 1. Skeleton, Settings, Keychain, Face ID, **Live** tab.
-2. **Producer** tab.
+2. **Producer** tab + **Monitor** mini-player (§5.5).
 3. **Stats** tab.
 4. **Debug** tab, Tiers 1–3.
 5. **Ops bridge** + Tiers 4–5 + GeoIP + RunPod health.

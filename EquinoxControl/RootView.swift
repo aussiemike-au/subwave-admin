@@ -13,21 +13,25 @@ struct RootView: View {
     var body: some View {
         TabView(selection: $tab) {
             LiveView(model: services.live) { tab = .settings }
+                .monitorBar()
                 .tabItem { Label("Live", systemImage: "dot.radiowaves.left.and.right") }
                 .tag(Tab.live)
-            ComingSoonView(title: "Producer", phase: 2, systemImage: "slider.horizontal.3",
-                           summary: "Skip, pick the next track from five, and show takeovers.")
+            ProducerView(model: services.producer) { tab = .settings }
+                .monitorBar()
                 .tabItem { Label("Producer", systemImage: "slider.horizontal.3") }
                 .tag(Tab.producer)
             ComingSoonView(title: "Stats", phase: 3, systemImage: "chart.xyaxis.line",
                            summary: "Listeners over time, audience, interactions and the station brain.")
+                .monitorBar()
                 .tabItem { Label("Stats", systemImage: "chart.xyaxis.line") }
                 .tag(Tab.stats)
             ComingSoonView(title: "Debug", phase: 4, systemImage: "stethoscope",
                            summary: "The web debug portal and the restart ladder.")
+                .monitorBar()
                 .tabItem { Label("Debug", systemImage: "stethoscope") }
                 .tag(Tab.debug)
             SettingsView(client: services.client)
+                .monitorBar()
                 .tabItem { Label("Settings", systemImage: "gearshape") }
                 .tag(Tab.settings)
         }
@@ -45,7 +49,13 @@ struct RootView: View {
                 Task { await lock.unlock() }
             }
         }
-        .task { await lock.unlock() }
+        .task {
+            #if DEBUG
+            // For simulator checks of the Monitor, where nothing can tap Play.
+            if ProcessInfo.processInfo.arguments.contains("-autoplayMonitor") { services.monitor.play() }
+            #endif
+            await lock.unlock()
+        }
     }
 }
 

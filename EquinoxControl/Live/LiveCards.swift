@@ -135,6 +135,14 @@ struct ShowCard: View {
                 }
             }
 
+            if let ends = model.takeover?.expiresAt?.date, let track = model.currentTrackEnd,
+               let over = TakeoverTiming.overrun(trackEndsAt: track.endsAt, takeoverEndsAt: ends) {
+                Label("The current track runs until \(model.clock.time(track.endsAt)), so this takeover overruns by about \(Durations.short(over)).",
+                      systemImage: "clock.badge.exclamationmark")
+                    .font(.footnote)
+                    .foregroundStyle(Brand.amber)
+            }
+
             FlowLayout(spacing: 8) {
                 if model.state?.autoPick == true, model.djPause != .none {
                     Badge(text: "AI picking paused", systemImage: "pause.circle", tint: Brand.amber)

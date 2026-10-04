@@ -67,7 +67,8 @@ nonisolated enum ListenerDisplay {
             else { nil }
 
         let client: String? =
-            if lower.contains("subwave") || lower.contains("sub-wave") { "Sub Wave app" }
+            if lower.contains("equinoxcontrol") { "Equinox Control" }
+            else if lower.contains("subwave") || lower.contains("sub-wave") { "Sub Wave app" }
             else if lower.contains("applecoremedia") { "Apple audio" }
             else if lower.contains("vlc") { "VLC" }
             else if lower.contains("lavf") || lower.contains("ffmpeg") { "FFmpeg" }

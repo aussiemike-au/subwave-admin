@@ -129,6 +129,12 @@ Top-level fields: `current`, `upcoming[]`, `history[]` (≤50), `nextTransition`
 
 > Undo caveat: the items removed in step 3 aren't restored. If the user cancels after step 3, re-queue them with `queue-track`.
 
+### Stream (site root, not `/api`)
+
+- `GET /stream.mp3` (P): Icecast MP3 via Caddy, 192 kbps. Opus/FLAC/AAC mounts are off at Equinox. Take the mount from `/now-playing.stream.mount`.
+- Each connection counts in `listeners.current`, which wakes the DJ when `llm.pauseWhenEmpty` is on.
+- `/listeners/connections` shows the client's `User-Agent`. The app's Monitor sends `EquinoxControl/<version> (monitor; <install id>)` so it can find its own row.
+
 ## 3. Stats
 
 | Route | Auth | Notes |
@@ -218,3 +224,4 @@ See spec §6. Allowlist: the seven containers listed in §4. **Stack restart mus
 15. **The iOS deployment target** must be 17.0 on the **EquinoxControl target** (Build Settings → Minimum Deployments). Resolved 3 Oct 2026: the target is now **17.6** in `project.pbxproj` (set in Xcode). The project level is still 27.0, which the target overrides. The code also builds at 17.0.
 16. **Booth feed role:** what Tom and Emma said on air is `role: "segment"`, not `role: "dj"`. In the 3 Oct fixture, all 12 `dj` messages are pick reasoning (`kind: pick`), and the 14 spoken lines are `segment`. The app shows `segment` (plus any `dj` message with a non-empty `meta.say`) as "On air", and everything under "Everything".
 17. **"Nobody listening" is not `streamIdle` at Equinox.** Two separate settings pause things when Icecast reports 0 listeners. `values.llm.pauseWhenEmpty` (**on** at Equinox) stops all DJ LLM work (picks, links, requests) and the auto playlist plays on (`djCallsAllowed()`, `C/broadcast/listeners.ts:239`). `values.stream.idleWhenEmpty` (**off** at Equinox) pauses the whole programme after `idleAfterMinutes` and is the only thing that sets `/state.streamIdle`. Checked live on 4 Oct 2026: 0 listeners, `streamIdle: false`, current and recent tracks `source: "auto"`, nothing queued. `pauseWhenEmpty` appears only in `/settings`, so the app reads it from the one-off credential check, never by polling. Note that a phone playing the stream counts as a listener, so monitoring wakes the DJ.
+18. **The stream is at the site root, not under `/api`:** `https://equinoxradio.app/stream.mp3` (`docker/Caddyfile` `@streams`). Icecast serves ICY metadata on request (`icy-metaint: 16000`, `StreamTitle='Artist - Title'`, pushed by `radio.liq` at each track start), but on iOS 27 AVPlayer doesn't deliver it to `AVPlayerItemMetadataOutput` for this mount (checked 4 Oct 2026, across a track change). Listeners lag the live edge by `stream.bufferSeconds` (22 s), so "what you're hearing" = the `/state` track on air that long ago, as Sub Wave's own player does (#1114).

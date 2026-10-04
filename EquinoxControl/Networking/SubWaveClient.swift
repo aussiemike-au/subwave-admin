@@ -12,6 +12,8 @@ nonisolated enum SubWaveError: Error, Equatable, Sendable {
     /// 503 `{status:"starting"}`: the controller is booting.
     case starting
     case http(status: Int)
+    /// 400, 404 or 409 with the server's `{error, reason}`.
+    case refused(status: Int, reason: String?, message: String?)
     case transport(String)
     case decoding(String)
 
@@ -23,6 +25,7 @@ nonisolated enum SubWaveError: Error, Equatable, Sendable {
         case .lockedOut: "Admin access is locked out after too many failed attempts."
         case .starting: "The controller is restarting."
         case .http(let status): "The server returned HTTP \(status)."
+        case .refused(let status, _, let message): message ?? "The server refused the request (HTTP \(status))."
         case .transport(let detail): detail
         case .decoding(let detail): "Unexpected response: \(detail)"
         }
@@ -35,6 +38,14 @@ nonisolated enum SubWaveError: Error, Equatable, Sendable {
         default: false
         }
     }
+}
+
+nonisolated enum QueueRemoveOutcome: Sendable, Equatable {
+    case removed
+    /// 409 `already-playing`: locked in, it will play.
+    case alreadyPlaying
+    /// 409 `not-queued`: already gone.
+    case notQueued
 }
 
 /// The one client for Sub Wave's public and admin routes. See docs/API_MAP.md.
@@ -87,7 +98,79 @@ actor SubWaveClient {
         try await get("listeners/connections", admin: true, timeout: 20)
     }
 
+    // MARK: Producer (admin, except similar-tracks)
+
+    func skip() async throws -> SkipResponse { try await post("dj/skip") }
+
+    /// Appends to the end of `upcoming` as `requestedBy: "studio"`. 409 = blocklisted.
+    func queueTrack(_ track: LibraryTrack) async throws -> QueueTrackResponse {
+        try await post("dj/queue-track", body: track.queueBody)
+    }
+
+    /// Removes the first `upcoming` match. The server tries to recall `sent` items from Liquidsoap.
+    func removeFromQueue(subsonicID: String) async throws -> QueueRemoveOutcome {
+        do {
+            _ = try await send("dj/queue/\(subsonicID)", method: "DELETE", admin: true)
+            return .removed
+        } catch SubWaveError.refused(status: 409, reason: let reason, message: _) where reason == "already-playing" {
+            return .alreadyPlaying
+        } catch SubWaveError.refused(status: 409, reason: let reason, message: _) where reason == "not-queued" {
+            return .notQueued
+        }
+    }
+
+    func search(_ query: String, limit: Int = 5, offset: Int = 0) async throws -> LibraryResults {
+        try await get("dj/search", query: [
+            URLQueryItem(name: "q", value: query),
+            URLQueryItem(name: "limit", value: String(limit)),
+            URLQueryItem(name: "offset", value: String(offset)),
+        ], admin: true)
+    }
+
+    func recent(limit: Int = 30) async throws -> LibraryResults {
+        try await get("dj/recent", query: [URLQueryItem(name: "limit", value: String(limit))], admin: true)
+    }
+
+    func playlists() async throws -> PlaylistsResponse { try await get("dj/playlists", admin: true) }
+
+    func playlist(id: String) async throws -> PlaylistResponse { try await get("playlists/\(id)", admin: true) }
+
+    /// Station-gated, not Basic: open while the station is public.
+    func similarTracks(to subsonicID: String, limit: Int = 5) async throws -> SimilarTracksResponse {
+        try await get("similar-tracks", query: [
+            URLQueryItem(name: "id", value: subsonicID),
+            URLQueryItem(name: "limit", value: String(limit)),
+        ])
+    }
+
+    /// Lands at the next track boundary. `showId` nil = Default programming;
+    /// `minutes` nil = until the schedule changes.
+    func startTakeover(showId: String?, minutes: Int?) async throws -> OverrideResponse {
+        var body: [String: JSONValue] = ["showId": showId.map(JSONValue.string) ?? .null]
+        if let minutes {
+            body["until"] = .string("fixed")
+            body["minutes"] = .number(Double(minutes))
+        } else {
+            body["until"] = .string("schedule-change")
+        }
+        return try await post("schedule/override", body: body)
+    }
+
+    func endTakeover() async throws {
+        _ = try await send("schedule/override", method: "DELETE", admin: true)
+    }
+
     // MARK: Plumbing
+
+    private func post<T: Decodable & Sendable>(_ path: String, body: [String: JSONValue]? = nil) async throws -> T {
+        let encoded = try body.map { try JSONEncoder().encode($0) }
+        let data = try await send(path, method: "POST", admin: true, body: encoded)
+        do {
+            return try JSONDecoder().decode(T.self, from: data)
+        } catch {
+            throw SubWaveError.decoding("\(path): \(error)")
+        }
+    }
 
     private func get<T: Decodable & Sendable>(
         _ path: String,
@@ -109,7 +192,8 @@ actor SubWaveClient {
         query: [URLQueryItem] = [],
         admin: Bool,
         validation: Bool = false,
-        timeout: TimeInterval? = nil
+        timeout: TimeInterval? = nil,
+        body: Data? = nil
     ) async throws -> Data {
         var url = await settings.apiBaseURL.appending(path: path)
         if !query.isEmpty { url.append(queryItems: query) }
@@ -118,6 +202,10 @@ actor SubWaveClient {
         request.httpMethod = method
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         if let timeout { request.timeoutInterval = timeout }
+        if let body {
+            request.httpBody = body
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        }
         if admin {
             // Throws without sending if the gate is closed.
             let credentials = try await access.permit(validation: validation)
@@ -149,6 +237,9 @@ actor SubWaveClient {
         case 503:
             let body = try? JSONDecoder().decode(HealthResponse.self, from: data)
             throw body?.status == "starting" ? SubWaveError.starting : SubWaveError.http(status: 503)
+        case 400, 404, 409:
+            let body = try? JSONDecoder().decode(ErrorBody.self, from: data)
+            throw SubWaveError.refused(status: http.statusCode, reason: body?.reason, message: body?.error)
         default:
             throw SubWaveError.http(status: http.statusCode)
         }

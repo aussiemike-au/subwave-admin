@@ -155,13 +155,14 @@ private struct BoothMessageRow: View {
 
 struct ListenersCard: View {
     @Environment(AdminAccess.self) private var access
+    @Environment(StreamMonitor.self) private var monitor
     var model: LiveModel
 
     var body: some View {
         Card(title: "Listeners", systemImage: "headphones") {
             if let listeners = model.nowPlaying?.listeners {
                 HStack(alignment: .firstTextBaseline, spacing: 16) {
-                    stat("\(listeners.current ?? 0)", "now")
+                    stat("\(listeners.current ?? 0)", monitor.isActive ? "now, including you" : "now")
                     stat("\(listeners.peak ?? 0)", "peak")
                 }
             }
@@ -203,9 +204,14 @@ struct ListenersCard: View {
             ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
                 HStack(alignment: .top) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(ListenerDisplay.device(from: row.userAgent))
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Brand.ink)
+                        HStack(spacing: 6) {
+                            Text(ListenerDisplay.device(from: row.userAgent))
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(Brand.ink)
+                            if MonitorIdentity.isOwnConnection(userAgent: row.userAgent) {
+                                Badge(text: "You · this iPhone", systemImage: "person.fill", tint: Brand.pink)
+                            }
+                        }
                         Text([row.mount, ListenerDisplay.address(row.ip)].compactMap { $0 }.joined(separator: " · "))
                             .font(.caption)
                             .foregroundStyle(Brand.inkSoft)

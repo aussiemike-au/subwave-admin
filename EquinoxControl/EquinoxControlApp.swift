@@ -11,6 +11,7 @@ struct EquinoxControlApp: App {
                 .environment(services.access)
                 .environment(services.lock)
                 .environment(services.network)
+                .environment(services.monitor)
                 .preferredColorScheme(.dark)
                 .tint(Brand.pink)
         }
@@ -25,9 +26,13 @@ final class AppServices {
     let network = NetworkMonitor()
     let client: SubWaveClient
     let live: LiveModel
+    let producer: ProducerModel
+    let monitor: StreamMonitor
 
     init() {
         client = SubWaveClient(settings: settings, access: access)
         live = LiveModel(client: client, settings: settings, access: access)
+        producer = ProducerModel(client: client)
+        monitor = StreamMonitor(client: client, settings: settings)
     }
 }

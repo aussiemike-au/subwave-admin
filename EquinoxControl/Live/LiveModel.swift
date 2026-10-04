@@ -99,6 +99,14 @@ final class LiveModel {
         return notes
     }
 
+    /// The current track and when it ends, when `/state` and `/now-playing` agree on it.
+    var currentTrackEnd: (title: String?, endsAt: Date)? {
+        guard let current = state?.current, let start = current.startedAt?.date,
+              let track = nowPlaying?.nowPlaying, track.subsonicID == current.subsonicID,
+              let duration = track.duration, duration > 0 else { return nil }
+        return (track.title ?? current.title, start.addingTimeInterval(duration))
+    }
+
     func show(id: String?) -> ShowSummary? {
         guard let id else { return nil }
         return schedule?.shows?.first { $0.id == id }
