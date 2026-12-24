@@ -173,7 +173,7 @@ struct ListenersCard: View {
                     connections
                 }
             } else {
-                QuietText("Countries and connection details need this device paired (or a verified admin login).")
+                QuietText("Countries and connection details need this phone paired.")
             }
         }
 

@@ -97,10 +97,8 @@ fun AdminBanner(openSettings: () -> Unit) {
             "Seams, jingles, countries and slot timing need this phone paired with the station. Takes a minute.") { setup.open(SetupFlow.Step.Pair) }
         access.credentialState == AdminAccess.CredentialState.Unverified -> Banner(Icons.Filled.Key, Brand.amber, "Verify sign-in",
             "It's saved but hasn't been checked yet. Station panels stay off until it is.", openSettings)
-        access.credentialState == AdminAccess.CredentialState.Rejected && access.usesToken -> Banner(Icons.Filled.Warning, Brand.bad, "Phone unpaired by the station",
+        access.credentialState == AdminAccess.CredentialState.Rejected -> Banner(Icons.Filled.Warning, Brand.bad, "Phone unpaired by the station",
             "Its key was refused, probably removed in the web admin. Tap to pair again.") { setup.open(SetupFlow.Step.Pair) }
-        access.credentialState == AdminAccess.CredentialState.Rejected -> Banner(Icons.Filled.Warning, Brand.bad, "Admin password rejected",
-            "Admin polling has stopped. Re-enter the credentials in Settings, or pair this phone instead.", openSettings)
         else -> Unit
     }
 }
@@ -427,7 +425,7 @@ private fun ListenersCard(model: LiveModel, access: AdminAccess, monitor: Stream
             }
         }
         if (!access.canPoll) {
-            QuietText("Countries and connection details need this phone paired (or a verified admin login).")
+            QuietText("Countries and connection details need this phone paired.")
         } else {
             CountryCounts(model)
             if (access.allows(TokenScope.Admin)) Connections(model, countries, context)

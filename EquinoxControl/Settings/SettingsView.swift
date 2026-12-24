@@ -10,13 +10,10 @@ struct SettingsView: View {
 
     /// Advanced sections also show while they're in use, so nothing set up is hidden.
     private var showsAdvanced: Bool {
-        showAdvanced || (access.hasPassword && !access.usesToken)
-            || !settings.bridgeURL.trimmingCharacters(in: .whitespaces).isEmpty
+        showAdvanced || !settings.bridgeURL.trimmingCharacters(in: .whitespaces).isEmpty
     }
     let bridge: OpsBridgeClient
 
-    @State private var username = ""
-    @State private var password = ""
     @State private var bridgeToken = ""
     @State private var hasBridgeToken = Keychain.read(.bridgeToken) != nil
     @State private var tokenSummary = OpsBridgeClient.savedTokenSummary()
@@ -73,50 +70,10 @@ struct SettingsView: View {
                 Section {
                     Toggle("Show advanced options", isOn: $showAdvanced)
                 } footer: {
-                    Text("Admin password sign-in (for stations older than SUB/WAVE 1.38) and the Docker ops bridge.")
+                    Text("The optional Docker ops bridge, for container restarts on your home network.")
                 }
 
                 if showsAdvanced {
-                Section {
-                    adminStatusRow
-                    TextField("Username", text: $username)
-                        .textContentType(.username)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                    SecureField(access.credentialState == .none ? "Password" : "New password", text: $password)
-                        .textContentType(.password)
-                    Button {
-                        Task { await saveAndVerify() }
-                    } label: {
-                        Label("Save and verify", systemImage: "checkmark.shield")
-                    }
-                    .disabled(isWorking || username.isEmpty || password.isEmpty || access.isLockedOut)
-                    if access.credentialState == .unverified {
-                        Button {
-                            Task { await verifyStored() }
-                        } label: {
-                            Label("Verify saved credentials", systemImage: "checkmark.shield")
-                        }
-                        .disabled(isWorking || access.isLockedOut)
-                    }
-                    if let adminResult { resultRow(adminResult) }
-                    if access.hasPassword {
-                        Button("Remove credentials", role: .destructive) {
-                            do {
-                                try access.clear()
-                                username = ""
-                                adminResult = nil
-                            } catch {
-                                keychainError = "Couldn't remove them from the Keychain."
-                            }
-                        }
-                    }
-                } header: {
-                    Text(access.usesToken ? "Admin password (not used while paired)" : "Admin password (fallback)")
-                } footer: {
-                    Text("Only needed if you don't pair. Checked once with GET /settings. Ten wrong attempts lock admin access out for 15 minutes, so the app never retries a rejected password on its own.")
-                }
-
                 Section {
                     urlField("Bridge URL", text: $settings.bridgeURL, prompt: "http://192.168.1.20:7720")
                     if let tokenSummary {
@@ -183,7 +140,6 @@ struct SettingsView: View {
             }
             .brandScreen()
             .navigationTitle("Settings")
-            .onAppear { if username.isEmpty { username = access.username } }
             .alert("Keychain error", isPresented: .constant(keychainError != nil)) {
                 Button("OK") { keychainError = nil }
             } message: {
@@ -237,25 +193,6 @@ struct SettingsView: View {
             .disabled(isWorking || pairCode.count != 6 || deviceName.trimmingCharacters(in: .whitespaces).isEmpty)
         }
         if let pairResult { resultRow(pairResult) }
-    }
-
-    @ViewBuilder private var adminStatusRow: some View {
-        if access.usesToken {
-            Label("Not used: this device is paired.", systemImage: "minus.circle").foregroundStyle(Brand.muted)
-        } else if access.isLockedOut, let until = access.lockoutUntil {
-            Label {
-                Text("Locked out. Nothing is sent for \(Text(timerInterval: Date.now...until, countsDown: true)).")
-            } icon: {
-                Image(systemName: "lock.trianglebadge.exclamationmark").foregroundStyle(Brand.bad)
-            }
-        } else {
-            switch access.credentialState {
-            case .none: Label("Not set", systemImage: "key").foregroundStyle(Brand.muted)
-            case .unverified: Label("Saved, not verified", systemImage: "questionmark.circle").foregroundStyle(Brand.amber)
-            case .verified: Label("Verified as \(access.username)", systemImage: "checkmark.seal.fill").foregroundStyle(Brand.good)
-            case .rejected: Label("Rejected by the server. Re-enter the password.", systemImage: "xmark.octagon").foregroundStyle(Brand.bad)
-            }
-        }
     }
 
     private func resultRow(_ result: Result) -> some View {
@@ -318,17 +255,6 @@ struct SettingsView: View {
         }
     }
 
-    private func saveAndVerify() async {
-        do {
-            try access.store(AdminCredentials(username: username, password: password))
-        } catch {
-            keychainError = "Couldn't save the credentials to the Keychain."
-            return
-        }
-        password = ""
-        await verifyStored()
-    }
-
     private func verifyStored() async {
         isWorking = true
         defer { isWorking = false }
@@ -358,11 +284,11 @@ struct SettingsView: View {
             results.append(Result(ok: false, text: error.localizedDescription))
         }
 
-        // One admin check, and only when the gate would allow it anyway.
+        // One pairing check, and only when the gate would allow it anyway.
         if access.credentialState == .verified || access.credentialState == .unverified, !access.isLockedOut {
             do {
                 try await client.validateCredentials()
-                results.append(Result(ok: true, text: "Admin login accepted."))
+                results.append(Result(ok: true, text: "Pairing accepted."))
             } catch let error as SubWaveError {
                 results.append(Result(ok: false, text: error.message))
             } catch {

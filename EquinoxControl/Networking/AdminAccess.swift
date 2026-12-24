@@ -1,15 +1,6 @@
 import Foundation
 import Observation
 
-nonisolated struct AdminCredentials: Codable, Sendable, Equatable {
-    var username: String
-    var password: String
-
-    var authorizationHeader: String {
-        "Basic " + Data("\(username):\(password)".utf8).base64EncodedString()
-    }
-}
-
 /// What an operator token may do (SUB/WAVE 1.38, S6). `admin` meets every scope.
 nonisolated enum TokenScope: String, Codable, Sendable, CaseIterable {
     case read, air, shows, stream, mic, admin
@@ -25,12 +16,11 @@ nonisolated struct PairedDevice: Codable, Sendable, Equatable {
     var scopeList: String { scopes.isEmpty ? "none" : scopes.joined(separator: ", ") }
 }
 
-/// Decides whether an admin request may be sent at all, and with which credential.
+/// Decides whether an admin request may be sent at all.
 ///
-/// A paired device token (`Authorization: Bearer swt_…`) is used whenever one is
-/// stored; the admin password is the fallback. Sub Wave counts every
-/// unauthenticated admin request toward a 10-strike, 15-minute lockout (tokens
-/// have their own counter, so a bad token can't lock out the web console). So:
+/// The only credential is a paired device token (`Authorization: Bearer swt_…`).
+/// The app never asks for or stores the station's admin password. Sub Wave counts
+/// rejected admin requests toward a lockout, so:
 /// - nothing is sent without a credential;
 /// - after a 401 nothing is sent until the credential is replaced (never retried);
 /// - after a 429 nothing is sent until `Retry-After` has passed.
@@ -55,26 +45,22 @@ final class AdminAccess {
             scheduleLockoutExpiry()
         }
     }
-    private(set) var username: String = ""
-    /// Set while this device is paired; the token takes precedence over the password.
+    /// Set while this device is paired.
     private(set) var paired: PairedDevice? { didSet { persistPairing() } }
-    private(set) var hasPassword = false
 
-    @ObservationIgnored private var credentials: AdminCredentials?
     @ObservationIgnored private var token: String?
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private var expiryTask: Task<Void, Never>?
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        credentials = Keychain.readCodable(AdminCredentials.self, .subWaveAdmin)
+        // Earlier builds could store the admin password as a fallback. Forget it.
+        try? Keychain.write(nil, for: .subWaveAdmin)
         token = Keychain.read(.subWaveToken).flatMap { String(data: $0, encoding: .utf8) }
-        hasPassword = credentials != nil
-        username = credentials?.username ?? ""
         paired = token == nil ? nil : defaults.data(forKey: "subWavePairedDevice")
             .flatMap { try? JSONDecoder().decode(PairedDevice.self, from: $0) } ?? PairedDevice(id: nil, name: nil, scopes: [])
         let stored = defaults.string(forKey: "adminCredentialState").flatMap(CredentialState.init(rawValue:))
-        credentialState = (credentials == nil && token == nil) ? .none : (stored ?? .unverified)
+        credentialState = token == nil ? .none : (stored ?? .unverified)
         lockoutUntil = defaults.object(forKey: "adminLockoutUntil") as? Date
         scheduleLockoutExpiry()
     }
@@ -89,35 +75,15 @@ final class AdminAccess {
     /// True when routine admin polling may run.
     var canPoll: Bool { credentialState == .verified && !isLockedOut }
 
-    /// Whether the active credential may use routes that need `scope`.
-    /// The password is the full admin login; a token has only what it was paired with.
+    /// Whether the paired token may use routes that need `scope`.
     func allows(_ scope: TokenScope) -> Bool {
-        guard usesToken else { return true }
+        guard usesToken else { return false }
         let scopes = paired?.scopes ?? []
         return scopes.contains(TokenScope.admin.rawValue) || scopes.contains(scope.rawValue)
     }
 
     /// Polling gate for a route that needs `scope`.
     func canPoll(needing scope: TokenScope) -> Bool { canPoll && allows(scope) }
-
-    // MARK: Password
-
-    /// Stores new credentials. Without a token they must be verified before polling starts.
-    func store(_ new: AdminCredentials) throws {
-        try Keychain.writeCodable(new, for: .subWaveAdmin)
-        credentials = new
-        username = new.username
-        hasPassword = true
-        if !usesToken { credentialState = .unverified }
-    }
-
-    func clear() throws {
-        try Keychain.writeCodable(AdminCredentials?.none, for: .subWaveAdmin)
-        credentials = nil
-        username = ""
-        hasPassword = false
-        if !usesToken { credentialState = .none }
-    }
 
     // MARK: Device token
 
@@ -137,12 +103,12 @@ final class AdminAccess {
         paired = device
     }
 
-    /// Forgets the token. The password, if any, must be verified again.
+    /// Forgets the token.
     func clearToken() throws {
         try Keychain.write(nil, for: .subWaveToken)
         token = nil
         paired = nil
-        credentialState = credentials == nil ? .none : .unverified
+        credentialState = .none
     }
 
     // MARK: Used by SubWaveClient
@@ -154,14 +120,8 @@ final class AdminAccess {
             if until > .now { throw SubWaveError.lockedOut(until: until) }
             lockoutUntil = nil
         }
-        let header: String
-        if let token {
-            header = "Bearer " + token
-        } else if let credentials {
-            header = credentials.authorizationHeader
-        } else {
-            throw SubWaveError.noCredentials
-        }
+        guard let token else { throw SubWaveError.noCredentials }
+        let header = "Bearer " + token
         switch credentialState {
         case .verified: return header
         case .unverified where validation: return header
@@ -177,7 +137,7 @@ final class AdminAccess {
     }
 
     func recordRejected() {
-        if credentials != nil || token != nil { credentialState = .rejected }
+        if token != nil { credentialState = .rejected }
     }
 
     func recordLockout(retryAfter seconds: TimeInterval) {

@@ -7,7 +7,7 @@ nonisolated enum SubWaveError: Error, Equatable, Sendable {
     case notVerified
     /// A previous request got 401. Nothing was sent.
     case credentialsRejected
-    /// 429: every admin request is refused until then, even with the right password.
+    /// 429: every admin request is refused until then, even with a valid token.
     case lockedOut(until: Date)
     /// 503 `{status:"starting"}`: the controller is booting.
     case starting
@@ -23,9 +23,9 @@ nonisolated enum SubWaveError: Error, Equatable, Sendable {
 
     var message: String {
         switch self {
-        case .noCredentials: "This device isn't paired and no admin login is saved."
+        case .noCredentials: "This device isn't paired with the station yet."
         case .notVerified: "Admin credentials haven't been verified yet."
-        case .credentialsRejected: "The station rejected this device's sign-in. Pair again (or re-enter the password) in Settings."
+        case .credentialsRejected: "The station rejected this device's sign-in. Pair again in Settings."
         case .scope(let needs): "This device's token doesn't have the \(needs) scope. Pair again with \(needs) ticked to use this."
         case .pairing(let message): message
         case .lockedOut: "Admin access is locked out after too many failed attempts."
@@ -65,7 +65,7 @@ actor SubWaveClient {
         self.access = access
 
         let config = URLSessionConfiguration.ephemeral
-        // Basic auth is set per request. Never let URLSession store or replay it.
+        // The token is set per request. Never let URLSession store or replay credentials.
         config.urlCredentialStorage = nil
         config.httpCookieStorage = nil
         config.requestCachePolicy = .reloadIgnoringLocalCacheData
@@ -83,21 +83,12 @@ actor SubWaveClient {
 
     // MARK: Admin routes
 
-    /// Checks the active credential once. A device token is checked with
-    /// `GET /tokens/me` (which also refreshes its scopes); the password with
-    /// `GET /settings`, as the web admin does, keeping the station policies the
-    /// Live tab needs. `/settings` is heavy server-side, so never poll it.
+    /// Checks the pairing once with `GET /tokens/me`, which also refreshes the
+    /// token's name and scopes. Never polled.
     func validateCredentials() async throws {
-        if await access.usesToken {
-            let data = try await send("tokens/me", admin: true, validation: true)
-            if let me = try? JSONDecoder().decode(TokenMe.self, from: data), me.kind == "token" {
-                await access.updatePairing(PairedDevice(id: me.id, name: me.name, scopes: me.scopes ?? []))
-            }
-            return
-        }
-        let data = try await send("settings", admin: true, validation: true)
-        if let probe = try? JSONDecoder().decode(SettingsProbe.self, from: data) {
-            await settings.recordPolicy(probe)
+        let data = try await send("tokens/me", admin: true, validation: true)
+        if let me = try? JSONDecoder().decode(TokenMe.self, from: data), me.kind == "token" {
+            await access.updatePairing(PairedDevice(id: me.id, name: me.name, scopes: me.scopes ?? []))
         }
     }
 

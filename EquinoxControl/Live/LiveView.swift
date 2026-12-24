@@ -100,13 +100,10 @@ struct AdminBanner: View {
             case .unverified:
                 banner(icon: "key", tint: Brand.amber, title: "Verify sign-in",
                        detail: Text("It's saved but hasn't been checked yet. Station panels stay off until it is."))
-            case .rejected where access.usesToken:
+            case .rejected:
                 banner(icon: "exclamationmark.triangle", tint: Brand.bad, title: "Phone unpaired by the station",
                        detail: Text("Its key was refused, probably removed in the web admin. Tap to pair again."),
                        hint: "Opens pairing") { setup.open(at: .pair) }
-            case .rejected:
-                banner(icon: "exclamationmark.triangle", tint: Brand.bad, title: "Admin password rejected",
-                       detail: Text("Admin polling has stopped. Re-enter the credentials in Settings, or pair this phone instead."))
             case .verified:
                 EmptyView()
             }

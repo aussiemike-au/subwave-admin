@@ -1,7 +1,6 @@
 package app.equinoxradio.admin.net
 
 import android.content.SharedPreferences
-import android.util.Base64
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -20,35 +19,25 @@ data class PairedDevice(val id: String? = null, val name: String? = null, val sc
     val scopeList: String get() = if (scopes.isEmpty()) "none" else scopes.joinToString(", ")
 }
 
-@Serializable
-data class AdminCredentials(val username: String, val password: String) {
-    val authorizationHeader: String
-        get() = "Basic " + Base64.encodeToString("$username:$password".toByteArray(), Base64.NO_WRAP)
-}
-
 /**
- * Decides whether an admin request may be sent at all, and with which credential.
+ * Decides whether an admin request may be sent at all.
  *
- * A paired device token (`Authorization: Bearer swt_…`) wins whenever one is
- * stored; the admin password is the fallback. Sub Wave counts every failed admin
- * request toward a 10-strike, 15-minute lockout, so: nothing is sent without a
+ * The only credential is a paired device token (`Authorization: Bearer swt_…`);
+ * the app never asks for or stores the station's admin password. Sub Wave counts
+ * rejected admin requests toward a lockout, so: nothing is sent without a
  * credential; after a 401 nothing is sent until it's replaced; after a 429
  * nothing is sent until Retry-After has passed. All of it survives restarts.
  */
 class AdminAccess(private val prefs: SharedPreferences, private val secure: SecureStore, private val scope: CoroutineScope) {
     enum class CredentialState { None, Unverified, Verified, Rejected }
 
-    private var credentials: AdminCredentials? =
-        secure.read(SecureStore.Item.SubWaveAdmin)?.let { runCatching { SubWaveJson.decodeFromString<AdminCredentials>(it) }.getOrNull() }
     private var token: String? = secure.read(SecureStore.Item.SubWaveToken)
 
     var credentialState by mutableStateOf(
-        if (credentials == null && token == null) CredentialState.None
+        if (token == null) CredentialState.None
         else prefs.getString("adminCredentialState", null)?.let { s -> CredentialState.entries.firstOrNull { it.name == s } } ?: CredentialState.Unverified
     ); private set
     var lockoutUntil by mutableStateOf<Long?>(prefs.getLong("adminLockoutUntil", 0L).takeIf { it > 0 }); private set
-    var username by mutableStateOf(credentials?.username ?: ""); private set
-    var hasPassword by mutableStateOf(credentials != null); private set
     var paired by mutableStateOf(
         if (token == null) null else prefs.getString("pairedDevice", null)?.let { runCatching { SubWaveJson.decodeFromString<PairedDevice>(it) }.getOrNull() } ?: PairedDevice()
     ); private set
@@ -56,37 +45,23 @@ class AdminAccess(private val prefs: SharedPreferences, private val secure: Secu
 
     private var expiryJob: Job? = null
 
-    init { scheduleLockoutExpiry() }
+    init {
+        // Earlier builds could store the admin password as a fallback. Forget it.
+        secure.write(SecureStore.Item.SubWaveAdmin, null)
+        scheduleLockoutExpiry()
+    }
 
     val isLockedOut: Boolean get() = (lockoutUntil ?: 0) > System.currentTimeMillis()
     val canPoll: Boolean get() = credentialState == CredentialState.Verified && !isLockedOut
 
-    /** The password is the full admin login; a token has only what it was paired with. */
+    /** What the paired token was granted. */
     fun allows(s: TokenScope): Boolean {
-        if (!usesToken) return true
+        if (!usesToken) return false
         val scopes = paired?.scopes ?: emptyList()
         return TokenScope.Admin.wire in scopes || s.wire in scopes
     }
 
     fun canPoll(needing: TokenScope) = canPoll && allows(needing)
-
-    // ---------------------------------------------------------------- password
-
-    fun store(new: AdminCredentials) {
-        secure.write(SecureStore.Item.SubWaveAdmin, SubWaveJson.encodeToString(AdminCredentials.serializer(), new))
-        credentials = new
-        username = new.username
-        hasPassword = true
-        if (!usesToken) setState(CredentialState.Unverified)
-    }
-
-    fun clear() {
-        secure.write(SecureStore.Item.SubWaveAdmin, null)
-        credentials = null
-        username = ""
-        hasPassword = false
-        if (!usesToken) setState(CredentialState.None)
-    }
 
     // ---------------------------------------------------------------- device token
 
@@ -109,7 +84,7 @@ class AdminAccess(private val prefs: SharedPreferences, private val secure: Secu
         token = null
         usesToken = false
         storePaired(null)
-        setState(if (credentials == null) CredentialState.None else CredentialState.Unverified)
+        setState(CredentialState.None)
     }
 
     // ---------------------------------------------------------------- used by SubWaveClient
@@ -120,7 +95,7 @@ class AdminAccess(private val prefs: SharedPreferences, private val secure: Secu
             if (it > System.currentTimeMillis()) throw SubWaveError.LockedOut(it)
             setLockout(null)
         }
-        val header = token?.let { "Bearer $it" } ?: credentials?.authorizationHeader ?: throw SubWaveError.NoCredentials
+        val header = token?.let { "Bearer $it" } ?: throw SubWaveError.NoCredentials
         return when (credentialState) {
             CredentialState.Verified -> header
             CredentialState.Unverified -> if (validation) header else throw SubWaveError.NotVerified
@@ -135,7 +110,7 @@ class AdminAccess(private val prefs: SharedPreferences, private val secure: Secu
     }
 
     fun recordRejected() {
-        if (credentials != null || token != null) setState(CredentialState.Rejected)
+        if (token != null) setState(CredentialState.Rejected)
     }
 
     fun recordLockout(retryAfterSeconds: Long) = setLockout(System.currentTimeMillis() + retryAfterSeconds * 1000)

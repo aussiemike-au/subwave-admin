@@ -177,7 +177,7 @@ struct ShowCard: View {
         } else {
             VStack(alignment: .leading, spacing: 2) {
                 Text(label).font(.caption).foregroundStyle(Brand.muted)
-                Text(access.canPoll ? "—" : "Needs admin login")
+                Text(access.canPoll ? "—" : "Needs this phone paired")
                     .font(.subheadline)
                     .foregroundStyle(Brand.inkSoft)
             }
@@ -418,7 +418,7 @@ struct WhyPanel: View {
 
     @ViewBuilder private var debugDetail: some View {
         if !access.canPoll {
-            QuietText("Needs a verified admin login.")
+            QuietText("Needs this phone paired.")
         } else if !debugAllowed {
             QuietText("Paused on cellular: /debug is about 1.2 MB per call. You can allow it in Settings.")
         } else {

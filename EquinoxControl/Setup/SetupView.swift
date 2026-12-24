@@ -207,7 +207,7 @@ private struct StationStep: View {
                     case true?:
                         ResultLine(ok: true, text: "Supports pairing this app")
                     case false?:
-                        ResultLine(ok: false, text: "This station runs an older SUB/WAVE without app pairing. Update it to 1.38 or later, or sign in with the admin password in Settings → Advanced.")
+                        ResultLine(ok: false, text: "This station runs an older SUB/WAVE without app pairing. Update it to 1.38 or later to use this app.")
                     case nil:
                         ResultLine(ok: false, text: "Couldn't tell whether this station supports pairing. You can still try.")
                     }

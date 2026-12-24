@@ -214,7 +214,7 @@ private fun StationStep(flow: SetupFlow, settings: AppSettings, client: SubWaveC
                 ResultLine(true, "Found ${p.name ?: "your station"}${if (p.status == "on-air") " · on air" else ""}")
                 when (p.pairing) {
                     true -> ResultLine(true, "Supports pairing this app")
-                    false -> ResultLine(false, "This station runs an older SUB/WAVE without app pairing. Update it to 1.38 or later, or sign in with the admin password in Settings → Advanced.")
+                    false -> ResultLine(false, "This station runs an older SUB/WAVE without app pairing. Update it to 1.38 or later to use this app.")
                     null -> ResultLine(false, "Couldn't tell whether this station supports pairing. You can still try.")
                 }
             }

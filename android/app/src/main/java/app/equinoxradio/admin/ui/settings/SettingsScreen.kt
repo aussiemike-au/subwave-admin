@@ -26,7 +26,6 @@ import androidx.compose.ui.unit.sp
 import app.equinoxradio.admin.AppSettings
 import app.equinoxradio.admin.BuildConfig
 import app.equinoxradio.admin.net.AdminAccess
-import app.equinoxradio.admin.net.AdminCredentials
 import app.equinoxradio.admin.net.OpsBridgeClient
 import app.equinoxradio.admin.services
 import app.equinoxradio.admin.ui.live.ScreenTitle
@@ -55,11 +54,9 @@ fun SettingsScreen() {
     var bridgeResults by remember { mutableStateOf<List<Line>>(emptyList()) }
     var pairCode by remember { mutableStateOf("") }
     var deviceName by remember { mutableStateOf(defaultDeviceName(context)) }
-    var username by remember { mutableStateOf(access.username) }
-    var password by remember { mutableStateOf("") }
     var bridgeToken by remember { mutableStateOf("") }
     var tokenSummary by remember { mutableStateOf(bridge.savedTokenSummary()) }
-    val showsAdvanced = settings.showAdvanced || (access.hasPassword && !access.usesToken) || settings.bridgeURL.isNotBlank()
+    val showsAdvanced = settings.showAdvanced || settings.bridgeURL.isNotBlank()
 
     suspend fun verifyStored() {
         working = true
@@ -100,7 +97,7 @@ fun SettingsScreen() {
                     } catch (e: Exception) { results += Line(false, "${settings.endpoint.label}: ${ProducerModel.describe(e)}") }
                     // One admin check, and only when the gate would allow it anyway.
                     if ((access.credentialState == AdminAccess.CredentialState.Verified || access.credentialState == AdminAccess.CredentialState.Unverified) && !access.isLockedOut) {
-                        results += try { client.validateCredentials(); Line(true, if (access.usesToken) "Pairing accepted." else "Admin login accepted.") } catch (e: Exception) { Line(false, ProducerModel.describe(e)) }
+                        results += try { client.validateCredentials(); Line(true, "Pairing accepted.") } catch (e: Exception) { Line(false, ProducerModel.describe(e)) }
                     }
                     testResults = results; working = false
                 }
@@ -142,7 +139,7 @@ fun SettingsScreen() {
             pairResult?.let { ResultLine(it.ok, it.text) }
         }
 
-        Section(null, "Admin password sign-in (for stations older than SUB/WAVE 1.38) and the Docker ops bridge.") {
+        Section(null, "The optional Docker ops bridge, for container restarts on your home network.") {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Show advanced options", color = Brand.ink, fontSize = 16.sp, modifier = Modifier.weight(1f))
                 Switch(settings.showAdvanced, settings::updateShowAdvanced, colors = switchColors())
@@ -150,32 +147,6 @@ fun SettingsScreen() {
         }
 
         if (showsAdvanced) {
-            Section(if (access.usesToken) "Admin password (not used while paired)" else "Admin password (fallback)",
-                "Only needed if you don't pair. Checked once with GET /settings. Ten wrong attempts lock admin access out for 15 minutes, so the app never retries a rejected password on its own.") {
-                val now = rememberNow()
-                when {
-                    access.usesToken -> Text("Not used: this device is paired.", color = Brand.muted)
-                    access.isLockedOut -> Text("Locked out. Nothing is sent for ${Durations.countdown(access.lockoutUntil ?: 0, now)}.", color = Brand.bad)
-                    else -> when (access.credentialState) {
-                        AdminAccess.CredentialState.None -> Text("Not set", color = Brand.muted)
-                        AdminAccess.CredentialState.Unverified -> Text("Saved, not verified", color = Brand.amber)
-                        AdminAccess.CredentialState.Verified -> ResultLine(true, "Verified as ${access.username}")
-                        AdminAccess.CredentialState.Rejected -> ResultLine(false, "Rejected by the server. Re-enter the password.")
-                    }
-                }
-                OutlinedTextField(username, { username = it }, Modifier.fillMaxWidth(), label = { Text("Username") }, singleLine = true)
-                OutlinedTextField(password, { password = it }, Modifier.fillMaxWidth(), label = { Text(if (access.credentialState == AdminAccess.CredentialState.None) "Password" else "New password") },
-                    singleLine = true, visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password))
-                ActionButton("Save and verify", Icons.Filled.VerifiedUser, enabled = !working && username.isNotEmpty() && password.isNotEmpty() && !access.isLockedOut) {
-                    access.store(AdminCredentials(username, password)); password = ""
-                    scope.launch { verifyStored() }
-                }
-                if (access.credentialState == AdminAccess.CredentialState.Unverified && !access.usesToken)
-                    ActionButton("Verify saved credentials", Icons.Filled.VerifiedUser, enabled = !working && !access.isLockedOut) { scope.launch { verifyStored() } }
-                if (!access.usesToken) adminResult?.let { ResultLine(it.ok, it.text) }
-                if (access.hasPassword) TextButton(onClick = { access.clear(); username = ""; adminResult = null }) { Text("Remove credentials", color = Brand.bad) }
-            }
-
             Section("Ops bridge", "LAN only (home Wi-Fi or VPN). Container restarts (Tiers 4–5), container state, RunPod health and listener countries. Ten wrong tokens lock this phone out of the bridge for 15 minutes.") {
                 UrlField("Bridge URL", settings.bridgeURL, settings::updateBridgeURL, "http://192.168.1.20:7720")
                 tokenSummary?.let { KV("Saved token", it) }

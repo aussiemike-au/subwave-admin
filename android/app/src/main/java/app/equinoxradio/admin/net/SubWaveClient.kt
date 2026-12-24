@@ -23,9 +23,9 @@ import java.util.concurrent.TimeUnit
 
 /** Errors the client raises. `isGate` ones were raised without sending anything. */
 sealed class SubWaveError(override val message: String) : Exception(message) {
-    data object NoCredentials : SubWaveError("This device isn't paired and no admin login is saved.")
+    data object NoCredentials : SubWaveError("This device isn't paired with the station yet.")
     data object NotVerified : SubWaveError("Admin credentials haven't been verified yet.")
-    data object CredentialsRejected : SubWaveError("The station rejected this device's sign-in. Pair again (or re-enter the password) in Settings.")
+    data object CredentialsRejected : SubWaveError("The station rejected this device's sign-in. Pair again in Settings.")
     data class LockedOut(val untilMs: Long) : SubWaveError("Admin access is locked out after too many failed attempts.")
     data object Starting : SubWaveError("The controller is restarting.")
     data class Http(val status: Int) : SubWaveError("The server returned HTTP $status.")
@@ -59,15 +59,10 @@ class SubWaveClient(private val settings: AppSettings, private val access: Admin
 
     // ---------------------------------------------------------------- admin reads
 
-    /** A device token is checked with `GET /tokens/me` (refreshing its scopes); the password with `GET /settings`. */
+    /** Checks the pairing once with `GET /tokens/me`, refreshing the token's name and scopes. Never polled. */
     suspend fun validateCredentials() {
-        if (access.usesToken) {
-            val me = decode<TokenMe>("tokens/me", send("tokens/me", admin = true, validation = true))
-            if (me.kind == "token") access.updatePairing(PairedDevice(me.id, me.name, me.scopes ?: emptyList()))
-            return
-        }
-        val data = send("settings", admin = true, validation = true)
-        runCatching { SubWaveJson.decodeFromString<SettingsProbe>(data) }.getOrNull()?.let { settings.recordPolicy(it) }
+        val me = decode<TokenMe>("tokens/me", send("tokens/me", admin = true, validation = true))
+        if (me.kind == "token") access.updatePairing(PairedDevice(me.id, me.name, me.scopes ?: emptyList()))
     }
 
     suspend fun nextChange(): NextChangeResponse = get("schedule/next-change", admin = true)
