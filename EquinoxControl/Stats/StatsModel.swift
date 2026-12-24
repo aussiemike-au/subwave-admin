@@ -59,9 +59,11 @@ final class StatsModel {
     private(set) var timezone: String?
 
     @ObservationIgnored private let client: SubWaveClient
+    @ObservationIgnored private let access: AdminAccess
 
-    init(client: SubWaveClient) {
+    init(client: SubWaveClient, access: AdminAccess) {
         self.client = client
+        self.access = access
         #if DEBUG
         if let r = Range(rawValue: UserDefaults.standard.integer(forKey: "statsRange")) { range = r }
         #endif
@@ -107,7 +109,11 @@ final class StatsModel {
         async let l = result { try await self.client.listenerHistory(sinceMinutes: range.listenerMinutes) }
         async let a = result { try await self.client.audience(sinceMinutes: range.rawValue) }
         async let s = result { try await self.client.stats() }
-        async let c = result { try await self.client.connections() }
+        // Listener IPs: admin only. A read-only token skips it rather than collect a 403.
+        let mayReadConnections = access.allows(.admin)
+        async let c = result { () async throws -> ConnectionsResponse? in
+            mayReadConnections ? try await self.client.connections() : nil
+        }
         async let k = result { try await self.client.likes(limit: 10) }
         async let np = try? client.nowPlaying()
 

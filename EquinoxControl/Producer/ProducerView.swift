@@ -7,6 +7,7 @@ struct ProducerView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     let model: ProducerModel
+    let jingles: JingleCueModel
     var openSettings: () -> Void
 
     @State private var sheet: Sheet?
@@ -46,18 +47,27 @@ struct ProducerView: View {
                     }
                     ProducerTile(title: "Takeover", detail: "Put a show on air now",
                                  systemImage: "bolt.fill", tint: Brand.amber, wide: true) { sheet = .takeover }
+                    JingleCard(model: jingles)
                 }
                 .disabled(!access.canPoll)
                 .padding(.horizontal, 16)
                 .padding(.bottom, 24)
             }
-            .refreshable { await model.refresh() }
+            .refreshable {
+                async let station: Void = model.refresh()
+                async let pads: Void = jingles.reloadPads()
+                _ = await (station, pads)
+            }
             .brandScreen()
             .navigationTitle("Producer")
         }
         .task(id: pollingKey) {
             guard pollingKey != nil else { return }
             await model.run()
+        }
+        .task(id: pollingKey.map { "\($0)|\(access.canPoll(needing: .read))" }) {
+            guard pollingKey != nil, access.canPoll(needing: .read) else { return }
+            await jingles.run()
         }
         .sheet(item: $sheet) { which in
             switch which {

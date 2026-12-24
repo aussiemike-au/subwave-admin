@@ -29,7 +29,7 @@ struct RootView: View {
                 .monitorBar()
                 .tabItem { Label("Live", systemImage: "dot.radiowaves.left.and.right") }
                 .tag(Tab.live)
-            ProducerView(model: services.producer) { tab = .settings }
+            ProducerView(model: services.producer, jingles: services.jingles) { tab = .settings }
                 .monitorBar()
                 .tabItem { Label("Producer", systemImage: "slider.horizontal.3") }
                 .tag(Tab.producer)
@@ -53,6 +53,17 @@ struct RootView: View {
                 // Keeps station details out of the app switcher snapshot.
                 PrivacyCover()
             }
+        }
+        // Setup sits behind the lock like everything else.
+        .fullScreenCover(isPresented: Binding(
+            get: { services.setup.isPresented && lock.isUnlocked },
+            set: { if !$0 { services.setup.isPresented = false } }
+        ), onDismiss: { tab = .live }) {
+            SetupView(client: services.client)
+                .environment(services.settings)
+                .environment(services.access)
+                .environment(services.setup)
+                .interactiveDismissDisabled()
         }
         .onChange(of: scenePhase) { _, phase in
             lock.scenePhaseChanged(to: phase)
@@ -85,7 +96,7 @@ private struct LockScreen: View {
                 .frame(width: 140, height: 140)
                 .accessibilityHidden(true)
 
-                Text("Equinox Control")
+                Text("SUB/WAVE Admin")
                     .font(.title.weight(.heavy))
                     .foregroundStyle(Brand.ink)
 

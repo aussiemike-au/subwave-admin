@@ -126,23 +126,20 @@ private struct LadderCard: View {
             ForEach(steps) { step in
                 row(step).disabled(model.running != nil)
             }
-            Divider().overlay(Brand.indigoRaised)
-            Text("Container restarts (ops bridge, LAN only)")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(Brand.muted)
-            if !model.bridgeConfigured {
-                Label("Set the bridge URL and token in Settings to use these.", systemImage: "info.circle")
-                    .font(.caption)
-                    .foregroundStyle(Brand.inkSoft)
-            } else if let error = model.bridgeError {
-                Label(error, systemImage: "exclamationmark.triangle")
-                    .font(.caption)
-                    .foregroundStyle(Brand.amber)
-            }
-            ForEach([LadderStep.restartTTSAdapter, .restartController, .restartBroadcastContainer, .restartStack]) { step in
-                row(step)
-                    .disabled(!model.bridgeConfigured || model.running != nil)
-                    .opacity(model.bridgeConfigured ? 1 : 0.45)
+            // Container restarts need the optional Docker ops bridge (Settings → Advanced).
+            if model.bridgeConfigured {
+                Divider().overlay(Brand.indigoRaised)
+                Text("Container restarts (ops bridge, LAN only)")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Brand.muted)
+                if let error = model.bridgeError {
+                    Label(error, systemImage: "exclamationmark.triangle")
+                        .font(.caption)
+                        .foregroundStyle(Brand.amber)
+                }
+                ForEach([LadderStep.restartTTSAdapter, .restartController, .restartBroadcastContainer, .restartStack]) { step in
+                    row(step).disabled(model.running != nil)
+                }
             }
         }
     }

@@ -79,7 +79,7 @@ struct MiniPlayer: View {
         case .stopped: "Listen to the live stream"
         case .failed(let message): message
         case .connecting, .playing:
-            [monitor.heard?.title, monitor.heard?.artist].compactMap { $0 }.joined(separator: " · ").nonEmpty ?? "Equinox Radio"
+            [monitor.heard?.title, monitor.heard?.artist].compactMap { $0 }.joined(separator: " · ").nonEmpty ?? "Live stream"
         }
     }
 

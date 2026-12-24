@@ -25,7 +25,7 @@ final class AppLock {
         isAuthenticating = true
         defer { isAuthenticating = false }
 
-        if await evaluate(reason: "Unlock Equinox Control") {
+        if await evaluate(reason: "Unlock SUB/WAVE Admin") {
             isUnlocked = true
             problem = nil
         }

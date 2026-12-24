@@ -39,9 +39,13 @@ final class CountryLookup {
         }
     }
 
+    /// "🇦🇺"
+    nonisolated static func flag(_ code: String) -> String {
+        code.uppercased().unicodeScalars.compactMap { UnicodeScalar(127_397 + $0.value) }.map(String.init).joined()
+    }
+
     /// "🇦🇺 AU"
     nonisolated static func label(_ code: String) -> String {
-        let flag = code.uppercased().unicodeScalars.compactMap { UnicodeScalar(127_397 + $0.value) }.map(String.init).joined()
-        return "\(flag) \(code.uppercased())"
+        "\(flag(code)) \(code.uppercased())"
     }
 }

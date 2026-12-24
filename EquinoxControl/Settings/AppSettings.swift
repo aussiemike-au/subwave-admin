@@ -12,8 +12,14 @@ final class AppSettings {
         var label: String { self == .lan ? "LAN" : "Public" }
     }
 
-    static let defaultPublicURL = "https://equinoxradio.app/api"
-    static let defaultLANURL = "http://192.168.2.11:7700/api"
+    /// New installs start blank; the setup wizard asks for the station's address.
+    static let defaultPublicURL = ""
+    static let defaultLANURL = ""
+    /// What builds before the wizard used, kept for installs that already relied on them.
+    private static let legacyPublicURL = "https://equinoxradio.app/api"
+    private static let legacyLANURL = "http://192.168.2.11:7700/api"
+    /// Never reached: stands in for an unset address so requests fail cleanly.
+    private static let unsetURL = URL(string: "https://station-not-set.invalid/api")!
 
     /// `/debug` is ~1.2 MB per call, so it never polls faster than this.
     static let minimumDebugPollSeconds: Double = 10
@@ -22,6 +28,33 @@ final class AppSettings {
     var publicURL: String { didSet { save(publicURL, "publicURL") } }
     var lanURL: String { didSet { save(lanURL, "lanURL") } }
     var bridgeURL: String { didSet { save(bridgeURL, "bridgeURL") } }
+    /// The setup wizard has been finished (or skipped) once.
+    var onboarded: Bool { didSet { save(onboarded, "onboarded") } }
+
+    /// A station address has been set for the selected endpoint.
+    var isStationConfigured: Bool {
+        !(endpoint == .lan ? lanURL : publicURL).trimmingCharacters(in: .whitespaces).isEmpty
+    }
+
+    /// "myradio.app" or "https://myradio.app/admin" → "https://myradio.app/api".
+    /// Plain http is kept for a LAN address someone typed with it.
+    static func apiURL(fromStationAddress raw: String) -> String? {
+        var s = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !s.isEmpty else { return nil }
+        if !s.contains("://") { s = "https://" + s }
+        guard var parts = URLComponents(string: s), let host = parts.host, !host.isEmpty,
+              parts.scheme == "https" || parts.scheme == "http" else { return nil }
+        // Keep any sub-path the station lives under, minus a pasted page path.
+        var path = parts.path
+        for suffix in ["/admin", "/listen", "/api"] {
+            if let r = path.range(of: suffix) { path = String(path[..<r.lowerBound]) }
+        }
+        while path.hasSuffix("/") { path.removeLast() }
+        parts.path = path + "/api"
+        parts.query = nil
+        parts.fragment = nil
+        return parts.string
+    }
 
     var livePollSeconds: Double { didSet { save(livePollSeconds, "livePollSeconds") } }
     var sessionPollSeconds: Double { didSet { save(sessionPollSeconds, "sessionPollSeconds") } }
@@ -41,8 +74,12 @@ final class AppSettings {
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         endpoint = defaults.string(forKey: "endpoint").flatMap(Endpoint.init(rawValue:)) ?? .publicInternet
-        publicURL = defaults.string(forKey: "publicURL") ?? Self.defaultPublicURL
-        lanURL = defaults.string(forKey: "lanURL") ?? Self.defaultLANURL
+        // An install from before the wizard has used the app (it stored a sign-in
+        // state) but may never have saved the addresses it ran on: keep those.
+        let existingInstall = defaults.object(forKey: "adminCredentialState") != nil
+        publicURL = defaults.string(forKey: "publicURL") ?? (existingInstall ? Self.legacyPublicURL : Self.defaultPublicURL)
+        lanURL = defaults.string(forKey: "lanURL") ?? (existingInstall ? Self.legacyLANURL : Self.defaultLANURL)
+        onboarded = defaults.object(forKey: "onboarded") as? Bool ?? existingInstall
         bridgeURL = defaults.string(forKey: "bridgeURL") ?? ""
         livePollSeconds = defaults.object(forKey: "livePollSeconds") as? Double ?? 5
         sessionPollSeconds = defaults.object(forKey: "sessionPollSeconds") as? Double ?? 10
@@ -61,9 +98,9 @@ final class AppSettings {
 
     /// The `/api` base for the selected endpoint.
     var apiBaseURL: URL {
-        let raw = endpoint == .lan ? lanURL : publicURL
-        let fallback = endpoint == .lan ? Self.defaultLANURL : Self.defaultPublicURL
-        return URL(string: raw.trimmingCharacters(in: .whitespaces)) ?? URL(string: fallback)!
+        let raw = (endpoint == .lan ? lanURL : publicURL).trimmingCharacters(in: .whitespaces)
+        guard !raw.isEmpty, let url = URL(string: raw), url.host != nil else { return Self.unsetURL }
+        return url
     }
 
     /// Resolves a server path such as `/cover/<id>` or a feed's `/persona-avatar/<id>`

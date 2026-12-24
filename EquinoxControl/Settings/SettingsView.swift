@@ -4,7 +4,15 @@ import UIKit
 struct SettingsView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(AdminAccess.self) private var access
+    @Environment(SetupFlow.self) private var setup
+    @AppStorage("showAdvanced") private var showAdvanced = false
     let client: SubWaveClient
+
+    /// Advanced sections also show while they're in use, so nothing set up is hidden.
+    private var showsAdvanced: Bool {
+        showAdvanced || (access.hasPassword && !access.usesToken)
+            || !settings.bridgeURL.trimmingCharacters(in: .whitespaces).isEmpty
+    }
     let bridge: OpsBridgeClient
 
     @State private var username = ""
@@ -17,6 +25,9 @@ struct SettingsView: View {
     @State private var testResults: [Result] = []
     @State private var bridgeResults: [Result] = []
     @State private var keychainError: String?
+    @State private var pairCode = ""
+    @State private var deviceName = UIDevice.current.name
+    @State private var pairResult: Result?
 
     struct Result: Identifiable {
         let id = UUID()
@@ -46,9 +57,26 @@ struct SettingsView: View {
                 } header: {
                     Text("Station")
                 } footer: {
-                    Text("Admin lockouts are per client IP: on LAN the phone has its own; on the public URL it's per client only since the CF-Connecting-IP fix.")
+                    Text("Public is the station's internet address; LAN is an optional home-network address (e.g. http://192.168.1.20:7700/api) that only works on that Wi-Fi.")
                 }
 
+                Section {
+                    pairingSection
+                } header: {
+                    Text("Device pairing")
+                } footer: {
+                    Text(access.usesToken
+                         ? "This device signs in with its own token, so no password is stored or sent. Unpairing revokes the token on the station."
+                         : "In the SUB/WAVE web admin, make a pairing code with the scopes read, air, shows and stream, then enter the 6 digits here within 5 minutes. Five wrong codes burn it.")
+                }
+
+                Section {
+                    Toggle("Show advanced options", isOn: $showAdvanced)
+                } footer: {
+                    Text("Admin password sign-in (for stations older than SUB/WAVE 1.38) and the Docker ops bridge.")
+                }
+
+                if showsAdvanced {
                 Section {
                     adminStatusRow
                     TextField("Username", text: $username)
@@ -72,7 +100,7 @@ struct SettingsView: View {
                         .disabled(isWorking || access.isLockedOut)
                     }
                     if let adminResult { resultRow(adminResult) }
-                    if access.credentialState != .none {
+                    if access.hasPassword {
                         Button("Remove credentials", role: .destructive) {
                             do {
                                 try access.clear()
@@ -84,13 +112,13 @@ struct SettingsView: View {
                         }
                     }
                 } header: {
-                    Text("Admin login")
+                    Text(access.usesToken ? "Admin password (not used while paired)" : "Admin password (fallback)")
                 } footer: {
-                    Text("Checked once with GET /settings. Ten wrong attempts lock admin access out for 15 minutes, so the app never retries a rejected password on its own.")
+                    Text("Only needed if you don't pair. Checked once with GET /settings. Ten wrong attempts lock admin access out for 15 minutes, so the app never retries a rejected password on its own.")
                 }
 
                 Section {
-                    urlField("Bridge URL", text: $settings.bridgeURL, prompt: "http://192.168.2.11:7720")
+                    urlField("Bridge URL", text: $settings.bridgeURL, prompt: "http://192.168.1.20:7720")
                     if let tokenSummary {
                         LabeledContent("Saved token", value: tokenSummary)
                             .font(.footnote.monospaced())
@@ -123,6 +151,8 @@ struct SettingsView: View {
                     Text("LAN only (home Wi-Fi or VPN). Container restarts (Tiers 4–5), container state, RunPod health and listener countries. Ten wrong tokens lock this phone out of the bridge for 15 minutes.")
                 }
 
+                }
+
                 Section {
                     interval("Now playing and queue", $settings.livePollSeconds, 3...60)
                     interval("Booth feed", $settings.sessionPollSeconds, 5...120)
@@ -136,9 +166,19 @@ struct SettingsView: View {
                     Text("Polling runs only while the Live tab is open and the app is in the foreground. /debug is about 1.2 MB per call.")
                 }
 
+                Section {
+                    Button {
+                        setup.open(at: .welcome)
+                    } label: {
+                        Label("Run setup again", systemImage: "wand.and.stars")
+                    }
+                } footer: {
+                    Text("Walks through adding a station and pairing this phone.")
+                }
+
                 Section("About") {
                     LabeledContent("Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "—")
-                    LabeledContent("Built against", value: "SUB/WAVE v1.16.0")
+                    LabeledContent("Built against", value: "SUB/WAVE v1.38.0")
                 }
             }
             .brandScreen()
@@ -154,8 +194,55 @@ struct SettingsView: View {
 
     // MARK: Rows
 
+    @ViewBuilder private var pairingSection: some View {
+        if let paired = access.paired {
+            switch access.credentialState {
+            case .rejected:
+                Label("The station refused this device's token. Unpair, then pair again.", systemImage: "xmark.octagon")
+                    .foregroundStyle(Brand.bad)
+            default:
+                Label("Paired as \(paired.name ?? "this device")", systemImage: "checkmark.seal.fill")
+                    .foregroundStyle(Brand.good)
+            }
+            LabeledContent("Scopes", value: paired.scopeList)
+            Button {
+                Task { await verifyStored() }
+            } label: {
+                Label("Check pairing", systemImage: "checkmark.shield")
+            }
+            .disabled(isWorking || access.isLockedOut)
+            if let adminResult { resultRow(adminResult) }
+            Button("Unpair this device", role: .destructive) {
+                Task { await unpair() }
+            }
+            .disabled(isWorking)
+        } else {
+            TextField("6-digit code", text: $pairCode)
+                .keyboardType(.numberPad)
+                .textContentType(.oneTimeCode)
+                .font(.title3.monospacedDigit())
+                .onChange(of: pairCode) { _, new in
+                    let digits = String(new.filter(\.isNumber).prefix(6))
+                    if digits != new { pairCode = digits }
+                }
+            LabeledContent("Device name") {
+                TextField("Device name", text: $deviceName)
+                    .multilineTextAlignment(.trailing)
+            }
+            Button {
+                Task { await pair() }
+            } label: {
+                Label("Pair", systemImage: "iphone.radiowaves.left.and.right")
+            }
+            .disabled(isWorking || pairCode.count != 6 || deviceName.trimmingCharacters(in: .whitespaces).isEmpty)
+        }
+        if let pairResult { resultRow(pairResult) }
+    }
+
     @ViewBuilder private var adminStatusRow: some View {
-        if access.isLockedOut, let until = access.lockoutUntil {
+        if access.usesToken {
+            Label("Not used: this device is paired.", systemImage: "minus.circle").foregroundStyle(Brand.muted)
+        } else if access.isLockedOut, let until = access.lockoutUntil {
             Label {
                 Text("Locked out. Nothing is sent for \(Text(timerInterval: Date.now...until, countsDown: true)).")
             } icon: {
@@ -194,6 +281,42 @@ struct SettingsView: View {
     }
 
     // MARK: Actions
+
+    private func pair() async {
+        isWorking = true
+        defer { isWorking = false }
+        do {
+            let device = try await client.pair(code: pairCode, name: deviceName.trimmingCharacters(in: .whitespaces))
+            pairCode = ""
+            pairResult = Result(ok: true, text: "Paired with scopes: \(device.scopeList).")
+        } catch let error as SubWaveError {
+            pairResult = Result(ok: false, text: error.message)
+        } catch is Keychain.Failure {
+            keychainError = "Paired, but couldn't save the token to the Keychain. Revoke it in the web admin and try again."
+        } catch {
+            pairResult = Result(ok: false, text: error.localizedDescription)
+        }
+    }
+
+    /// Revokes the token on the station, then forgets it here whatever the answer
+    /// (a token the station already revoked can't revoke itself).
+    private func unpair() async {
+        isWorking = true
+        defer { isWorking = false }
+        var note = "Unpaired. The station has revoked this device's token."
+        do {
+            try await client.unpair()
+        } catch {
+            note = "Forgotten on this phone. The station didn't confirm, so check Tokens in the web admin and revoke it there if it's still listed."
+        }
+        do {
+            try access.clearToken()
+            adminResult = nil
+            pairResult = Result(ok: true, text: note)
+        } catch {
+            keychainError = "Couldn't remove the token from the Keychain."
+        }
+    }
 
     private func saveAndVerify() async {
         do {

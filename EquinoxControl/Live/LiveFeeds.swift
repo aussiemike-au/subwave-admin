@@ -168,15 +168,20 @@ struct ListenersCard: View {
                 }
             }
             if access.canPoll {
-                connections
+                countryCounts
+                if access.allows(.admin) {
+                    connections
+                }
             } else {
-                QuietText("Connection details need a verified admin login.")
+                QuietText("Countries and connection details need this device paired (or a verified admin login).")
             }
         }
 
         if access.canPoll {
-            Card(title: "Requests", systemImage: "person.wave.2") {
-                requests
+            if access.allows(.admin) {
+                Card(title: "Requests", systemImage: "person.wave.2") {
+                    requests
+                }
             }
             Card(title: "Likes", systemImage: "heart") {
                 likes
@@ -190,6 +195,31 @@ struct ListenersCard: View {
             Text(label).font(.caption).foregroundStyle(Brand.muted)
         }
         .accessibilityElement(children: .combine)
+    }
+
+    /// "🇦🇺 3 · 🇩🇪 1": web-player listening sessions by country over the last
+    /// hour, from `/audience` (read scope, counts only, no addresses).
+    @ViewBuilder private var countryCounts: some View {
+        let rows = (model.audience?.countries ?? [])
+            .compactMap { c -> (code: String, count: Int)? in
+                guard let code = c.country, code.count == 2, let n = c.count, n > 0 else { return nil }
+                return (code, n)
+            }
+            .sorted { $0.count > $1.count }
+        if !rows.isEmpty {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(rows.map { "\(CountryLookup.flag($0.code)) \($0.count)" }.joined(separator: " · "))
+                    .font(.title3)
+                    .foregroundStyle(Brand.ink)
+                Text("Sessions by country, last hour (web player)")
+                    .font(.caption)
+                    .foregroundStyle(Brand.muted)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(rows.map { "\($0.code) \($0.count)" }.joined(separator: ", "))
+        } else if model.audience != nil {
+            QuietText("No web-player sessions in the last hour.")
+        }
     }
 
     private var connections: some View {

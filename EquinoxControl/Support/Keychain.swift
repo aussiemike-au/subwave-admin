@@ -6,6 +6,8 @@ nonisolated enum Keychain {
     enum Account: String {
         case subWaveAdmin = "subwave-admin"
         case bridgeToken = "ops-bridge-token"
+        /// SUB/WAVE operator token (`swt_…`) from device pairing.
+        case subWaveToken = "subwave-operator-token"
     }
 
     struct Failure: Error {

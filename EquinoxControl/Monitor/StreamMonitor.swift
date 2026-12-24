@@ -219,7 +219,7 @@ final class StreamMonitor {
         var info: [String: Any] = [
             MPNowPlayingInfoPropertyIsLiveStream: true,
             MPNowPlayingInfoPropertyPlaybackRate: phase == .playing ? 1.0 : 0.0,
-            MPMediaItemPropertyTitle: heard?.title ?? "Equinox Radio",
+            MPMediaItemPropertyTitle: heard?.title ?? "Live stream",
             MPMediaItemPropertyArtist: heard?.artist ?? "Live",
         ]
         if let album = heard?.album { info[MPMediaItemPropertyAlbumTitle] = album }

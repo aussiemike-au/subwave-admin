@@ -14,14 +14,20 @@ nonisolated enum SubWaveError: Error, Equatable, Sendable {
     case http(status: Int)
     /// 400, 404 or 409 with the server's `{error, reason}`.
     case refused(status: Int, reason: String?, message: String?)
+    /// 403 `code: "scope"`: the device token is valid but wasn't paired with this scope.
+    case scope(needs: String)
+    /// `POST /pair` refused the code.
+    case pairing(String)
     case transport(String)
     case decoding(String)
 
     var message: String {
         switch self {
-        case .noCredentials: "Admin credentials aren't set."
+        case .noCredentials: "This device isn't paired and no admin login is saved."
         case .notVerified: "Admin credentials haven't been verified yet."
-        case .credentialsRejected: "The admin password was rejected."
+        case .credentialsRejected: "The station rejected this device's sign-in. Pair again (or re-enter the password) in Settings."
+        case .scope(let needs): "This device's token doesn't have the \(needs) scope. Pair again with \(needs) ticked to use this."
+        case .pairing(let message): message
         case .lockedOut: "Admin access is locked out after too many failed attempts."
         case .starting: "The controller is restarting."
         case .http(let status): "The server returned HTTP \(status)."
@@ -77,9 +83,18 @@ actor SubWaveClient {
 
     // MARK: Admin routes
 
-    /// Checks credentials once with `GET /settings`, as the web admin does, and
-    /// keeps the station policies the Live tab needs. It's heavy server-side, so never poll it.
+    /// Checks the active credential once. A device token is checked with
+    /// `GET /tokens/me` (which also refreshes its scopes); the password with
+    /// `GET /settings`, as the web admin does, keeping the station policies the
+    /// Live tab needs. `/settings` is heavy server-side, so never poll it.
     func validateCredentials() async throws {
+        if await access.usesToken {
+            let data = try await send("tokens/me", admin: true, validation: true)
+            if let me = try? JSONDecoder().decode(TokenMe.self, from: data), me.kind == "token" {
+                await access.updatePairing(PairedDevice(id: me.id, name: me.name, scopes: me.scopes ?? []))
+            }
+            return
+        }
         let data = try await send("settings", admin: true, validation: true)
         if let probe = try? JSONDecoder().decode(SettingsProbe.self, from: data) {
             await settings.recordPolicy(probe)
@@ -243,6 +258,104 @@ actor SubWaveClient {
         _ = try await send("schedule/override", method: "DELETE", admin: true)
     }
 
+    // MARK: Device pairing (SUB/WAVE 1.38)
+
+    /// `POST /pair`: trades the 6-digit code shown in the web admin for an
+    /// operator token, and stores it. Public route; wrong codes count against
+    /// the code (five burn it), not against the admin lockout.
+    func pair(code: String, name: String) async throws -> PairedDevice {
+        let body = try JSONEncoder().encode(["code": code, "name": name])
+        let request = try await makeRequest("pair", method: "POST", query: [], admin: false,
+                                            validation: false, timeout: nil, body: body)
+        let data: Data
+        let response: URLResponse
+        do {
+            (data, response) = try await urlSession.data(for: request)
+        } catch {
+            throw Self.transportError(error)
+        }
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        guard status == 200 else {
+            let refusal = try? JSONDecoder().decode(PairRefusal.self, from: data)
+            switch (status, refusal?.code) {
+            case (401, _):
+                let left = refusal?.triesLeft.map { " \($0) \($0 == 1 ? "try" : "tries") left." } ?? ""
+                throw SubWaveError.pairing("That isn't the code the station shows.\(left)")
+            case (404, "no-code"):
+                throw SubWaveError.pairing("No pairing code is open. Make one in the web admin (they last 5 minutes).")
+            case (410, _):
+                throw SubWaveError.pairing("Too many wrong codes, so that one is burned. Make a new one in the web admin.")
+            case (429, _):
+                throw SubWaveError.pairing("Too many pairing tries. Wait a minute.")
+            case (404, _), (405, _):
+                throw SubWaveError.pairing("This station doesn't support pairing. It needs SUB/WAVE 1.38 or later.")
+            default:
+                throw SubWaveError.pairing(refusal?.error ?? "Pairing failed (HTTP \(status)).")
+            }
+        }
+        let issued: PairResponse
+        do {
+            issued = try JSONDecoder().decode(PairResponse.self, from: data)
+        } catch {
+            throw SubWaveError.decoding("pair: \(error)")
+        }
+        let device = PairedDevice(id: issued.id, name: issued.name, scopes: issued.scopes ?? [])
+        try await access.storeToken(issued.token, device: device)
+        return device
+    }
+
+    /// `DELETE /tokens/me`: revokes this device's token on the server. The
+    /// caller forgets it locally whatever happens here.
+    func unpair() async throws {
+        _ = try await send("tokens/me", method: "DELETE", admin: true)
+    }
+
+    // MARK: Seams (read; asks need `air`)
+
+    /// In-memory read, safe at about 1 s near a seam.
+    func seam() async throws -> SeamRead { try await get("dj/seam", admin: true) }
+
+    /// `effect` nil clears this side's ask; "normal" asks for a plain crossfade.
+    func askSeam(expectId: String, effect: String?, side: SeamSide) async throws -> SeamAskResponse {
+        try await post("dj/seam/ask", body: [
+            "expectId": .string(expectId),
+            "effect": effect.map(JSONValue.string) ?? .null,
+            "side": .string(side.rawValue),
+        ])
+    }
+
+    // MARK: Setup
+
+    /// Checks a station for the setup wizard, all without credentials:
+    /// `/health` (reachable), `/now-playing` (its name), and whether it can pair.
+    /// The pairing probe is `POST /pair {}`: 1.38+ answers 400 (no code given)
+    /// before counting any try; older stations answer 404.
+    func probeStation() async throws -> StationProbe {
+        let health: HealthResponse = try await get("health")
+        let name = (try? await nowPlaying())?.dj?.station
+        var pairing: Bool?
+        if let request = try? await makeRequest("pair", method: "POST", query: [], admin: false,
+                                                validation: false, timeout: 10, body: Data("{}".utf8)),
+           let (_, response) = try? await urlSession.data(for: request),
+           let status = (response as? HTTPURLResponse)?.statusCode {
+            pairing = status == 400 ? true : (status == 404 || status == 405 ? false : nil)
+        }
+        return StationProbe(status: health.status, name: name, pairing: pairing)
+    }
+
+    /// `GET /sfx` (read): the station's sound effects, for the jingle pads.
+    func soundEffects() async throws -> [SoundEffect] {
+        (try await get("sfx", admin: true) as SoundEffectsResponse).sfx ?? []
+    }
+
+    // MARK: Sound effects (air)
+
+    /// `POST /sfx/<name>/play`: airs at once over the music, which dips under it.
+    func playSfx(_ name: String) async throws {
+        // URL.appending(path:) escapes it.
+        _ = try await send("sfx/\(name)/play", method: "POST", admin: true)
+    }
+
     // MARK: Plumbing
 
     private func post<T: Decodable & Sendable>(_ path: String, body: [String: JSONValue]? = nil) async throws -> T {
@@ -313,8 +426,8 @@ actor SubWaveClient {
         }
         if admin {
             // Throws without sending if the gate is closed.
-            let credentials = try await access.permit(validation: validation)
-            request.setValue(credentials.authorizationHeader, forHTTPHeaderField: "Authorization")
+            let authorization = try await access.permit(validation: validation)
+            request.setValue(authorization, forHTTPHeaderField: "Authorization")
         }
         return request
     }
@@ -333,6 +446,12 @@ actor SubWaveClient {
         case 401 where admin:
             await access.recordRejected()
             throw SubWaveError.credentialsRejected
+        case 403 where admin:
+            // A token refused by scope is valid: never mark it rejected.
+            if let body = try? JSONDecoder().decode(PairRefusal.self, from: data), body.code == "scope" {
+                throw SubWaveError.scope(needs: body.needs ?? "admin")
+            }
+            throw SubWaveError.http(status: 403)
         case 429 where admin:
             let seconds = http.value(forHTTPHeaderField: "Retry-After").flatMap(TimeInterval.init) ?? 15 * 60
             await access.recordLockout(retryAfter: seconds)
