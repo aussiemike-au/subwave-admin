@@ -75,6 +75,10 @@ struct RootView: View {
             #if DEBUG
             // For simulator checks of the Monitor, where nothing can tap Play.
             if ProcessInfo.processInfo.arguments.contains("-autoplayMonitor") { services.monitor.play() }
+            // `-pairCode 123456`: pair a simulator without typing (screenshots, checks).
+            if let code = UserDefaults.standard.string(forKey: "pairCode"), services.access.paired == nil {
+                _ = try? await services.client.pair(code: code, name: "Simulator")
+            }
             #endif
             await lock.unlock()
         }

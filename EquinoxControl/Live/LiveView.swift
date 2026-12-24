@@ -17,15 +17,16 @@ struct LiveView: View {
 
     var body: some View {
         NavigationStack {
+            ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing: 16) {
                     AdminBanner(openSettings: openSettings)
                     StatusStrip(model: model)
                     ShowCard(model: model)
                     NowPlayingCard(model: model)
-                    SeamsCard(model: model)
+                    SeamsCard(model: model).id("seams")
                     WhyPanel(model: model)
-                    QueueCard(model: model)
+                    QueueCard(model: model).id("queue")
                     BoothFeedCard(model: model)
                     ListenersCard(model: model)
                 }
@@ -33,6 +34,15 @@ struct LiveView: View {
                 .padding(.bottom, 24)
             }
             .refreshable { await model.refreshAll() }
+            #if DEBUG
+            // `-liveScrollTo seams` etc., for simulator screenshots.
+            .task {
+                guard let target = UserDefaults.standard.string(forKey: "liveScrollTo") else { return }
+                try? await Task.sleep(for: .seconds(4))
+                proxy.scrollTo(target, anchor: .top)
+            }
+            #endif
+            }
             .brandScreen()
             .navigationTitle("Live")
             .toolbar {
