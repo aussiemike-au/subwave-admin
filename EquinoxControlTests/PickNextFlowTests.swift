@@ -110,7 +110,7 @@ struct PickNextFlowTests {
     @Test func ownMonitorConnectionIsRecognised() {
         #expect(MonitorIdentity.isOwnConnection(userAgent: MonitorIdentity.userAgent))
         #expect(!MonitorIdentity.isOwnConnection(userAgent: "AppleCoreMedia/1.0.0.23A (iPhone; U; CPU OS 18_0 like Mac OS X)"))
-        #expect(ListenerDisplay.device(from: MonitorIdentity.userAgent) == "Equinox Control")
+        #expect(ListenerDisplay.device(from: MonitorIdentity.userAgent) == "SubWave Admin app")
     }
 
     private func fixture(_ name: String) -> URL {

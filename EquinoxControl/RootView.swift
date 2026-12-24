@@ -96,7 +96,7 @@ private struct LockScreen: View {
                 .frame(width: 140, height: 140)
                 .accessibilityHidden(true)
 
-                Text("SUB/WAVE Admin")
+                Text("SubWave Admin")
                     .font(.title.weight(.heavy))
                     .foregroundStyle(Brand.ink)
 

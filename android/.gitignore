@@ -1,0 +1,12 @@
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+captures/
+# Release signing: the upload keystore and its passwords never go in git.
+keystore.properties
+*.jks
+*.keystore

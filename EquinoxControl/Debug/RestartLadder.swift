@@ -148,7 +148,7 @@ enum LadderStep: Hashable, Identifiable {
         case .restartBroadcastContainer:
             "Try Restart mixer (Tier 2) first: it fixes most stuck-audio problems without disconnecting anyone."
         case .restartTTSAdapter:
-            "Use this when RunPod calls hang. The fallback is off at Equinox, so a stuck adapter means a silent DJ."
+            "Use this when RunPod calls hang. If the fallback is off, a stuck adapter means a silent DJ."
         default:
             nil
         }

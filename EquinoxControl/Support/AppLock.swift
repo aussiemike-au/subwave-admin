@@ -25,7 +25,7 @@ final class AppLock {
         isAuthenticating = true
         defer { isAuthenticating = false }
 
-        if await evaluate(reason: "Unlock SUB/WAVE Admin") {
+        if await evaluate(reason: "Unlock SubWave Admin") {
             isUnlocked = true
             problem = nil
         }

@@ -67,7 +67,7 @@ nonisolated enum ListenerDisplay {
             else { nil }
 
         let client: String? =
-            if lower.contains("equinoxcontrol") { "Equinox Control" }
+            if lower.contains("equinoxcontrol") { "SubWave Admin app" }
             else if lower.contains("subwave") || lower.contains("sub-wave") { "Sub Wave app" }
             else if lower.contains("applecoremedia") { "Apple audio" }
             else if lower.contains("vlc") { "VLC" }

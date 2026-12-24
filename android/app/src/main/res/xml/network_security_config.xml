@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stations are reached over HTTPS; plain HTTP is allowed because a LAN address
+     (http://192.168.x.x:7700) is a supported setup, as on iOS (NSAllowsLocalNetworking). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
