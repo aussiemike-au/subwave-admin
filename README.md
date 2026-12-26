@@ -9,6 +9,13 @@ all without opening a laptop.
 
 > Station Admin is an independent app. It isn't made by, or affiliated with, the SubWave developers.
 
+## Get the app
+
+- **iPhone:** join the public beta on TestFlight: **https://testflight.apple.com/join/pX9NszKK**
+- **Android:** in testing on Google Play, coming soon. Open an issue if you'd like to help test.
+
+Free and open source. No accounts, no ads, no tracking ([privacy policy](PRIVACY.md)).
+
 <p align="center">
   <img src="docs/screenshots/ios-live.png" width="200" alt="Live: show, slot timer and now playing">
   <img src="docs/screenshots/ios-seams.png" width="200" alt="Seams: shape the next mix">
